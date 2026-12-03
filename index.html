@@ -11,19 +11,20 @@
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   /* v5 (03/12 nuit, notes 90-92 de Victor) : presentation copiee de la reference ia.kinone.fr (work/ref-page/planche.jpg) :
      un gros chiffre-preuve, UN bouton, preuves dans des telephones, sections courtes sombre/creme, barre fixe en bas.
      Peu de texte (note 92). Pas de compte a rebours ni de faux prix barre (DIRIGEANT.md §6 : pas de fausse urgence). */
   :root{
-    --dark:#0D0C10; --dark2:#17151C; --cream:#F4EEE3; --cream2:#E9E1D2;
-    --ink:#16141A; --soft:#6B6470; --mute:#A39DA8;
-    --hot:#FF6B2C; --hot2:#E85A1E; --line:#2A2730;
+    /* v6 (Victor 03/12 23:30, variante A) : couleurs du logo infini Mindloops (cyan + rose neon sur noir) */
+    --dark:#06070B; --dark2:#0F1118; --cream:#EEF3F7; --cream2:#E1E8EF;
+    --ink:#0B0D13; --soft:#5A6170; --mute:#9AA3B2;
+    --hot:#19E3EE; --hot2:#FF4FD8; --pink-ink:#C0249E; --grad:linear-gradient(90deg,#19E3EE,#FF4FD8); --line:#1D2230;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--dark);color:#fff;font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+  body{margin:0;background:var(--dark);color:#fff;font:17px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:76px}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
@@ -138,7 +139,7 @@
   footer a{color:#fff}
 
   /* BARRE FIXE EN BAS (comme la reference : Menu / Une question ? / bouton prix) */
-  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(13,12,16,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(6,7,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .bar .wrap{display:flex;align-items:center;gap:12px;height:66px}
   .bar button,.bar a.q{font:inherit;font-size:15px;font-weight:700;background:none;border:0;color:#fff;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:8px;padding:8px 4px}
   .bar a.q{margin-right:auto}
@@ -148,6 +149,15 @@
   .menu.open{display:block}
   .menu a{display:block;padding:16px 22px;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line);max-width:1080px;margin:0 auto}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  /* v6 : titres en Space Grotesk, degrade du logo sur le chiffre et le bouton */
+  h1,h2,h3,.big,.price b,.shot .n,.logo,.btn,.kick,.who{font-family:"Space Grotesk",system-ui,sans-serif}
+  .btn{background:var(--grad);color:var(--dark)}
+  .btn:hover{background:linear-gradient(90deg,#3FF0F7,#FF6FE0)}
+  .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cream .kick{color:var(--pink-ink)}
+  .plan:not(.pick) .btn{background:transparent;color:#fff;border-color:#2A3242}
+  .plan:not(.pick) .btn:hover{background:transparent;border-color:var(--hot)}
+  .cream .shot .n{color:#0A9AA3}
 </style>
 </head>
 <body>
