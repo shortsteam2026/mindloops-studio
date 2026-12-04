@@ -550,10 +550,14 @@
 </script>
 <script>
 (function(){var v=document.getElementById('wwa'),b=document.getElementById('wwa-snd');if(!v||!b)return;
-function silence(){v.muted=true;v.loop=true;b.textContent='🔊 Tap for sound';b.classList.remove('on');b.setAttribute('aria-label','Turn sound on')}
-b.addEventListener('click',function(){if(v.muted){v.loop=false;v.muted=false;v.currentTime=0;v.play();b.textContent='🔇 Mute';b.classList.add('on');b.setAttribute('aria-label','Turn sound off')}
+var on=false,last=0;
+function silence(){on=false;v.muted=true;v.loop=true;v.setAttribute('loop','');b.textContent='🔊 Tap for sound';b.classList.remove('on');b.setAttribute('aria-label','Turn sound on')}
+function again(){silence();v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+b.addEventListener('click',function(){if(!on){on=true;v.loop=false;v.removeAttribute('loop');v.muted=false;v.currentTime=0;last=0;v.play();b.textContent='🔇 Mute';b.classList.add('on');b.setAttribute('aria-label','Turn sound off')}
 else{silence()}});
-v.addEventListener('ended',function(){silence();v.currentTime=0;v.play()});})();
+v.addEventListener('ended',function(){if(on)again()});
+v.addEventListener('timeupdate',function(){var t=v.currentTime,d=v.duration;
+if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
 </script>
 </body>
 </html>
