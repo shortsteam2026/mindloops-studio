@@ -132,6 +132,36 @@
   .plan .amount small{font-size:18px;color:var(--mute);font-weight:600;letter-spacing:0}
   footer .cancel{display:inline-block;margin-bottom:14px;padding:9px 16px;border:1px solid #3A4152;border-radius:10px;text-decoration:none;font-weight:700;color:#fff}
   footer .cancel:hover{border-color:var(--hot2)}
+  /* 04/12 v3 : « Who we are » repliable a cote de l'ecran, resiliation dans la page, bulle d'aide */
+  .phonebox{position:relative}
+  .about{position:absolute;z-index:6;top:26px;left:-34px;max-width:290px;background:rgba(15,17,24,.92);backdrop-filter:blur(8px);
+    border:2px solid transparent;background-clip:padding-box;border-radius:16px;box-shadow:0 0 0 2px rgba(25,227,238,.55),0 14px 40px rgba(0,0,0,.6);font-size:14px;line-height:1.5}
+  .about summary{list-style:none;cursor:pointer;padding:9px 14px;font-weight:800;font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+  .about summary::-webkit-details-marker{display:none}
+  .about summary::after{content:" +";color:var(--hot2)}
+  .about[open] summary::after{content:" −"}
+  .about p{padding:0 14px 10px;color:#C9D1DD}
+  .about p b{color:#fff}
+  .about .wave{display:inline-block;animation:wave 2.4s infinite;transform-origin:70% 70%}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+  @media(max-width:860px){.about{left:-10px;top:14px;max-width:260px}}
+  .panel{position:fixed;z-index:40;right:18px;bottom:150px;width:min(360px,calc(100vw - 36px));max-height:calc(100vh - 190px);overflow:auto;background:var(--dark2);
+    border:1px solid var(--line);border-radius:18px;box-shadow:0 0 0 2px rgba(255,79,216,.35),0 24px 60px rgba(0,0,0,.7);padding:20px;color:#fff;display:none}
+  .panel.open{display:block}
+  .panel h3{font-size:20px;margin-bottom:6px}
+  .panel p{color:var(--mute);font-size:14px;margin-bottom:12px}
+  .panel label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+  .panel input,.panel textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border-radius:10px;border:1px solid #2A3242;background:#06070B;color:#fff}
+  .panel textarea{min-height:80px;resize:vertical}
+  .panel .fixed{font-size:13px;color:#C9D1DD;background:#06070B;border:1px dashed #2A3242;border-radius:10px;padding:10px 12px;margin-top:10px}
+  .panel .btn{width:100%;justify-content:center;margin-top:14px}
+  .panel .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
+  .panel .ok{color:#3ddc84;font-weight:700}
+  .panel .err{color:var(--hot2);font-weight:700}
+  .panel .links a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}
+  .bubble{position:fixed;z-index:39;right:18px;bottom:84px;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);
+    color:#06070B;font:800 24px/1 "Space Grotesk",sans-serif;box-shadow:0 0 24px rgba(255,79,216,.45)}
+  footer .cancel{cursor:pointer;font:inherit;font-weight:700;background:none}
   .plan .cx{color:var(--hot)}
   .plan .timer{margin-top:12px;text-align:center;font-size:13px;white-space:nowrap;color:var(--mute)}
   .plan .timer b{color:#fff;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
@@ -196,8 +226,6 @@
   .top .handles a{text-decoration:none;opacity:.85}.top .handles a:hover{opacity:1}
   @media(max-width:560px){.top .handles{display:none}.logo{font-size:19px}}
   .hero .who{font-size:15px;text-shadow:0 0 18px rgba(25,227,238,.5)}
-  .hero .intro{margin:10px 0 22px;max-width:34ch;font-size:19px;line-height:1.45;color:#D6DCE6}
-  .hero .intro b{color:#fff}
   .big{font-variant-numeric:tabular-nums;filter:drop-shadow(0 0 26px rgba(25,227,238,.25))}
 </style>
 </head>
@@ -216,8 +244,7 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="who">Hi, we're Mindloops Studio</span>
-      <p class="intro">Since November 2026 we've drawn an animated reel every day for our own channels, <b>BeCurious</b> and <b>Mindloops</b>. Now we draw yours.</p>
+      <span class="who">The studio behind BeCurious and Mindloops</span>
       <p class="pre">Over</p>
       <p class="big" data-count="1819340">1,819,340</p>
       <p class="post">views on Instagram for the animated reels we make.</p>
@@ -226,7 +253,13 @@
       <ul class="ticks"><li>Delivered in 72 h</li><li>Nothing to film</li><li>Not happy? Full refund</li></ul>
       <span class="src">Instagram views of @becurious_tv, @becuriousfr and @mindloops.visuals (every reel counted), read on 3 December 2026.</span>
     </div>
-    <div class="phone"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline></video></div>
+    <div class="phonebox">
+      <details class="about"><summary><span class="wave">👋</span> Who we are</summary>
+        <p><b>Hi, we're Mindloops Studio.</b> A small studio in France, run by Victor.</p>
+        <p>Since November 2026 we've drawn an animated reel every day for our own channels: <b>BeCurious</b> (animated Shorts with a voice) and <b>Mindloops</b> (silent loops, like this one).</p>
+        <p>Now we draw yours.</p></details>
+      <div class="phone"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline></video></div>
+    </div>
   </div>
 </section>
 
@@ -315,10 +348,10 @@
          des le 19/12 (le script bascule seul prix + liens Stripe) : c'est un prix de lancement, pas un faux prix anterieur. -->
     <div class="plans" data-end="2026-12-18T23:59:59+01:00">
       <div class="plan pick"><span class="off">-40%</span><span class="tag">Your ideas, explained every week</span><h3>Explainer Month</h3>
-        <div class="was"><s>799 €<small>/month</small></s></div><div class="amount" data-after="799 €">479 €<small>/month</small></div><p class="per">4 animated Shorts of 30-45 s a month · voice-over EN or FR · subtitles · price kept while subscribed · <a class="cx" href="#cancel">cancel in 2 clicks</a></p>
+        <div class="was"><s>799 €<small>/month</small></s></div><div class="amount" data-after="799 €">479 €<small>/month</small></div><p class="per">4 animated Shorts of 30-45 s a month · voice-over EN or FR · subtitles · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
         <a class="btn" href="https://buy.stripe.com/5kQeVdbkY9GD9dY5Bma3u08" data-after="https://buy.stripe.com/fZu7sL60E6ur1LwbZKa3u09">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
       <div class="plan"><span class="off">-40%</span><span class="tag">Never run out of posts</span><h3>Loop Month</h3>
-        <div class="was"><s>165 €<small>/month</small></s></div><div class="amount" data-after="165 €">99 €<small>/month</small></div><p class="per">12 loops of 6-9 s a month in your colours · music included · price kept while subscribed · <a class="cx" href="#cancel">cancel in 2 clicks</a></p>
+        <div class="was"><s>165 €<small>/month</small></s></div><div class="amount" data-after="165 €">99 €<small>/month</small></div><p class="per">12 loops of 6-9 s a month in your colours · music included · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
         <a class="btn" href="https://buy.stripe.com/3cI5kD1KocSP0HsfbWa3u03" data-after="https://buy.stripe.com/cNieVd9cQg51cqa0h2a3u0a">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
       <div class="plan"><span class="off">-40%</span><span class="tag">One idea, explained</span><h3>Explainer Short</h3>
         <div class="was"><s>249 €</s></div><div class="amount" data-after="249 €">149 €</div><p class="per">One 30-45 s animated Short · voice-over EN or FR · subtitles · 7 days</p>
@@ -341,7 +374,7 @@
     <details><summary>Can I use them in ads?</summary><p>Yes, on every account and in ads. We only show them in our portfolio if you say yes.</p></details>
     <details><summary>Is the voice a real person?</summary><p>No, the Explainer uses a synthetic voice, and we say so. The loops have no voice.</p></details>
     <details><summary>Will my post get muted for music?</summary><p>No. We use music we make ourselves or royalty-free tracks.</p></details>
-    <details><summary>How do I cancel a subscription?</summary><p>Whenever you want, in two clicks: press <b>Cancel my subscription</b> at the bottom of this page (also linked in every receipt). It stops at the end of the month you have paid for, nothing more is charged. No email, no call, no question to answer.</p></details>
+    <details><summary>How do I cancel a subscription?</summary><p>Whenever you want: press <b>Cancel my subscription</b> at the bottom of this page, type your email and your receipt number, send. No email to write, no call. It stops at the end of the month you have paid for, and we confirm by email within 24 h.</p></details>
       <details><summary>Who are you?</summary><p>A new studio in France, run by Victor. We make BeCurious (animated Shorts with voice) and Mindloops (silent motion loops). No fake reviews here: just our reels and their dated numbers. <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a></p></details>
     <details><summary>Do you work in French?</summary><p>Oui. English and French.</p></details>
   </div>
@@ -358,19 +391,19 @@
 
 <footer>
   <div class="wrap">
-    <!-- Resiliation (04/12) : lien du portail client Stripe des qu'il est active ; en attendant, mail (resilie a la main) -->
-    <a class="cancel" id="cancel" href="mailto:mindloops.studio@gmail.com?subject=Cancel%20my%20subscription&body=Please%20cancel%20my%20subscription.%20Email%20used%20to%20pay%3A%20">Cancel my subscription</a><br>
+    <!-- Resiliation (04/12 v3) : formulaire dans la page (FormSubmit -> mindloops.studio@gmail.com), resilie a la main sous 24 h -->
+    <button class="cancel" id="cancel" type="button" data-open="cancelp">Cancel my subscription</button><br>
     © 2026 Mindloops Studio · <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a><br>
     <a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a> · <a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a> · <a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a> (French) · Payments by Stripe · Updated 4 December 2026
   </div>
 </footer>
 
 <nav class="menu" id="menu" aria-label="Menu">
-  <a href="#proof">Real numbers</a><a href="#work">Examples</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a><a href="#cancel">Cancel a subscription</a>
+  <a href="#proof">Real numbers</a><a href="#work">Examples</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a><a href="#cancel" data-open="cancelp">Cancel a subscription</a>
 </nav>
 <div class="bar"><div class="wrap">
   <button type="button" id="menubtn" aria-expanded="false" aria-controls="menu">Menu ▴</button>
-  <a class="q" href="mailto:mindloops.studio@gmail.com?subject=A%20question"><i></i>A question?</a>
+  <a class="q" href="#help" data-open="helpp"><i></i>A question?</a>
   <a class="btn" href="#prices">From 49 €</a>
 </div></div>
 
@@ -448,6 +481,67 @@
     setTimeout(tick, 1000);
   };
   tick();
+})();
+</script>
+
+<!-- 04/12 v3 : panneaux resiliation + aide (envoi par FormSubmit, sans quitter la page) -->
+<div class="panel" id="cancelp" role="dialog" aria-label="Cancel my subscription">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h3>Cancel my subscription</h3>
+  <p>Only two things to fill in. The rest is written for you.</p>
+  <form data-kind="cancel">
+    <label for="c-mail">Email you paid with</label><input id="c-mail" name="email" type="email" required autocomplete="email">
+    <label for="c-rec">Receipt number <span style="color:var(--mute);font-weight:500">(in the Stripe receipt email, e.g. 1234-5678)</span></label><input id="c-rec" name="receipt" required>
+    <div class="fixed">“Please cancel my Mindloops Studio subscription at the end of the period I have already paid for. No further payment should be taken.”</div>
+    <button class="btn" type="submit">Cancel my subscription</button>
+    <p class="msg" aria-live="polite"></p>
+  </form>
+</div>
+<div class="panel" id="helpp" role="dialog" aria-label="Help">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h3>Help</h3>
+  <div class="links"><a href="#prices">See prices and offers</a><a href="#faq">Read the questions</a><a href="#cancel" data-open="cancelp">Cancel a subscription</a></div>
+  <form data-kind="help">
+    <label for="h-mail">Your email</label><input id="h-mail" name="email" type="email" required autocomplete="email">
+    <label for="h-msg">Your question</label><textarea id="h-msg" name="message" required></textarea>
+    <button class="btn" type="submit">Send</button>
+    <p class="msg" aria-live="polite"></p>
+  </form>
+  <p style="margin-top:10px">We answer within 24 h, in English or French.</p>
+</div>
+<button class="bubble" type="button" data-open="helpp" aria-label="Help and support">?</button>
+<script>
+(() => {
+  const ENDPOINT = 'https://formsubmit.co/ajax/mindloops.studio@gmail.com';
+  const panels = document.querySelectorAll('.panel');
+  const open = id => { panels.forEach(p => p.classList.toggle('open', p.id === id)); const f = document.querySelector('#' + id + ' input'); if (f) setTimeout(() => f.focus(), 50); };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open]');
+    if (t) { e.preventDefault(); const m = document.getElementById('menu'); if (m) m.classList.remove('open'); open(t.dataset.open); return; }
+    if (e.target.closest('.panel .x') || (e.target.closest('.panel a[href^="#"]') && !e.target.closest('[data-open]'))) panels.forEach(p => p.classList.remove('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') panels.forEach(p => p.classList.remove('open')); });
+  document.querySelectorAll('.panel form').forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(f));
+    const cancel = f.dataset.kind === 'cancel';
+    const body = cancel
+      ? { _subject: 'CANCEL subscription - ' + d.receipt, email: d.email, receipt: d.receipt, message: 'Please cancel my Mindloops Studio subscription at the end of the period I have already paid for. No further payment should be taken.', _template: 'table', _captcha: 'false' }
+      : { _subject: 'Question from the website', email: d.email, message: d.message, _template: 'table', _captcha: 'false' };
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+      f.querySelectorAll('input,textarea').forEach(i => i.value = '');
+      msg.className = 'msg ok';
+      msg.textContent = cancel ? 'Done. Your request is in. We confirm by email within 24 h; nothing more is charged after the period you paid for.' : 'Sent. We answer within 24 h.';
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.innerHTML = 'It did not go through. Please write to <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a>.';
+    }
+    btn.disabled = false;
+  }));
 })();
 </script>
 </body>
