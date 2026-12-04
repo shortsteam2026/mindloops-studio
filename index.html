@@ -227,6 +227,9 @@
   @media(max-width:560px){.top .handles{display:none}.logo{font-size:19px}}
   .hero .who{font-size:15px;text-shadow:0 0 18px rgba(25,227,238,.5)}
   .big{font-variant-numeric:tabular-nums;filter:drop-shadow(0 0 26px rgba(25,227,238,.25))}
+  .snd{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);border:0;cursor:pointer;padding:9px 16px;border-radius:999px;
+    background:rgba(10,12,18,.78);color:#fff;font:700 14px/1 "Space Grotesk",sans-serif;box-shadow:0 0 0 1.5px var(--hot2,#ff4fd8);backdrop-filter:blur(6px);white-space:nowrap}
+  .snd.on{opacity:.55;bottom:auto;top:52px;padding:6px 11px;font-size:12px}
 </style>
 </head>
 <body>
@@ -258,7 +261,7 @@
         <p><b>Hi, we're Mindloops Studio.</b> A small studio in France, run by Victor.</p>
         <p>Since November 2026 we've drawn an animated reel every day for our own channels: <b>BeCurious</b> (animated Shorts with a voice) and <b>Mindloops</b> (silent loops, like this one).</p>
         <p>Now we draw yours.</p></details>
-      <div class="phone"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline></video></div>
+      <div class="phone"><video id="wwa" src="media/who_we_are.mp4" poster="media/who_we_are.jpg" autoplay muted loop playsinline aria-label="Who we are: Leo skydives and shows our reels"></video><button type="button" class="snd" id="wwa-snd" aria-label="Turn sound on">🔊 Tap for sound</button></div>
     </div>
   </div>
 </section>
@@ -544,6 +547,11 @@
     btn.disabled = false;
   }));
 })();
+</script>
+<script>
+(function(){var v=document.getElementById('wwa'),b=document.getElementById('wwa-snd');if(!v||!b)return;
+b.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;v.play();b.textContent='🔇 Mute';b.classList.add('on');b.setAttribute('aria-label','Turn sound off')}
+else{v.muted=true;b.textContent='🔊 Tap for sound';b.classList.remove('on');b.setAttribute('aria-label','Turn sound on')}});})();
 </script>
 </body>
 </html>
