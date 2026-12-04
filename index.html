@@ -447,7 +447,7 @@
   const fmt = n => Math.round(n).toLocaleString('en-US');
   function countUp(el, target, ms) {
     const t0 = performance.now();
-    (function step(t) { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 4);
+    (function step(t) { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 4);
       el.textContent = fmt(target * e); if (k < 1) requestAnimationFrame(step); })(t0);
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
