@@ -130,6 +130,9 @@
   .plan .was s{text-decoration-color:var(--hot2);text-decoration-thickness:3px}
   .plan .amount{margin-top:0;white-space:nowrap;font-size:46px}
   .plan .amount small{font-size:18px;color:var(--mute);font-weight:600;letter-spacing:0}
+  footer .cancel{display:inline-block;margin-bottom:14px;padding:9px 16px;border:1px solid #3A4152;border-radius:10px;text-decoration:none;font-weight:700;color:#fff}
+  footer .cancel:hover{border-color:var(--hot2)}
+  .plan .cx{color:var(--hot)}
   .plan .timer{margin-top:12px;text-align:center;font-size:13px;white-space:nowrap;color:var(--mute)}
   .plan .timer b{color:#fff;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
   .hero-was{color:var(--mute);font-size:.55em;text-decoration-color:var(--hot2);text-decoration-thickness:3px;margin-right:6px}
@@ -193,6 +196,8 @@
   .top .handles a{text-decoration:none;opacity:.85}.top .handles a:hover{opacity:1}
   @media(max-width:560px){.top .handles{display:none}.logo{font-size:19px}}
   .hero .who{font-size:15px;text-shadow:0 0 18px rgba(25,227,238,.5)}
+  .hero .intro{margin:10px 0 22px;max-width:34ch;font-size:19px;line-height:1.45;color:#D6DCE6}
+  .hero .intro b{color:#fff}
   .big{font-variant-numeric:tabular-nums;filter:drop-shadow(0 0 26px rgba(25,227,238,.25))}
 </style>
 </head>
@@ -211,7 +216,8 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="who">The studio behind BeCurious and Mindloops</span>
+      <span class="who">Hi, we're Mindloops Studio</span>
+      <p class="intro">Since November 2026 we've drawn an animated reel every day for our own channels, <b>BeCurious</b> and <b>Mindloops</b>. Now we draw yours.</p>
       <p class="pre">Over</p>
       <p class="big" data-count="1819340">1,819,340</p>
       <p class="post">views on Instagram for the animated reels we make.</p>
@@ -309,10 +315,10 @@
          des le 19/12 (le script bascule seul prix + liens Stripe) : c'est un prix de lancement, pas un faux prix anterieur. -->
     <div class="plans" data-end="2026-12-18T23:59:59+01:00">
       <div class="plan pick"><span class="off">-40%</span><span class="tag">Your ideas, explained every week</span><h3>Explainer Month</h3>
-        <div class="was"><s>799 €<small>/month</small></s></div><div class="amount" data-after="799 €">479 €<small>/month</small></div><p class="per">4 animated Shorts of 30-45 s a month · voice-over EN or FR · subtitles · price kept while subscribed</p>
+        <div class="was"><s>799 €<small>/month</small></s></div><div class="amount" data-after="799 €">479 €<small>/month</small></div><p class="per">4 animated Shorts of 30-45 s a month · voice-over EN or FR · subtitles · price kept while subscribed · <a class="cx" href="#cancel">cancel in 2 clicks</a></p>
         <a class="btn" href="https://buy.stripe.com/5kQeVdbkY9GD9dY5Bma3u08" data-after="https://buy.stripe.com/fZu7sL60E6ur1LwbZKa3u09">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
       <div class="plan"><span class="off">-40%</span><span class="tag">Never run out of posts</span><h3>Loop Month</h3>
-        <div class="was"><s>165 €<small>/month</small></s></div><div class="amount" data-after="165 €">99 €<small>/month</small></div><p class="per">12 loops of 6-9 s a month in your colours · music included · price kept while subscribed</p>
+        <div class="was"><s>165 €<small>/month</small></s></div><div class="amount" data-after="165 €">99 €<small>/month</small></div><p class="per">12 loops of 6-9 s a month in your colours · music included · price kept while subscribed · <a class="cx" href="#cancel">cancel in 2 clicks</a></p>
         <a class="btn" href="https://buy.stripe.com/3cI5kD1KocSP0HsfbWa3u03" data-after="https://buy.stripe.com/cNieVd9cQg51cqa0h2a3u0a">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
       <div class="plan"><span class="off">-40%</span><span class="tag">One idea, explained</span><h3>Explainer Short</h3>
         <div class="was"><s>249 €</s></div><div class="amount" data-after="249 €">149 €</div><p class="per">One 30-45 s animated Short · voice-over EN or FR · subtitles · 7 days</p>
@@ -335,7 +341,8 @@
     <details><summary>Can I use them in ads?</summary><p>Yes, on every account and in ads. We only show them in our portfolio if you say yes.</p></details>
     <details><summary>Is the voice a real person?</summary><p>No, the Explainer uses a synthetic voice, and we say so. The loops have no voice.</p></details>
     <details><summary>Will my post get muted for music?</summary><p>No. We use music we make ourselves or royalty-free tracks.</p></details>
-    <details><summary>Who are you?</summary><p>A new studio in France, run by Victor. We make BeCurious (animated Shorts with voice) and Mindloops (silent motion loops). No fake reviews here: just our reels and their dated numbers. <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a></p></details>
+    <details><summary>How do I cancel a subscription?</summary><p>Whenever you want, in two clicks: press <b>Cancel my subscription</b> at the bottom of this page (also linked in every receipt). It stops at the end of the month you have paid for, nothing more is charged. No email, no call, no question to answer.</p></details>
+      <details><summary>Who are you?</summary><p>A new studio in France, run by Victor. We make BeCurious (animated Shorts with voice) and Mindloops (silent motion loops). No fake reviews here: just our reels and their dated numbers. <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a></p></details>
     <details><summary>Do you work in French?</summary><p>Oui. English and French.</p></details>
   </div>
 </section>
@@ -351,13 +358,15 @@
 
 <footer>
   <div class="wrap">
+    <!-- Resiliation (04/12) : lien du portail client Stripe des qu'il est active ; en attendant, mail (resilie a la main) -->
+    <a class="cancel" id="cancel" href="mailto:mindloops.studio@gmail.com?subject=Cancel%20my%20subscription&body=Please%20cancel%20my%20subscription.%20Email%20used%20to%20pay%3A%20">Cancel my subscription</a><br>
     © 2026 Mindloops Studio · <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a><br>
-    <a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a> · <a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a> · <a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a> (French) · Payments by Stripe · Updated 3 December 2026
+    <a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a> · <a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a> · <a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a> (French) · Payments by Stripe · Updated 4 December 2026
   </div>
 </footer>
 
 <nav class="menu" id="menu" aria-label="Menu">
-  <a href="#proof">Real numbers</a><a href="#work">Examples</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a>
+  <a href="#proof">Real numbers</a><a href="#work">Examples</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a><a href="#cancel">Cancel a subscription</a>
 </nav>
 <div class="bar"><div class="wrap">
   <button type="button" id="menubtn" aria-expanded="false" aria-controls="menu">Menu ▴</button>
