@@ -273,8 +273,8 @@
   .plan:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(25,227,238,.35)}
   /* le 1er telephone des rangees etait colle au bord (aimantation sans marge) */
   .shots,.reel-row{scroll-padding-inline:22px}
-  /* mobile : la bulle « ? » cachait la source sous le prix ; la barre du bas a deja « A question? » */
-  @media(max-width:860px){.bubble{display:none}.price span .hero-tag{display:table;margin:10px 0 0}}
+  /* mobile : bulle « ? » gardee (Victor 04/12 « la bulle a disparu »), plus petite et collee au bord pour ne plus cacher la source sous le prix */
+  @media(max-width:860px){.bubble{width:42px;height:42px;right:8px;bottom:78px;font-size:19px}.price span .hero-tag{display:table;margin:10px 0 0}}
   @media(min-width:1001px){.plan .tag{min-height:2.9em}}   /* prix alignes d'une carte a l'autre */
   .plans .plan.pick{box-shadow:0 0 0 1px var(--hot),0 24px 60px -24px rgba(25,227,238,.45)}
 </style>
