@@ -1,26 +1,14 @@
 [
  {
-  "id": "s007_steps",
-  "title": "Motivation sprints, discipline climbs",
-  "ig": "https://www.instagram.com/reel/Dgfkkt1APNG/",
-  "date": "2026-12-03"
- },
- {
-  "id": "s004_monday",
-  "title": "Starting Monday or starting today",
-  "ig": "https://www.instagram.com/reel/DgfaEkzBzZ2/",
-  "date": "3 Dec 2026"
- },
- {
   "id": "s002_circle",
   "title": "Perfectionist or finisher",
   "ig": "https://www.instagram.com/reel/Dgdqra3hjwu/",
   "date": "2 Dec 2026"
  },
  {
-  "id": "s003_knot",
-  "title": "One knot in a long line",
-  "ig": "https://www.instagram.com/reel/Dgdr0tXB-9r/",
+  "id": "s004_monday",
+  "title": "Starting Monday or starting today",
+  "ig": "https://www.instagram.com/reel/DgfaEkzBzZ2/",
   "date": "3 Dec 2026"
  },
  {
@@ -30,15 +18,33 @@
   "date": "2 Dec 2026"
  },
  {
+  "id": "p003_cradle",
+  "title": "One kind word",
+  "ig": "https://www.instagram.com/reel/DgdgsxMBal7/",
+  "date": "2 Dec 2026"
+ },
+ {
   "id": "p004_shadow",
   "title": "Fear, seen from far away",
   "ig": "https://www.instagram.com/reel/Dgde2mIhl87/",
   "date": "2 Dec 2026"
  },
  {
-  "id": "p003_cradle",
-  "title": "One kind word",
-  "ig": "https://www.instagram.com/reel/DgdgsxMBal7/",
-  "date": "2 Dec 2026"
+  "id": "s003_knot",
+  "title": "One knot in a long line",
+  "ig": "https://www.instagram.com/reel/Dgdr0tXB-9r/",
+  "date": "3 Dec 2026"
+ },
+ {
+  "id": "s001_comfort",
+  "title": "Your comfort zone grows when you leave it",
+  "ig": "https://www.instagram.com/reel/DgfcB8ehUvr/",
+  "date": "3 Dec 2026"
+ },
+ {
+  "id": "s007_steps",
+  "title": "Motivation sprints, discipline climbs",
+  "ig": "https://www.instagram.com/reel/Dgfkkt1APNG/",
+  "date": "2026-12-03"
  }
 ]
