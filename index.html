@@ -230,6 +230,32 @@
   .snd{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);border:0;cursor:pointer;padding:9px 16px;border-radius:999px;
     background:rgba(10,12,18,.78);color:#fff;font:700 14px/1 "Space Grotesk",sans-serif;box-shadow:0 0 0 1.5px var(--hot2,#ff4fd8);backdrop-filter:blur(6px);white-space:nowrap}
   .snd.on{opacity:.55;bottom:auto;top:52px;padding:6px 11px;font-size:12px}
+  /* 04/12 fiche pack avant paiement (Victor : dire ce qu'on achete, rassurer, pourquoi nous) */
+  .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(3,4,8,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+  .sheet-bg.open{display:flex}
+  .sheet{position:relative;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--dark2);border:1px solid var(--line);border-radius:24px;padding:30px 28px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;color:#fff}
+  .sheet .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;z-index:2}
+  .sheet .prev{position:relative}
+  .sheet .prev .phone{max-width:220px}
+  .sheet .prev .cap{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+  .sheet .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--hot)}
+  .sheet h3{font-size:28px;margin:6px 0 2px}
+  .sheet .pr{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+  .sheet .pr s{font-size:17px;color:var(--mute);font-weight:600;margin-right:8px}
+  .sheet .pr small{font-size:15px;color:var(--mute);font-weight:600}
+  .sheet h4{font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot2);margin:20px 0 8px}
+  .sheet ul{list-style:none;padding:0;margin:0}
+  .sheet li{position:relative;padding:4px 0 4px 26px;color:#D5DCE6;font-size:15px;line-height:1.45}
+  .sheet li::before{content:"✓";position:absolute;left:2px;top:4px;color:var(--hot);font-weight:800}
+  .sheet ol{padding:0;margin:0;list-style:none;counter-reset:s}
+  .sheet ol li{counter-increment:s}
+  .sheet ol li::before{content:counter(s);top:5px;width:18px;height:18px;border-radius:50%;background:var(--grad);color:#06070B;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .sheet .calm{background:#0B1A1C;border:1px solid #154247;border-radius:14px;padding:12px 14px;margin-top:6px}
+  .sheet .calm li::before{content:"♥";color:var(--hot2)}
+  .sheet .go{display:flex;width:100%;justify-content:center;margin-top:22px;position:sticky;bottom:-30px;box-shadow:0 -14px 24px 6px var(--dark2),0 34px 0 4px var(--dark2)}
+  .sheet .alt{display:block;text-align:center;margin-top:12px;color:var(--mute);font-size:14px}
+  .sheet .fine{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+  @media(max-width:720px){.sheet{grid-template-columns:minmax(0,1fr);padding:26px 18px;gap:10px}.sheet .prev{display:none}.sheet .go{bottom:-26px}}
 </style>
 </head>
 <body>
@@ -558,6 +584,86 @@ else{silence()}});
 v.addEventListener('ended',function(){if(on)again()});
 v.addEventListener('timeupdate',function(){var t=v.currentTime,d=v.duration;
 if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
+</script>
+<!-- 04/12 fiche pack avant paiement : ce qu'on achete, comment, si on n'aime pas, pourquoi nous -->
+<div class="sheet-bg" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="sheet">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <div class="prev"><div class="phone"><video id="sh-v" muted loop playsinline></video></div><p class="cap" id="sh-cap"></p></div>
+    <div>
+      <span class="tag" id="sh-tag"></span><h3 id="sh-t"></h3>
+      <div class="pr" id="sh-pr"></div>
+      <h4>What you get</h4><ul id="sh-get"></ul>
+      <h4>How it goes</h4><ol id="sh-how"></ol>
+      <h4>If you don't like it</h4><ul class="calm" id="sh-calm"></ul>
+      <h4>Why us</h4><ul id="sh-why"></ul>
+      <a class="btn go" id="sh-go" href="#">🔒 Continue to secure payment</a>
+      <a class="alt" href="mailto:mindloops.studio@gmail.com?subject=Free%20sample%20loop">Not sure yet? Get a free 7-second sample first →</a>
+      <p class="fine">Payment on Stripe's secure page · For businesses and creators (professional use) · <a href="legal.html#terms">Terms</a></p>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const CALM = ['One round of changes on every delivery: tell us what to fix within 7 days and we redraw it.',
+    'Still not happy after the changes? Tell us within 7 days of delivery and we refund you in full.',
+    'Late delivery is refunded too.'];
+  const WHY_LOOP = ['We draw a new reel every day for our own channels, so you already know what you will get: scroll the examples on this page.',
+    'Our reels have <b>1,819,340 views</b> on Instagram (read on 3 December 2026, every reel counted).',
+    'Nothing to film, nothing to edit: you send sentences, we send finished posts.'];
+  const WHY_EXP = ['The same team makes BeCurious: our animated Short “The lucky cigarette” has <b>1,725,974 views</b> on Instagram.',
+    'We write the script with you before drawing anything, so there are no surprises.',
+    'Nothing to film or record: we draw everything.'];
+  const SUB = 'Billed every month by Stripe. Cancel anytime with the “Cancel my subscription” button at the bottom of this page: it stops at the end of the month already paid, nothing more is charged. Your launch price is kept as long as you stay.';
+  const P = {
+    'Explainer Month': { v:'bc_lucky', cap:'Example: The lucky cigarette · 1,725,974 views', get:[
+        '<b>4 animated Shorts a month</b>, 30 to 45 s each, vertical 1080×1920 MP4',
+        'Voice-over in English or French (a synthetic voice, and we say so) + subtitles',
+        'Script written with you for each Short, in your colours',
+        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included', SUB],
+      how:['Subscribe on Stripe.','We email you to agree on your first topics. No ideas yet? We suggest some.','You get each Short as soon as it is ready, by email or download link.'], why:WHY_EXP },
+    'Loop Month': { v:'s002_circle', cap:'Example: Perfectionist or finisher', get:[
+        '<b>12 looping reels a month</b>, 6 to 9 s each, vertical 1080×1920 MP4',
+        'One of your sentences per reel, drawn in your colours',
+        'Music included: made by us or royalty-free, so your post never gets muted',
+        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included', SUB],
+      how:['Subscribe on Stripe.','We email you to get your sentences and colours. No sentences yet? We suggest some.','You get your reels during the month, by email or download link.'], why:WHY_LOOP },
+    'Explainer Short': { v:'bc_lucky', cap:'Example: The lucky cigarette · 1,725,974 views', get:[
+        '<b>1 animated Short</b> of 30 to 45 s, vertical 1080×1920 MP4',
+        'Voice-over in English or French (a synthetic voice, and we say so) + subtitles',
+        'Script written with you before we draw, in your colours',
+        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included',
+        'One payment, no subscription'],
+      how:['Pay once on Stripe.','We email you to agree on the idea and the script.','You get your Short within 7 days of receiving your brief.'], why:WHY_EXP },
+    'Loop Trio': { v:'s002_circle', cap:'Example: Perfectionist or finisher', get:[
+        '<b>3 looping reels</b>, 6 to 9 s each, vertical 1080×1920 MP4',
+        'One of your sentences per reel, drawn in your colours',
+        'Music included: made by us or royalty-free, so your post never gets muted',
+        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included',
+        'One payment, no subscription'],
+      how:['Pay once on Stripe.','We email you to get your 3 sentences and colours. No sentences yet? We suggest some.','You get your 3 reels within 72 h of receiving them.'], why:WHY_LOOP }
+  };
+  const bg = document.getElementById('sheet'), vid = document.getElementById('sh-v'), $ = id => document.getElementById(id);
+  const li = a => a.map(x => '<li>' + x + '</li>').join('');
+  const close = () => { bg.classList.remove('open'); vid.pause(); document.body.style.overflow = ''; };
+  document.querySelectorAll('.plans .plan').forEach(card => {
+    const name = card.querySelector('h3').textContent.trim(), d = P[name], a = card.querySelector('.btn');
+    if (!d || !a) return;
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const was = card.querySelector('.was'), amt = card.querySelector('.amount');
+      const showWas = was && getComputedStyle(was).display !== 'none' && was.textContent.trim();
+      $('sh-tag').textContent = card.querySelector('.tag').textContent; $('sh-t').textContent = name;
+      $('sh-pr').innerHTML = (showWas ? '<s>' + was.textContent.trim() + '</s>' : '') + amt.innerHTML;
+      $('sh-get').innerHTML = li(d.get); $('sh-how').innerHTML = li(d.how); $('sh-calm').innerHTML = li(CALM); $('sh-why').innerHTML = li(d.why);
+      $('sh-go').href = a.href; $('sh-go').textContent = '🔒 ' + a.textContent.trim();
+      $('sh-cap').textContent = d.cap; vid.poster = 'media/' + d.v + '.jpg'; vid.src = 'media/' + d.v + '.mp4'; vid.play().catch(() => {});
+      bg.classList.add('open'); document.body.style.overflow = 'hidden'; bg.querySelector('.x').focus();
+    });
+  });
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.sheet .x')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bg.classList.contains('open')) close(); });
+})();
 </script>
 </body>
 </html>
