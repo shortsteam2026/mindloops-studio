@@ -109,7 +109,7 @@
   @media(max-width:820px){.steps{grid-template-columns:1fr;gap:34px}}
 
   /* PRIX */
-  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
   .plan{background:var(--dark2);border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column}
   .plan.pick{border:2px solid var(--hot)}
   .plan .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);min-height:1.4em}
@@ -122,18 +122,17 @@
   .safe{margin-top:22px;color:var(--mute);font-size:14px}
   @media(max-width:1000px){.plans{grid-template-columns:1fr 1fr}}
   @media(max-width:620px){.plans{grid-template-columns:1fr;max-width:440px}}
-  /* Etiquette prix de lancement (04/12) : couleurs du logo, compteur */
-  .launch{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:10px 18px 10px 14px;border-radius:999px;
-    background:linear-gradient(#0F1118,#0F1118) padding-box,var(--grad) border-box;border:2px solid transparent;font-size:15px;
-    box-shadow:0 0 28px rgba(25,227,238,.18),0 0 28px rgba(255,79,216,.14)}
-  .launch b{font-family:"Space Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .launch .cd{color:var(--mute)}
-  .launch em{font-style:normal;font-family:"Space Grotesk",sans-serif;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
-  .launch .dot{width:9px;height:9px;border-radius:50%;background:var(--hot2);box-shadow:0 0 10px var(--hot2);animation:pulse 1.4s infinite}
-  @keyframes pulse{50%{opacity:.35}}
+  /* Offre de lancement (04/12 v2) : pastille -x %, prix barre, minuteur en bas de carte */
+  .plan{position:relative}
+  .plan .off{position:absolute;top:-14px;right:16px;transform:rotate(6deg);padding:6px 12px;border-radius:10px;background:var(--grad);
+    color:#06070B;font:800 17px/1 "Space Grotesk",sans-serif;box-shadow:0 0 22px rgba(255,79,216,.45)}
+  .plan .was{margin-top:12px;color:var(--mute);font-size:20px;font-weight:600}
+  .plan .was s{text-decoration-color:var(--hot2);text-decoration-thickness:3px}
+  .plan .amount{margin-top:0;white-space:nowrap;font-size:46px}
   .plan .amount small{font-size:18px;color:var(--mute);font-weight:600;letter-spacing:0}
-  .plan .later{font-size:13px;font-weight:700;color:var(--hot2);margin-bottom:8px}
+  .plan .timer{margin-top:12px;text-align:center;font-size:13px;white-space:nowrap;color:var(--mute)}
+  .plan .timer b{color:#fff;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+  .hero-was{color:var(--mute);font-size:.55em;text-decoration-color:var(--hot2);text-decoration-thickness:3px;margin-right:6px}
   .hero-tag{display:inline-block;margin-left:10px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--grad);color:#06070B;vertical-align:middle}
 
   /* QUESTIONS (accordeons) */
@@ -216,7 +215,7 @@
       <p class="pre">Over</p>
       <p class="big" data-count="1819340">1,819,340</p>
       <p class="post">views on Instagram for the animated reels we make.</p>
-      <div class="price"><b>49 €</b><span>for 3 looping reels, made from your sentences <a class="hero-tag" href="#prices">Launch price · until 18 Dec</a></span></div>
+      <div class="price"><b><s class="hero-was">79 €</s> 49 €</b><span>for 3 looping reels, made from your sentences <a class="hero-tag" href="#prices">-38% · until 18 Dec</a></span></div>
       <a class="btn" href="#prices">Get my reels</a>
       <ul class="ticks"><li>Delivered in 72 h</li><li>Nothing to film</li><li>Not happy? Full refund</li></ul>
       <span class="src">Instagram views of @becurious_tv, @becuriousfr and @mindloops.visuals (every reel counted), read on 3 December 2026.</span>
@@ -306,18 +305,21 @@
   <div class="wrap">
     <span class="kick">Prices</span>
     <h2>Your posts, done. Pick how many.</h2>
-    <!-- 04/12 (Victor) : prix de lancement jusqu'au 18/12 23:59 Paris, puis les prix normaux (data-after) ; le script
-         en bas bascule seul prix et liens Stripe a l'echeance. Pas de faux prix barre : on annonce la hausse a venir. -->
-    <div class="launch" data-end="2026-12-18T23:59:59+01:00"><span class="dot"></span><b>Launch prices</b><span class="cd">ends in <em data-cd>14d 00h 00m 00s</em></span></div>
-    <div class="plans">
-      <div class="plan pick"><span class="tag">Your method, explained</span><h3>Explainer Short</h3><div class="amount" data-after="249 €">149 €</div><p class="later">249 € from 19 Dec</p><p class="per">A 30-45 s animated Short that explains your idea · voice-over EN or FR · subtitles · 7 days</p>
-        <a class="btn" href="https://buy.stripe.com/cNi4gz1Kof0XgGq2paa3u02" data-after="https://buy.stripe.com/eVq8wPbkY063eyi2paa3u07">Order it</a></div>
-      <div class="plan"><span class="tag">Never run out of posts</span><h3>Loop Month</h3><div class="amount" data-after="149 €">99 €<small>/month</small></div><p class="later">149 €/month from 19 Dec · subscribe before: 99 € kept</p><p class="per">12 loops every month in your colours · music included · cancel anytime</p>
-        <a class="btn" href="https://buy.stripe.com/3cI5kD1KocSP0HsfbWa3u03" data-after="https://buy.stripe.com/7sY14n0Gk8Czduegg0a3u04">Subscribe</a></div>
-      <div class="plan"><span class="tag">A month of posts, done</span><h3>Loop Ten</h3><div class="amount" data-after="199 €">129 €</div><p class="later">199 € from 19 Dec</p><p class="per">10 loops in your colours · one payment · 7 days</p>
-        <a class="btn" href="https://buy.stripe.com/eVq7sL74I2ebai24xia3u01" data-after="https://buy.stripe.com/9B6fZh74IcSP9dYe7Sa3u06">Order Loop Ten</a></div>
-      <div class="plan"><span class="tag">3 posts to try us</span><h3>Loop Trio</h3><div class="amount" data-after="79 €">49 €</div><p class="later">79 € from 19 Dec</p><p class="per">3 loops of 6-9 s from your sentences · music included · 72 h</p>
-        <a class="btn" href="https://buy.stripe.com/9B68wPfBeg51fCm6Fqa3u00" data-after="https://buy.stripe.com/9B64gzfBe4mj89Ue7Sa3u05">Order the Trio</a></div>
+    <!-- 04/12 (Victor, v2) : prix de lancement jusqu'au 18/12 23:59 Paris. Prix barre = prix NORMAL reellement applique
+         des le 19/12 (le script bascule seul prix + liens Stripe) : c'est un prix de lancement, pas un faux prix anterieur. -->
+    <div class="plans" data-end="2026-12-18T23:59:59+01:00">
+      <div class="plan pick"><span class="off">-40%</span><span class="tag">Your ideas, explained every week</span><h3>Explainer Month</h3>
+        <div class="was"><s>799 €<small>/month</small></s></div><div class="amount" data-after="799 €">479 €<small>/month</small></div><p class="per">4 animated Shorts of 30-45 s a month · voice-over EN or FR · subtitles · price kept while subscribed</p>
+        <a class="btn" href="https://buy.stripe.com/5kQeVdbkY9GD9dY5Bma3u08" data-after="https://buy.stripe.com/fZu7sL60E6ur1LwbZKa3u09">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
+      <div class="plan"><span class="off">-40%</span><span class="tag">Never run out of posts</span><h3>Loop Month</h3>
+        <div class="was"><s>165 €<small>/month</small></s></div><div class="amount" data-after="165 €">99 €<small>/month</small></div><p class="per">12 loops of 6-9 s a month in your colours · music included · price kept while subscribed</p>
+        <a class="btn" href="https://buy.stripe.com/3cI5kD1KocSP0HsfbWa3u03" data-after="https://buy.stripe.com/cNieVd9cQg51cqa0h2a3u0a">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
+      <div class="plan"><span class="off">-40%</span><span class="tag">One idea, explained</span><h3>Explainer Short</h3>
+        <div class="was"><s>249 €</s></div><div class="amount" data-after="249 €">149 €</div><p class="per">One 30-45 s animated Short · voice-over EN or FR · subtitles · 7 days</p>
+        <a class="btn" href="https://buy.stripe.com/cNi4gz1Kof0XgGq2paa3u02" data-after="https://buy.stripe.com/eVq8wPbkY063eyi2paa3u07">Order it</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
+      <div class="plan"><span class="off">-38%</span><span class="tag">3 posts to try us</span><h3>Loop Trio</h3>
+        <div class="was"><s>79 €</s></div><div class="amount" data-after="79 €">49 €</div><p class="per">3 loops of 6-9 s from your sentences · music included · 72 h</p>
+        <a class="btn" href="https://buy.stripe.com/9B68wPfBeg51fCm6Fqa3u00" data-after="https://buy.stripe.com/9B64gzfBe4mj89Ue7Sa3u05">Order the Trio</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
     </div>
     <p class="safe">🔒 Secure payment by Stripe · Refund guarantee on every pack</p>
   </div>
@@ -414,13 +416,14 @@
       countUp(en.target, +en.target.dataset.v, 1600); }), {threshold: .6});
     document.querySelectorAll('.shot .n').forEach(n => { n.dataset.v = n.textContent.replace(/\D/g, ''); n.textContent = '0'; io.observe(n); });
   }
-// 04/12 : compteur des prix de lancement ; a l'echeance, prix et liens passent seuls aux prix normaux (data-after)
+// 04/12 v2 : minuteur de l'offre de lancement dans chaque carte ; a l'echeance, prix normaux + liens normaux (data-after)
 (() => {
-  const box = document.querySelector('.launch'); if (!box) return;
-  const end = new Date(box.dataset.end).getTime(), out = box.querySelector('[data-cd]'), p2 = n => String(n).padStart(2, '0');
+  const plans = document.querySelector('.plans[data-end]'); if (!plans) return;
+  const end = new Date(plans.dataset.end).getTime(), outs = plans.querySelectorAll('[data-cd]'), p2 = n => String(n).padStart(2, '0');
   const flip = () => {
-    box.remove(); document.querySelectorAll('.plan .later, .hero-tag').forEach(e => e.remove());
-    document.querySelectorAll('.plan [data-after]').forEach(e => {
+    plans.querySelectorAll('.off, .was, .timer').forEach(e => e.remove());
+    document.querySelectorAll('.hero-tag, .hero-was').forEach(e => e.remove());
+    plans.querySelectorAll('[data-after]').forEach(e => {
       if (e.tagName === 'A') e.href = e.dataset.after;
       else e.innerHTML = e.dataset.after + (e.querySelector('small') ? '<small>/month</small>' : '');
     });
@@ -431,7 +434,8 @@
     let s = Math.floor((end - Date.now()) / 1000);
     if (s <= 0) { flip(); return; }
     const d = Math.floor(s / 86400); s %= 86400;
-    out.textContent = `${d}d ${p2(Math.floor(s / 3600))}h ${p2(Math.floor(s % 3600 / 60))}m ${p2(s % 60)}s`;
+    const t = `${d}d ${p2(Math.floor(s / 3600))}h ${p2(Math.floor(s % 3600 / 60))}m ${p2(s % 60)}s`;
+    outs.forEach(o => o.textContent = t);
     setTimeout(tick, 1000);
   };
   tick();
