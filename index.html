@@ -277,6 +277,17 @@
   @media(max-width:860px){.bubble{width:42px;height:42px;right:8px;bottom:78px;font-size:19px}.price span .hero-tag{display:table;margin:10px 0 0}}
   @media(min-width:1001px){.plan .tag{min-height:2.9em}}   /* prix alignes d'une carte a l'autre */
   .plans .plan.pick{box-shadow:0 0 0 1px var(--hot),0 24px 60px -24px rgba(25,227,238,.45)}
+  /* Victor 04/12 : chaque chaine sur sa ligne, avec sa photo de profil, clic -> Instagram */
+  .chans{display:grid;width:max-content;max-width:100%;gap:10px;margin-top:14px}
+  .chan{display:flex;align-items:center;gap:12px;padding:7px 16px 7px 7px;border-radius:999px;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,box-shadow .2s}
+  .chan img{width:44px;height:44px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#19E3EE,#FF4FD8);object-fit:cover}
+  .chan span{display:flex;flex-direction:column;line-height:1.15}
+  .chan b{font:700 16px "Space Grotesk",sans-serif}
+  .chan i{font-style:normal;font-size:13px;color:var(--mute)}
+  .chan em{font-style:normal;margin-left:auto;padding-left:14px;color:var(--hot);font-weight:800;transition:transform .2s}
+  .chan:hover{transform:translateY(-2px);border-color:rgba(25,227,238,.5);box-shadow:0 8px 26px -10px rgba(25,227,238,.5)}
+  .chan:hover em{transform:translate(2px,-2px)}
 </style>
 </head>
 <body>
@@ -294,7 +305,11 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="who">The studio behind BeCurious and Mindloops</span>
+      <span class="who">The studio behind</span>
+      <div class="chans">
+        <a class="chan" href="https://www.instagram.com/becurious_tv/" target="_blank" rel="noopener"><img src="media/pp_becurious.jpg" alt="" width="44" height="44"><span><b>BeCurious</b><i>@becurious_tv</i></span><em aria-hidden="true">↗</em></a>
+        <a class="chan" href="https://www.instagram.com/mindloops.visuals/" target="_blank" rel="noopener"><img src="media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops</b><i>@mindloops.visuals</i></span><em aria-hidden="true">↗</em></a>
+      </div>
       <p class="pre">Over</p>
       <p class="big" data-count="1819340" aria-label="1,819,340"><span class="cnt" aria-hidden="true"><span class="ghost">1,819,340</span><span class="live">1,819,340</span></span></p>
       <p class="post">views on Instagram for the animated reels we make.</p>
