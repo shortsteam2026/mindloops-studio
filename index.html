@@ -550,8 +550,10 @@
 </script>
 <script>
 (function(){var v=document.getElementById('wwa'),b=document.getElementById('wwa-snd');if(!v||!b)return;
-b.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;v.play();b.textContent='🔇 Mute';b.classList.add('on');b.setAttribute('aria-label','Turn sound off')}
-else{v.muted=true;b.textContent='🔊 Tap for sound';b.classList.remove('on');b.setAttribute('aria-label','Turn sound on')}});})();
+function silence(){v.muted=true;v.loop=true;b.textContent='🔊 Tap for sound';b.classList.remove('on');b.setAttribute('aria-label','Turn sound on')}
+b.addEventListener('click',function(){if(v.muted){v.loop=false;v.muted=false;v.currentTime=0;v.play();b.textContent='🔇 Mute';b.classList.add('on');b.setAttribute('aria-label','Turn sound off')}
+else{silence()}});
+v.addEventListener('ended',function(){silence();v.currentTime=0;v.play()});})();
 </script>
 </body>
 </html>
