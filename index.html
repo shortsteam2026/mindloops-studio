@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>Mindloops Studio | Animated reels, made from one sentence</title>
 <meta name="description" content="The studio behind BeCurious and Mindloops. Over 1.8 million views on Instagram. Send one sentence, get a looping animated reel. From 49 €, delivered in 72 hours. Not happy? Full refund.">
 <meta property="og:title" content="Mindloops Studio">
@@ -256,17 +257,37 @@
   .sheet .alt{display:block;text-align:center;margin-top:12px;color:var(--mute);font-size:14px}
   .sheet .fine{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
   @media(max-width:720px){.sheet{grid-template-columns:minmax(0,1fr);padding:26px 18px;gap:10px}.sheet .prev{display:none}.sheet .go{bottom:-26px}}
+  /* v8 (Victor 04/12 « les chiffres beuguent ») : compteur a largeur reservee (chiffre final fantome dessous),
+     pas de flash 1,819,340 -> 0, la lueur arrive a la fin (un filtre recalcule a chaque image saccadait sur mobile) */
+  .cnt{display:inline-grid;font-variant-numeric:tabular-nums}
+  .cnt>span{grid-area:1/1;text-align:left}
+  .cnt .ghost{visibility:hidden}
+  .big{filter:none;transition:filter .8s}
+  .big.done{filter:drop-shadow(0 0 26px rgba(25,227,238,.3))}
+  .js .cnt:not(.go) .live{visibility:hidden}
+  h1,h2,h3,.big,.price b,.shot .n,.step .num,.plan .amount,.sheet .pr,.logo,.btn,summary{font-weight:700}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.big{transition:none}}
+  .plan{transition:transform .2s,box-shadow .2s}
+  .plan:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(25,227,238,.35)}
+  /* le 1er telephone des rangees etait colle au bord (aimantation sans marge) */
+  .shots,.reel-row{scroll-padding-inline:22px}
+  /* mobile : la bulle « ? » cachait la source sous le prix ; la barre du bas a deja « A question? » */
+  @media(max-width:860px){.bubble{display:none}.price span .hero-tag{display:table;margin:10px 0 0}}
+  @media(min-width:1001px){.plan .tag{min-height:2.9em}}   /* prix alignes d'une carte a l'autre */
+  .plans .plan.pick{box-shadow:0 0 0 1px var(--hot),0 24px 60px -24px rgba(25,227,238,.45)}
 </style>
 </head>
 <body>
 
 <div class="stage">
 <div class="bgreels" aria-hidden="true">
-  <div class="bgcol"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/s007_steps.mp4" poster="media/s007_steps.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s002_circle.jpg" alt="" loading="lazy"><img src="media/bc_lucky.jpg" alt="" loading="lazy"><img src="media/s007_steps.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/p003_cradle.mp4" poster="media/p003_cradle.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/s004_monday.mp4" poster="media/s004_monday.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/p002_fine.mp4" poster="media/p002_fine.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/p003_cradle.jpg" alt="" loading="lazy"><img src="media/s004_monday.jpg" alt="" loading="lazy"><img src="media/p002_fine.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/s003_knot.mp4" poster="media/s003_knot.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/bc_morning.mp4" poster="media/bc_morning.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/p004_shadow.mp4" poster="media/p004_shadow.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s003_knot.jpg" alt="" loading="lazy"><img src="media/bc_morning.jpg" alt="" loading="lazy"><img src="media/p004_shadow.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/s006_climb.mp4" poster="media/s006_climb.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/s007_steps.mp4" poster="media/s007_steps.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s006_climb.jpg" alt="" loading="lazy"><img src="media/s002_circle.jpg" alt="" loading="lazy"><img src="media/s007_steps.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/s004_monday.mp4" poster="media/s004_monday.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="media/p003_cradle.mp4" poster="media/p003_cradle.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/bc_lucky.jpg" alt="" loading="lazy"><img src="media/s004_monday.jpg" alt="" loading="lazy"><img src="media/p003_cradle.jpg" alt="" loading="lazy"></div>
+  <div class="bgcol"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/bc_lucky.jpg" alt=""><img src="media/s007_steps.jpg" alt=""><img src="media/s002_circle.jpg" alt="" loading="lazy"><img src="media/bc_lucky.jpg" alt="" loading="lazy"><img src="media/s007_steps.jpg" alt="" loading="lazy"></div>
+  <div class="bgcol"><video src="media/p003_cradle.mp4" poster="media/p003_cradle.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s004_monday.jpg" alt=""><img src="media/p002_fine.jpg" alt=""><img src="media/p003_cradle.jpg" alt="" loading="lazy"><img src="media/s004_monday.jpg" alt="" loading="lazy"><img src="media/p002_fine.jpg" alt="" loading="lazy"></div>
+  <div class="bgcol"><video src="media/s003_knot.mp4" poster="media/s003_knot.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/bc_morning.jpg" alt=""><img src="media/p004_shadow.jpg" alt=""><img src="media/s003_knot.jpg" alt="" loading="lazy"><img src="media/bc_morning.jpg" alt="" loading="lazy"><img src="media/p004_shadow.jpg" alt="" loading="lazy"></div>
+  <div class="bgcol"><video src="media/s006_climb.mp4" poster="media/s006_climb.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s002_circle.jpg" alt=""><img src="media/s007_steps.jpg" alt=""><img src="media/s006_climb.jpg" alt="" loading="lazy"><img src="media/s002_circle.jpg" alt="" loading="lazy"><img src="media/s007_steps.jpg" alt="" loading="lazy"></div>
+  <div class="bgcol"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s004_monday.jpg" alt=""><img src="media/p003_cradle.jpg" alt=""><img src="media/bc_lucky.jpg" alt="" loading="lazy"><img src="media/s004_monday.jpg" alt="" loading="lazy"><img src="media/p003_cradle.jpg" alt="" loading="lazy"></div>
 </div>
 <div class="top"><div class="wrap"><a class="logo" href="#"><img src="media/logo.png" alt="">Mindloops Studio</a><nav class="handles"><a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a><a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a><a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a></nav></div></div>
 
@@ -275,7 +296,7 @@
     <div>
       <span class="who">The studio behind BeCurious and Mindloops</span>
       <p class="pre">Over</p>
-      <p class="big" data-count="1819340">1,819,340</p>
+      <p class="big" data-count="1819340" aria-label="1,819,340"><span class="cnt" aria-hidden="true"><span class="ghost">1,819,340</span><span class="live">1,819,340</span></span></p>
       <p class="post">views on Instagram for the animated reels we make.</p>
       <div class="price"><b><s class="hero-was">79 €</s> 49 €</b><span>for 3 looping reels, made from your sentences <a class="hero-tag" href="#prices">-38% · until 18 Dec</a></span></div>
       <a class="btn" href="#prices">Get my reels</a>
@@ -301,15 +322,15 @@
   </div>
   <div class="shots">
     <div class="shot"><div class="phone"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline></video></div>
-      <div class="n">1,725,974</div><div class="u">views</div><div class="t">The lucky cigarette</div><div class="c">@becurious_tv · Instagram</div></div>
+      <div class="n" aria-label="1,725,974"><span class="cnt" aria-hidden="true"><span class="ghost">1,725,974</span><span class="live">1,725,974</span></span></div><div class="u">views</div><div class="t">The lucky cigarette</div><div class="c">@becurious_tv · Instagram</div></div>
     <div class="shot"><div class="phone"><video src="media/bc_morning.mp4" poster="media/bc_morning.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n">77,216</div><div class="u">views</div><div class="t">Why mornings start like that</div><div class="c">@becurious_tv · Instagram</div></div>
+      <div class="n" aria-label="77,216"><span class="cnt" aria-hidden="true"><span class="ghost">77,216</span><span class="live">77,216</span></span></div><div class="u">views</div><div class="t">Why mornings start like that</div><div class="c">@becurious_tv · Instagram</div></div>
     <div class="shot"><div class="phone"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n">2,633</div><div class="u">views · watched more than once</div><div class="t">Perfectionist or finisher</div><div class="c">@mindloops.visuals · Instagram</div></div>
+      <div class="n" aria-label="2,633"><span class="cnt" aria-hidden="true"><span class="ghost">2,633</span><span class="live">2,633</span></span></div><div class="u">views · watched more than once</div><div class="t">Perfectionist or finisher</div><div class="c">@mindloops.visuals · Instagram</div></div>
     <div class="shot"><div class="phone"><video src="media/s004_monday.mp4" poster="media/s004_monday.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n">1,447</div><div class="u">views</div><div class="t">Starting Monday</div><div class="c">@mindloops.visuals · Instagram</div></div>
+      <div class="n" aria-label="1,447"><span class="cnt" aria-hidden="true"><span class="ghost">1,447</span><span class="live">1,447</span></span></div><div class="u">views</div><div class="t">Starting Monday</div><div class="c">@mindloops.visuals · Instagram</div></div>
     <div class="shot"><div class="phone"><video src="media/p002_fine.mp4" poster="media/p002_fine.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n">1,368</div><div class="u">views</div><div class="t">Everyone saw the smile</div><div class="c">@mindloops.visuals · Instagram</div></div>
+      <div class="n" aria-label="1,368"><span class="cnt" aria-hidden="true"><span class="ghost">1,368</span><span class="live">1,368</span></span></div><div class="u">views</div><div class="t">Everyone saw the smile</div><div class="c">@mindloops.visuals · Instagram</div></div>
   </div>
   <div class="wrap"><span class="src">Instagram Insights, read on 4 December 2026. We never round up. Big hits are rare: most of our reels get a few thousand views.</span></div>
 </section>
@@ -353,7 +374,7 @@
     <figure><video src="media/p004_shadow.mp4" poster="media/p004_shadow.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>Fear, seen from far away</b><span><a href="https://www.instagram.com/reel/Dgde2mIhl87/" rel="noopener">Instagram</a>, 2 Dec 2026</span></figcaption></figure>
     <figure><video src="media/s003_knot.mp4" poster="media/s003_knot.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>One knot in a long line</b><span><a href="https://www.instagram.com/reel/Dgdr0tXB-9r/" rel="noopener">Instagram</a>, 3 Dec 2026</span></figcaption></figure>
     <figure><video src="media/s001_comfort.mp4" poster="media/s001_comfort.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>Your comfort zone grows when you leave it</b><span><a href="https://www.instagram.com/reel/DgfcB8ehUvr/" rel="noopener">Instagram</a>, 3 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/s007_steps.mp4" poster="media/s007_steps.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>Motivation sprints, discipline climbs</b><span><a href="https://www.instagram.com/reel/Dgfkkt1APNG/" rel="noopener">Instagram</a>, 2026-12-03</span></figcaption></figure>
+    <figure><video src="media/s007_steps.mp4" poster="media/s007_steps.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>Motivation sprints, discipline climbs</b><span><a href="https://www.instagram.com/reel/Dgfkkt1APNG/" rel="noopener">Instagram</a>, 3 Dec 2026</span></figcaption></figure>
     <!--/REELS-->
   </div>
 </section>
@@ -473,20 +494,33 @@
   input.addEventListener('input', update);
   document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { input.value = b.textContent; update(); }));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(v => v.removeAttribute('autoplay'));
-  // v7 : les chiffres montent jusqu'a leur vraie valeur (le gros chiffre a l'arrivee, ceux des reels quand on les voit)
+  // v8 (04/12) : les chiffres montent jusqu'a leur vraie valeur, sans flash ni saut de largeur ; le gros chiffre apres
+  // le chargement des polices (sinon il change de police en plein comptage), ceux des reels quand on les voit.
   const fmt = n => Math.round(n).toLocaleString('en-US');
-  function countUp(el, target, ms) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(box, ms, done) {
+    const live = box.querySelector('.live'), target = +box.querySelector('.ghost').textContent.replace(/\D/g, '');
+    if (still) { box.classList.add('go'); if (done) done(); return; }
+    live.textContent = '0'; box.classList.add('go');
     const t0 = performance.now();
     (function step(t) { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 4);
-      el.textContent = fmt(target * e); if (k < 1) requestAnimationFrame(step); })(t0);
+      live.textContent = fmt(target * e); if (k < 1) requestAnimationFrame(step); else if (done) done(); })(t0);
   }
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bigBox = document.querySelector('.big .cnt');
+  const startBig = () => requestAnimationFrame(() => countUp(bigBox, 2200, () => bigBox.parentNode.classList.add('done')));
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))])
+    .then(() => setTimeout(startBig, 150));
+  const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target);
+    countUp(en.target, 1500); }), {threshold: .6});
+  document.querySelectorAll('.shot .cnt').forEach(n => io.observe(n));
+  // les videos hors de l'ecran se mettent en pause (une trentaine tournaient en meme temps : page saccadee sur mobile)
+  const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.target;
+    if (en.isIntersecting) { if (!still && v.hasAttribute('autoplay')) v.play().catch(() => {}); } else if (!v.closest('.sheet')) v.pause(); }), {rootMargin: '200px'});
+  document.querySelectorAll('video[autoplay]').forEach(v => vio.observe(v));
+  // titres et blocs qui apparaissent doucement en arrivant a l'ecran
   if (!still) {
-    const big = document.querySelector('.big[data-count]');
-    big.textContent = '0'; setTimeout(() => countUp(big, +big.dataset.count, 2600), 250);
-    const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target);
-      countUp(en.target, +en.target.dataset.v, 1600); }), {threshold: .6});
-    document.querySelectorAll('.shot .n').forEach(n => { n.dataset.v = n.textContent.replace(/\D/g, ''); n.textContent = '0'; io.observe(n); });
+    const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }), {threshold: .15});
+    document.querySelectorAll('section:not(.hero) h2, .shots, .demo, .reel-row, .steps, .plans, .faq details, .end .btn').forEach(el => { el.classList.add('reveal'); rio.observe(el); });
   }
 // 04/12 v2 : minuteur de l'offre de lancement dans chaque carte ; a l'echeance, prix normaux + liens normaux (data-after)
 (() => {
