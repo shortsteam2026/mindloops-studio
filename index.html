@@ -10,6 +10,12 @@
 <meta property="og:description" content="Over 1.8 million views on our animated Shorts. Send one sentence, get a reel that loops.">
 <meta property="og:image" content="media/s002_circle.jpg">
 <link rel="icon" href="media/logo.png">
+<link rel="canonical" href="https://mindloopsstudio.com/">
+<link rel="alternate" hreflang="en" href="https://mindloopsstudio.com/">
+<link rel="alternate" hreflang="fr" href="https://mindloopsstudio.com/fr/">
+<link rel="alternate" hreflang="es" href="https://mindloopsstudio.com/es/">
+<link rel="alternate" hreflang="de" href="https://mindloopsstudio.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://mindloopsstudio.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -292,6 +298,13 @@
   .plans.edit{grid-template-columns:repeat(3,1fr)}
   @media(max-width:1000px){.plans.edit{grid-template-columns:1fr 1fr}}
   @media(max-width:620px){.plans.edit{grid-template-columns:1fr}}
+  /* 06/12 soir (Victor) : page en 4 langues, selecteur en haut a droite */
+  .top .handles{margin-left:auto}
+  .langs{display:flex;gap:2px;font:700 13px/1 "Space Grotesk",sans-serif;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:3px}
+  .langs a{padding:7px 9px;border-radius:7px;text-decoration:none;color:#fff;opacity:.7}
+  .langs a:hover{opacity:1}
+  .langs a[aria-current]{opacity:1;background:var(--grad);color:#06070B}
+  @media(max-width:560px){.langs{margin-left:auto}.langs a{padding:7px 7px}}
 </style>
 </head>
 <body>
@@ -304,7 +317,7 @@
   <div class="bgcol"><video src="media/s006_climb.mp4" poster="media/s006_climb.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s002_circle.jpg" alt=""><img src="media/s007_steps.jpg" alt=""><img src="media/s006_climb.jpg" alt="" loading="lazy"><img src="media/s002_circle.jpg" alt="" loading="lazy"><img src="media/s007_steps.jpg" alt="" loading="lazy"></div>
   <div class="bgcol"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s004_monday.jpg" alt=""><img src="media/p003_cradle.jpg" alt=""><img src="media/bc_lucky.jpg" alt="" loading="lazy"><img src="media/s004_monday.jpg" alt="" loading="lazy"><img src="media/p003_cradle.jpg" alt="" loading="lazy"></div>
 </div>
-<div class="top"><div class="wrap"><a class="logo" href="#"><img src="media/logo.png" alt="">Mindloops Studio</a><nav class="handles"><a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a><a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a><a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a></nav></div></div>
+<div class="top"><div class="wrap"><a class="logo" href="#"><img src="media/logo.png" alt="">Mindloops Studio</a><nav class="handles"><a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a><a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a><a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a></nav><nav class="langs" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/fr/" hreflang="fr" lang="fr">FR</a><a href="/es/" hreflang="es" lang="es">ES</a><a href="/de/" hreflang="de" lang="de">DE</a></nav></div></div>
 
 <section class="hero">
   <div class="wrap">
@@ -467,8 +480,8 @@
     <details><summary>Is the voice a real person?</summary><p>No, the Explainer uses a synthetic voice, and we say so. The loops have no voice.</p></details>
     <details><summary>Will my post get muted for music?</summary><p>No. We use music we make ourselves or royalty-free tracks.</p></details>
     <details><summary>How do I cancel a subscription?</summary><p>Whenever you want: press <b>Cancel my subscription</b> at the bottom of this page, type your email and your receipt number, send. No email to write, no call. It stops at the end of the month you have paid for, and we confirm by email within 24 h.</p></details>
-      <details><summary>Who are you?</summary><p>A new studio in France, run by Victor. We make BeCurious (animated Shorts with voice) and Mindloops (silent motion loops). No fake reviews here: just our reels and their dated numbers. <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a></p></details>
-    <details><summary>Do you work in French?</summary><p>Oui. English and French.</p></details>
+      <details><summary>Who are you?</summary><p>A new studio in France, run by Victor. We make BeCurious (animated Shorts with voice) and Mindloops (silent motion loops). No fake reviews here: just our reels and their dated numbers. <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a></p></details>
+    <details><summary>Do you work in other languages?</summary><p>Yes. This page and our emails are in English, French, Spanish and German. Voice-overs and subtitles: English or French.</p></details>
   </div>
 </section>
 
@@ -477,7 +490,7 @@
     <span class="kick">Free sample</span>
     <h2>Got a sentence you keep coming back to?</h2>
     <p class="sub">That's usually the one. Send it, the first loop is free.</p>
-    <a class="btn" href="mailto:mindloops.studio@gmail.com?subject=Free%20sample%20loop">Get my free loop</a>
+    <a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Free%20sample%20loop">Get my free loop</a>
   </div>
 </section>
 
@@ -485,8 +498,8 @@
   <div class="wrap">
     <!-- Resiliation (04/12 v3) : formulaire dans la page (FormSubmit -> mindloops.studio@gmail.com), resilie a la main sous 24 h -->
     <button class="cancel" id="cancel" type="button" data-open="cancelp">Cancel my subscription</button><br>
-    © 2026 Mindloops Studio · <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a><br>
-    <a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a> · <a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a> · <a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a> (French) · Payments by Stripe · Updated 4 December 2026
+    © 2026 Mindloops Studio · <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a><br>
+    <a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a> · <a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a> · <a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a> (French) · Payments by Stripe · Updated 6 December 2026
   </div>
 </footer>
 
@@ -612,7 +625,7 @@
     <button class="btn" type="submit">Send</button>
     <p class="msg" aria-live="polite"></p>
   </form>
-  <p style="margin-top:10px">We answer within 24 h, in English or French.</p>
+  <p style="margin-top:10px">We answer within 24 h, in English, French, Spanish or German.</p>
 </div>
 <button class="bubble" type="button" data-open="helpp" aria-label="Help and support">?</button>
 <script>
@@ -643,7 +656,7 @@
       msg.textContent = cancel ? 'Done. Your request is in. We confirm by email within 24 h; nothing more is charged after the period you paid for.' : 'Sent. We answer within 24 h.';
     } catch (err) {
       msg.className = 'msg err';
-      msg.innerHTML = 'It did not go through. Please write to <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a>.';
+      msg.innerHTML = 'It did not go through. Please write to <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a>.';
     }
     btn.disabled = false;
   }));
@@ -673,7 +686,7 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
       <h4>If you don't like it</h4><ul class="calm" id="sh-calm"></ul>
       <h4>Why us</h4><ul id="sh-why"></ul>
       <a class="btn go" id="sh-go" href="#">🔒 Continue to secure payment</a>
-      <a class="alt" href="mailto:mindloops.studio@gmail.com?subject=Free%20sample%20loop">Not sure yet? Get a free 7-second sample first →</a>
+      <a class="alt" href="mailto:contact@mindloopsstudio.com?subject=Free%20sample%20loop">Not sure yet? Get a free 7-second sample first →</a>
       <p class="fine">Payment on Stripe's secure page · For businesses and creators (professional use) · <a href="legal.html#terms">Terms</a></p>
     </div>
   </div>
