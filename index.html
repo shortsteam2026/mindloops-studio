@@ -3,716 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add("js")</script>
-<title>Mindloops Studio | Animated reels, made from one sentence</title>
-<meta name="description" content="The studio behind BeCurious and Mindloops. Over 1.8 million views on Instagram. Send one sentence, get a looping animated reel. From 49 €, delivered in 72 hours. Not happy? Full refund.">
-<meta property="og:title" content="Mindloops Studio">
-<meta property="og:description" content="Over 1.8 million views on our animated Shorts. Send one sentence, get a reel that loops.">
-<meta property="og:image" content="media/s002_circle.jpg">
+<title>Mindloops Studio | Short video production &amp; editing for creators and small brands</title>
+<meta name="description" content="A small video studio in France. We edit your footage into Reels, TikToks and YouTube Shorts, and make animated videos from a single sentence. Captions, motion design, vertical format. Free sample.">
+<link rel="canonical" href="https://mindloopsstudio.com/">
+<link rel="alternate" hreflang="en" href="https://mindloopsstudio.com/">
+<link rel="alternate" hreflang="fr" href="https://mindloopsstudio.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://mindloopsstudio.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mindloops Studio | Short video production &amp; editing for creators and small brands">
+<meta property="og:description" content="We edit your videos and make animated Shorts for creators and small brands. Ask for a free sample.">
+<meta property="og:url" content="https://mindloopsstudio.com/">
+<meta property="og:image" content="https://mindloopsstudio.com/media/bc_lucky.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Mindloops Studio", "url": "https://mindloopsstudio.com/", "email": "contact@mindloopsstudio.com", "image": "https://mindloopsstudio.com/media/logo.png", "description": "A small video studio in France. We edit your footage into Reels, TikToks and YouTube Shorts, and make animated videos from a single sentence. Captions, motion design, vertical format. Free sample.", "areaServed": "Worldwide", "knowsLanguage": ["en", "fr"], "address": {"@type": "PostalAddress", "addressCountry": "FR"}, "sameAs": ["https://www.instagram.com/mindloops.visuals/", "https://www.instagram.com/becurious_tv/", "https://www.instagram.com/becuriousfr/"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you edit videos I filmed myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Send us your footage and tell us the style you like. We cut it for Reels, TikTok or YouTube Shorts, add subtitles, clean the sound and give you the final files. We can also cut short clips out of a longer video or a podcast."}}, {"@type": "Question", "name": "Do you make animated videos if I have nothing to film?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Send a sentence or an idea. We write the script with you, draw the scene and add subtitles, and a voice-over if you want one. The voice is synthetic and we say so."}}, {"@type": "Question", "name": "Can I see a sample first?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free short sample from your own material or sentence, before you decide anything."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Short videos usually take 72 hours to a week, depending on the pack. We confirm the date when we confirm the price."}}, {"@type": "Question", "name": "What if I don't like the result?", "acceptedAnswer": {"@type": "Answer", "text": "One round of changes is included. If you are still not happy, tell us within 7 days of delivery and we refund you in full. Late delivery is refunded too."}}, {"@type": "Question", "name": "Do I keep the rights?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can post the videos on all your accounts and use them in ads. We only show them in our own portfolio if you say yes."}}, {"@type": "Question", "name": "Will my video be muted for music rights?", "acceptedAnswer": {"@type": "Answer", "text": "No. We use music we make ourselves or royalty-free tracks, and we tell you which."}}, {"@type": "Question", "name": "Do you edit long YouTube videos?", "acceptedAnswer": {"@type": "Answer", "text": "Our focus is short vertical video. For long videos, write to us and we will tell you honestly whether we are the right fit."}}, {"@type": "Question", "name": "Which languages?", "acceptedAnswer": {"@type": "Answer", "text": "English and French, for subtitles, scripts and voice-overs."}}, {"@type": "Question", "name": "How do we pay?", "acceptedAnswer": {"@type": "Answer", "text": "We agree on the price by email first. The payment method is given with the confirmation. We never ask for the password of your accounts."}}]}]</script>
 <style>
-  /* v5 (03/12 nuit, notes 90-92 de Victor) : presentation copiee de la reference ia.kinone.fr (work/ref-page/planche.jpg) :
-     un gros chiffre-preuve, UN bouton, preuves dans des telephones, sections courtes sombre/creme, barre fixe en bas.
-     Peu de texte (note 92). Pas de compte a rebours ni de faux prix barre (DIRIGEANT.md §6 : pas de fausse urgence). */
-  :root{
-    /* v6 (Victor 03/12 23:30, variante A) : couleurs du logo infini Mindloops (cyan + rose neon sur noir) */
-    --dark:#06070B; --dark2:#0F1118; --cream:#EEF3F7; --cream2:#E1E8EF;
-    --ink:#0B0D13; --soft:#5A6170; --mute:#9AA3B2;
-    --hot:#19E3EE; --hot2:#FF4FD8; --pink-ink:#C0249E; --grad:linear-gradient(90deg,#19E3EE,#FF4FD8); --line:#1D2230;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--dark);color:#fff;font:17px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:76px}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
-  h2{font-size:clamp(34px,5vw,56px);max-width:16ch}
-  p{margin:0}
-  section{padding:96px 0}
-  .kick{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);margin-bottom:18px}
-  .cream{background:var(--cream);color:var(--ink)}
-  .cream .kick{color:var(--hot2)}
-  .sub{color:var(--mute);font-size:18px;margin-top:18px;max-width:46ch}
-  .cream .sub{color:var(--soft)}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:12px;background:var(--hot);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border:0;transition:background .15s,transform .15s}
-  .btn:hover{background:var(--hot2);transform:translateY(-1px)}
-  .btn::after{content:"→"}
-  .src{display:block;font-size:12px;color:var(--mute);margin-top:14px}
-  .cream .src{color:var(--soft)}
-
-  /* HAUT : logo + chiffre-preuve + un bouton */
-  .top{padding:22px 0 0}
-  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;background:#fff;color:var(--ink);padding:7px 14px 7px 8px;border-radius:12px}
-  .logo img{width:28px;height:28px;border-radius:50%}
-  .hero{padding:56px 0 96px}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:center}
-  .hero .who{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)}
-  .hero .pre{font-size:24px;font-weight:700;margin-top:22px}
-  .big{font-size:clamp(64px,11vw,128px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--hot);margin:4px 0 10px}
-  .hero .post{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.25;max-width:22ch}
-  .price{margin:40px 0 26px;display:flex;align-items:baseline;gap:14px}
-  .price b{font-size:46px;font-weight:800;letter-spacing:-.03em}
-  .price span{color:var(--mute);font-size:16px}
-  .ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;color:#d9d4dc;font-size:15px}
-  .ticks li::before{content:"✓";color:var(--hot);font-weight:800;margin-right:8px}
-  @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding:40px 0 80px}.hero .phone{max-width:300px;margin:0 auto}}
-  .price{flex-wrap:wrap}
-
-  /* TELEPHONES */
-  .phone{position:relative;width:100%;aspect-ratio:9/19;border-radius:40px;background:#050506;padding:11px;box-shadow:0 0 0 2px #2c2a31,0 40px 80px -30px rgba(0,0,0,.8)}
-  .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:12px;background:#050506;z-index:2}
-  .phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;background:#111}
-  .shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 22px 10px;max-width:1080px;margin:0 auto;scrollbar-width:none}
-  .shots::-webkit-scrollbar{display:none}
-  .shot{flex:0 0 220px;scroll-snap-align:start}
-  .shot .n{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--hot);margin-top:20px;line-height:1}
-  .shot .u{font-size:13px;color:var(--mute)}
-  .shot .t{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
-  .shot .c{font-size:13px;color:var(--mute)}
-  .cream .shot .u,.cream .shot .c{color:var(--soft)}
-
-  /* DEMO : la scene suit la phrase */
-  .demo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center;margin-top:48px}
-  .demo .phone{max-width:300px}
-  .screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
-  .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:opacity .45s}
-  .screen video.off{opacity:0}
-  .line-out{position:absolute;top:12%;left:9%;right:9%;text-align:center;color:#fff;font-weight:800;font-size:19px;line-height:1.25;text-shadow:0 0 14px rgba(91,227,242,.6);overflow-wrap:anywhere;z-index:1}
-  .screen.low .line-out{top:auto;bottom:8%}
-  .demo label{display:block;font-weight:800;font-size:15px;margin-bottom:10px}
-  .demo input{width:100%;font:inherit;font-size:19px;padding:16px 18px;border-radius:12px;border:2px solid var(--cream2);background:#fff;color:var(--ink)}
-  .demo input:focus{border-color:var(--hot);outline:none}
-  .matched{font-size:14px;color:var(--soft);margin-top:10px;min-height:1.5em}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chips button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--cream2);background:#fff;color:var(--ink);cursor:pointer}
-  .chips button:hover{border-color:var(--hot)}
-  @media(max-width:820px){.demo{grid-template-columns:1fr;justify-items:center}.demo>div{width:100%}}
-
-  /* EXEMPLES (bloc tenu par scripts/mindloops/site_reels.py entre les marqueurs REELS) */
-  .reel-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 22px 10px;max-width:1080px;margin:0 auto;scrollbar-width:none}
-  .reel-row::-webkit-scrollbar{display:none}
-  .reel-row figure{margin:0;flex:0 0 190px;scroll-snap-align:start}
-  .reel-row video{width:190px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;display:block;border:6px solid #050506;box-shadow:0 0 0 2px #2c2a31}
-  .reel-row figcaption{margin-top:12px;font-size:13px;color:var(--mute);line-height:1.4}
-  .reel-row figcaption b{display:block;color:#fff;font-size:14px}
-  .reel-row figcaption span{display:block}
-
-  /* ETAPES « 1 sur 3 » */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
-  .step .num{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--hot2)}
-  .step .num small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-left:8px;font-weight:800}
-  .step b{display:block;font-size:22px;letter-spacing:-.02em;margin:14px 0 6px}
-  .step p{color:var(--soft);font-size:16px}
-  @media(max-width:820px){.steps{grid-template-columns:1fr;gap:34px}}
-
-  /* PRIX */
-  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-  .plan{background:var(--dark2);border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column}
-  .plan.pick{border:2px solid var(--hot)}
-  .plan .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);min-height:1.4em}
-  .plan h3{font-size:22px;margin-top:8px}
-  .plan .amount{font-size:52px;font-weight:800;letter-spacing:-.04em;margin:12px 0 4px}
-  .plan .per{color:var(--mute);font-size:15px;flex:1}
-  .plan .btn{justify-content:center;margin-top:24px;padding:14px 20px;font-size:16px}
-  .plan:not(.pick) .btn{background:transparent;border:2px solid #3a3640}
-  .plan:not(.pick) .btn:hover{border-color:#fff}
-  .safe{margin-top:22px;color:var(--mute);font-size:14px}
-  @media(max-width:1000px){.plans{grid-template-columns:1fr 1fr}}
-  @media(max-width:620px){.plans{grid-template-columns:1fr;max-width:440px}}
-  /* Offre de lancement (04/12 v2) : pastille -x %, prix barre, minuteur en bas de carte */
-  .plan{position:relative}
-  .plan .off{position:absolute;top:-14px;right:16px;transform:rotate(6deg);padding:6px 12px;border-radius:10px;background:var(--grad);
-    color:#06070B;font:800 17px/1 "Space Grotesk",sans-serif;box-shadow:0 0 22px rgba(255,79,216,.45)}
-  .plan .was{margin-top:12px;color:var(--mute);font-size:20px;font-weight:600}
-  .plan .was s{text-decoration-color:var(--hot2);text-decoration-thickness:3px}
-  .plan .amount{margin-top:0;white-space:nowrap;font-size:46px}
-  .plan .amount small{font-size:18px;color:var(--mute);font-weight:600;letter-spacing:0}
-  footer .cancel{display:inline-block;margin-bottom:14px;padding:9px 16px;border:1px solid #3A4152;border-radius:10px;text-decoration:none;font-weight:700;color:#fff}
-  footer .cancel:hover{border-color:var(--hot2)}
-  /* 04/12 v3 : « Who we are » repliable a cote de l'ecran, resiliation dans la page, bulle d'aide */
-  .phonebox{position:relative}
-  .about{position:absolute;z-index:6;top:26px;left:-34px;max-width:290px;background:rgba(15,17,24,.92);backdrop-filter:blur(8px);
-    border:2px solid transparent;background-clip:padding-box;border-radius:16px;box-shadow:0 0 0 2px rgba(25,227,238,.55),0 14px 40px rgba(0,0,0,.6);font-size:14px;line-height:1.5}
-  .about summary{list-style:none;cursor:pointer;padding:9px 14px;font-weight:800;font-family:"Space Grotesk",sans-serif;white-space:nowrap}
-  .about summary::-webkit-details-marker{display:none}
-  .about summary::after{content:" +";color:var(--hot2)}
-  .about[open] summary::after{content:" −"}
-  .about p{padding:0 14px 10px;color:#C9D1DD}
-  .about p b{color:#fff}
-  .about .wave{display:inline-block;animation:wave 2.4s infinite;transform-origin:70% 70%}
-  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-  @media(max-width:860px){.about{left:-10px;top:14px;max-width:260px}}
-  .panel{position:fixed;z-index:40;right:18px;bottom:150px;width:min(360px,calc(100vw - 36px));max-height:calc(100vh - 190px);overflow:auto;background:var(--dark2);
-    border:1px solid var(--line);border-radius:18px;box-shadow:0 0 0 2px rgba(255,79,216,.35),0 24px 60px rgba(0,0,0,.7);padding:20px;color:#fff;display:none}
-  .panel.open{display:block}
-  .panel h3{font-size:20px;margin-bottom:6px}
-  .panel p{color:var(--mute);font-size:14px;margin-bottom:12px}
-  .panel label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
-  .panel input,.panel textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border-radius:10px;border:1px solid #2A3242;background:#06070B;color:#fff}
-  .panel textarea{min-height:80px;resize:vertical}
-  .panel .fixed{font-size:13px;color:#C9D1DD;background:#06070B;border:1px dashed #2A3242;border-radius:10px;padding:10px 12px;margin-top:10px}
-  .panel .btn{width:100%;justify-content:center;margin-top:14px}
-  .panel .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
-  .panel .ok{color:#3ddc84;font-weight:700}
-  .panel .err{color:var(--hot2);font-weight:700}
-  .panel .links a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}
-  .bubble{position:fixed;z-index:39;right:18px;bottom:84px;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);
-    color:#06070B;font:800 24px/1 "Space Grotesk",sans-serif;box-shadow:0 0 24px rgba(255,79,216,.45)}
-  footer .cancel{cursor:pointer;font:inherit;font-weight:700;background:none}
-  .plan .cx{color:var(--hot)}
-  .plan .timer{margin-top:12px;text-align:center;font-size:13px;white-space:nowrap;color:var(--mute)}
-  .plan .timer b{color:#fff;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
-  .hero-was{color:var(--mute);font-size:.55em;text-decoration-color:var(--hot2);text-decoration-thickness:3px;margin-right:6px}
-  .hero-tag{display:inline-block;margin-left:10px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--grad);color:#06070B;vertical-align:middle}
-
-  /* QUESTIONS (accordeons) */
-  .faq .wrap{max-width:780px}
-  details{border-bottom:1px solid var(--cream2);padding:22px 0}
-  details:first-of-type{margin-top:40px;border-top:1px solid var(--cream2)}
-  summary{cursor:pointer;font-weight:800;font-size:20px;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:16px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--hot2);font-size:26px;line-height:1}
-  details[open] summary::after{content:"–"}
-  details p{color:var(--soft);margin-top:12px}
-
-  .end{text-align:center}
-  .end h2{margin:0 auto}
-  .end .sub{margin:18px auto 34px}
-  footer{padding:40px 0 30px;color:var(--mute);font-size:14px;text-align:center;line-height:2}
-  footer a{color:#fff}
-
-  /* BARRE FIXE EN BAS (comme la reference : Menu / Une question ? / bouton prix) */
-  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(6,7,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-  .bar .wrap{display:flex;align-items:center;gap:12px;height:66px}
-  .bar button,.bar a.q{font:inherit;font-size:15px;font-weight:700;background:none;border:0;color:#fff;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:8px;padding:8px 4px}
-  .bar a.q{margin-right:auto}
-  .bar a.q i{width:9px;height:9px;border-radius:50%;background:#3ddc84;display:inline-block}
-  .bar .btn{padding:11px 18px;font-size:15px}
-  .menu{position:fixed;left:0;right:0;bottom:66px;z-index:19;background:var(--dark2);border-top:1px solid var(--line);display:none}
-  .menu.open{display:block}
-  .menu a{display:block;padding:16px 22px;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line);max-width:1080px;margin:0 auto}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-  /* v6 : titres en Space Grotesk, degrade du logo sur le chiffre et le bouton */
-  h1,h2,h3,.big,.price b,.shot .n,.logo,.btn,.kick,.who{font-family:"Space Grotesk",system-ui,sans-serif}
-  .btn{background:var(--grad);color:var(--dark)}
-  .btn:hover{background:linear-gradient(90deg,#3FF0F7,#FF6FE0)}
-  .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .cream .kick{color:var(--pink-ink)}
-  .plan:not(.pick) .btn{background:transparent;color:#fff;border-color:#2A3242}
-  .plan:not(.pick) .btn:hover{background:transparent;border-color:var(--hot)}
-  .cream .shot .n{color:#0A9AA3}
-  /* v7 (Victor 03/12 nuit) : fond qui bouge a l'entree = nos reels en colonnes diagonales, floutes et discrets ;
-     marque et haut plus visibles ; le chiffre monte jusqu'au total de nos vues. */
-  .stage{position:relative;overflow:hidden;isolation:isolate}
-  .bgreels{position:absolute;inset:-30% -20%;z-index:-2;display:flex;gap:18px;justify-content:center;transform:rotate(-14deg);filter:blur(2.5px) saturate(1.3) brightness(1.35);opacity:.7;pointer-events:none}
-  .bgcol{flex:0 0 170px;display:flex;flex-direction:column;gap:18px;animation:bgup 46s linear infinite}
-  .bgcol:nth-child(even){animation-name:bgdown;animation-duration:54s}
-  .bgcol:nth-child(3n){animation-duration:62s}
-  .bgcol video,.bgcol img{width:170px;aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:block;background:#111}
-  @keyframes bgup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-  @keyframes bgdown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-  .stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(ellipse 70% 60% at 30% 45%,rgba(6,7,11,.86),rgba(6,7,11,.35) 75%),linear-gradient(180deg,rgba(6,7,11,.35),rgba(6,7,11,0) 30%,rgba(6,7,11,.2) 75%,var(--dark))}
-  @media(max-width:860px){.bgcol{flex-basis:120px}.bgcol video,.bgcol img{width:120px;border-radius:14px}.bgreels{opacity:.55}.hero .who{font-size:12px;letter-spacing:.1em;display:block}}
-  @media (prefers-reduced-motion:reduce){.bgcol{animation:none}}
-  .top{padding:26px 0 0}
-  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .logo{font-size:22px;padding:9px 20px 9px 10px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 40px -8px rgba(25,227,238,.55),0 10px 50px -12px rgba(255,79,216,.45)}
-  .logo img{width:40px;height:40px}
-  .top .handles{font-size:14px;font-weight:700;color:#fff;text-decoration:none;display:flex;gap:16px}
-  .top .handles a{text-decoration:none;opacity:.85}.top .handles a:hover{opacity:1}
-  @media(max-width:560px){.top .handles{display:none}.logo{font-size:19px}}
-  .hero .who{font-size:15px;text-shadow:0 0 18px rgba(25,227,238,.5)}
-  .big{font-variant-numeric:tabular-nums;filter:drop-shadow(0 0 26px rgba(25,227,238,.25))}
-  .snd{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);border:0;cursor:pointer;padding:9px 16px;border-radius:999px;
-    background:rgba(10,12,18,.78);color:#fff;font:700 14px/1 "Space Grotesk",sans-serif;box-shadow:0 0 0 1.5px var(--hot2,#ff4fd8);backdrop-filter:blur(6px);white-space:nowrap}
-  .snd.on{opacity:.55;bottom:auto;top:52px;padding:6px 11px;font-size:12px}
-  /* 04/12 fiche pack avant paiement (Victor : dire ce qu'on achete, rassurer, pourquoi nous) */
-  .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(3,4,8,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
-  .sheet-bg.open{display:flex}
-  .sheet{position:relative;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--dark2);border:1px solid var(--line);border-radius:24px;padding:30px 28px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;color:#fff}
-  .sheet .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;z-index:2}
-  .sheet .prev{position:relative}
-  .sheet .prev .phone{max-width:220px}
-  .sheet .prev .cap{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
-  .sheet .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--hot)}
-  .sheet h3{font-size:28px;margin:6px 0 2px}
-  .sheet .pr{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
-  .sheet .pr s{font-size:17px;color:var(--mute);font-weight:600;margin-right:8px}
-  .sheet .pr small{font-size:15px;color:var(--mute);font-weight:600}
-  .sheet h4{font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot2);margin:20px 0 8px}
-  .sheet ul{list-style:none;padding:0;margin:0}
-  .sheet li{position:relative;padding:4px 0 4px 26px;color:#D5DCE6;font-size:15px;line-height:1.45}
-  .sheet li::before{content:"✓";position:absolute;left:2px;top:4px;color:var(--hot);font-weight:800}
-  .sheet ol{padding:0;margin:0;list-style:none;counter-reset:s}
-  .sheet ol li{counter-increment:s}
-  .sheet ol li::before{content:counter(s);top:5px;width:18px;height:18px;border-radius:50%;background:var(--grad);color:#06070B;font-size:11px;display:flex;align-items:center;justify-content:center}
-  .sheet .calm{background:#0B1A1C;border:1px solid #154247;border-radius:14px;padding:12px 14px;margin-top:6px}
-  .sheet .calm li::before{content:"♥";color:var(--hot2)}
-  .sheet .go{display:flex;width:100%;justify-content:center;margin-top:22px;position:sticky;bottom:-30px;box-shadow:0 -14px 24px 6px var(--dark2),0 34px 0 4px var(--dark2)}
-  .sheet .alt{display:block;text-align:center;margin-top:12px;color:var(--mute);font-size:14px}
-  .sheet .fine{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
-  @media(max-width:720px){.sheet{grid-template-columns:minmax(0,1fr);padding:26px 18px;gap:10px}.sheet .prev{display:none}.sheet .go{bottom:-26px}}
-  /* v8 (Victor 04/12 « les chiffres beuguent ») : compteur a largeur reservee (chiffre final fantome dessous),
-     pas de flash 1,819,340 -> 0, la lueur arrive a la fin (un filtre recalcule a chaque image saccadait sur mobile) */
-  .cnt{display:inline-grid;font-variant-numeric:tabular-nums}
-  .cnt>span{grid-area:1/1;text-align:left}
-  .cnt .ghost{visibility:hidden}
-  .big{filter:none;transition:filter .8s}
-  .big.done{filter:drop-shadow(0 0 26px rgba(25,227,238,.3))}
-  .js .cnt:not(.go) .live{visibility:hidden}
-  h1,h2,h3,.big,.price b,.shot .n,.step .num,.plan .amount,.sheet .pr,.logo,.btn,summary{font-weight:700}
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.big{transition:none}}
-  .plan{transition:transform .2s,box-shadow .2s}
-  .plan:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(25,227,238,.35)}
-  /* le 1er telephone des rangees etait colle au bord (aimantation sans marge) */
-  .shots,.reel-row{scroll-padding-inline:22px}
-  /* mobile : bulle « ? » gardee (Victor 04/12 « la bulle a disparu »), plus petite et collee au bord pour ne plus cacher la source sous le prix */
-  @media(max-width:860px){.bubble{width:42px;height:42px;right:8px;bottom:78px;font-size:19px}.price span .hero-tag{display:table;margin:10px 0 0}}
-  @media(min-width:1001px){.plan .tag{min-height:2.9em}}   /* prix alignes d'une carte a l'autre */
-  .plans .plan.pick{box-shadow:0 0 0 1px var(--hot),0 24px 60px -24px rgba(25,227,238,.45)}
-  /* Victor 04/12 : chaque chaine sur sa ligne, avec sa photo de profil, clic -> Instagram */
-  .chans{display:grid;width:max-content;max-width:100%;gap:10px;margin-top:14px}
-  .chan{display:flex;align-items:center;gap:12px;padding:7px 16px 7px 7px;border-radius:999px;text-decoration:none;color:#fff;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,box-shadow .2s}
-  .chan img{width:44px;height:44px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#19E3EE,#FF4FD8);object-fit:cover}
-  .chan span{display:flex;flex-direction:column;line-height:1.15}
-  .chan b{font:700 16px "Space Grotesk",sans-serif}
-  .chan i{font-style:normal;font-size:13px;color:var(--mute)}
-  .chan em{font-style:normal;margin-left:auto;padding-left:14px;color:var(--hot);font-weight:800;transition:transform .2s}
-  .chan:hover{transform:translateY(-2px);border-color:rgba(25,227,238,.5);box-shadow:0 8px 26px -10px rgba(25,227,238,.5)}
-  .chan:hover em{transform:translate(2px,-2px)}
+:root{--paper:#F5F0E6;--paper2:#ECE5D6;--ink:#1C1B18;--soft:#5E5A52;--rule:#D9D1BF;--accent:#B5482A;--accent-dark:#8F3820}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.12;margin:0}
+h1{font-size:clamp(38px,6vw,64px);max-width:18ch}
+h2{font-size:clamp(30px,4.2vw,44px);max-width:20ch}
+h3{font-size:24px}p{margin:0}
+section{padding:88px 0;border-top:1px solid var(--rule)}
+.kick{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.sub{color:var(--soft);margin-top:16px;max-width:60ch}
+header.top{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:20px}
+.logo img{width:32px;height:32px;border-radius:8px}
+nav.main{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav.main a{text-decoration:none;color:var(--soft)}nav.main a:hover{color:var(--ink)}
+.lang{font-size:14px;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:8px;transition:background .15s}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.small{padding:8px 16px;font-size:15px}
+.hero{padding:72px 0 80px;border-top:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
+.hero .lead{font-size:20px;color:var(--soft);margin-top:22px;max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--soft)}
+.ticks li::before{content:"✓ ";color:var(--accent);font-weight:700}
+.frame{border:1px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:8px 8px 0 var(--paper2)}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .frame{max-width:300px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.card{background:#FBF8F1;border:1px solid var(--rule);border-radius:12px;padding:28px}
+.card .num{font-family:"Fraunces",Georgia,serif;color:var(--accent);font-size:15px;font-weight:600}
+.card h3{margin:8px 0 4px}.card .tag{color:var(--soft);font-style:italic;margin-bottom:14px}
+.card ul{margin:16px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft);border-top:1px solid var(--rule)}
+.card li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+.work .frame{box-shadow:5px 5px 0 var(--paper2)}.work b{display:block;margin-top:14px;font-family:"Fraunces",Georgia,serif;font-size:18px;font-weight:600}
+.work span{font-size:14px;color:var(--soft)}
+.src{display:block;margin-top:28px;font-size:14px;color:var(--soft);max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);font-family:"Fraunces",Georgia,serif;font-size:34px;color:var(--accent);display:block;line-height:1}
+.steps b{display:block;margin:10px 0 6px;font-size:18px}.steps p{font-size:15px;color:var(--soft)}
+.group{margin-top:40px}.group h3{font-size:22px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px 1fr auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.row b{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:600}.row span{color:var(--soft);font-size:16px}.row em{font-style:normal;font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin-top:22px;max-width:70ch}
+.about p{max-width:62ch;margin-top:16px;font-size:19px}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}details[open] summary::after{content:"−"}
+details p{margin-top:12px;color:var(--soft);max-width:68ch}
+.faqs{margin-top:32px;max-width:780px}
+.end{background:var(--ink);color:var(--paper);border-top:0}.end .kick{color:#E9A98F}.end .sub{color:#CFC8B8}
+footer{background:var(--ink);color:#CFC8B8;font-size:14px;padding:0 0 40px}
+footer .wrap{border-top:1px solid #3A3832;padding-top:24px}footer a{color:#E9A98F}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .frame{max-width:240px;margin:0}.cards,.steps{grid-template-columns:minmax(0,1fr)}header.top .wrap{gap:10px}.logo{font-size:17px;white-space:nowrap}.btn.small{padding:8px 12px;font-size:14px;white-space:nowrap}.works{grid-template-columns:repeat(2,1fr)}
+ .row{grid-template-columns:minmax(0,1fr);gap:4px}nav.main{display:none}.lang{margin-left:auto}section{padding:64px 0}}
+@media(max-width:520px){header.top .btn.small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<div class="stage">
-<div class="bgreels" aria-hidden="true">
-  <div class="bgcol"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/bc_lucky.jpg" alt=""><img src="media/s007_steps.jpg" alt=""><img src="media/s002_circle.jpg" alt="" loading="lazy"><img src="media/bc_lucky.jpg" alt="" loading="lazy"><img src="media/s007_steps.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/p003_cradle.mp4" poster="media/p003_cradle.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s004_monday.jpg" alt=""><img src="media/p002_fine.jpg" alt=""><img src="media/p003_cradle.jpg" alt="" loading="lazy"><img src="media/s004_monday.jpg" alt="" loading="lazy"><img src="media/p002_fine.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/s003_knot.mp4" poster="media/s003_knot.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/bc_morning.jpg" alt=""><img src="media/p004_shadow.jpg" alt=""><img src="media/s003_knot.jpg" alt="" loading="lazy"><img src="media/bc_morning.jpg" alt="" loading="lazy"><img src="media/p004_shadow.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/s006_climb.mp4" poster="media/s006_climb.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s002_circle.jpg" alt=""><img src="media/s007_steps.jpg" alt=""><img src="media/s006_climb.jpg" alt="" loading="lazy"><img src="media/s002_circle.jpg" alt="" loading="lazy"><img src="media/s007_steps.jpg" alt="" loading="lazy"></div>
-  <div class="bgcol"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="media/s004_monday.jpg" alt=""><img src="media/p003_cradle.jpg" alt=""><img src="media/bc_lucky.jpg" alt="" loading="lazy"><img src="media/s004_monday.jpg" alt="" loading="lazy"><img src="media/p003_cradle.jpg" alt="" loading="lazy"></div>
-</div>
-<div class="top"><div class="wrap"><a class="logo" href="#"><img src="media/logo.png" alt="">Mindloops Studio</a><nav class="handles"><a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a><a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a><a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a></nav></div></div>
-
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="who">The studio behind</span>
-      <div class="chans">
-        <a class="chan" href="https://www.instagram.com/becurious_tv/" target="_blank" rel="noopener"><img src="media/pp_becurious.jpg" alt="" width="44" height="44"><span><b>BeCurious</b><i>@becurious_tv</i></span><em aria-hidden="true">↗</em></a>
-        <a class="chan" href="https://www.instagram.com/mindloops.visuals/" target="_blank" rel="noopener"><img src="media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops</b><i>@mindloops.visuals</i></span><em aria-hidden="true">↗</em></a>
-      </div>
-      <p class="pre">Over</p>
-      <p class="big" data-count="1819340" aria-label="1,819,340"><span class="cnt" aria-hidden="true"><span class="ghost">1,819,340</span><span class="live">1,819,340</span></span></p>
-      <p class="post">views on Instagram for the animated reels we make.</p>
-      <div class="price"><b><s class="hero-was">79 €</s> 49 €</b><span>for 3 looping reels, made from your sentences <a class="hero-tag" href="#prices">-38% · until 18 Dec</a></span></div>
-      <a class="btn" href="#prices">Get my reels</a>
-      <ul class="ticks"><li>Delivered in 72 h</li><li>Nothing to film</li><li>Not happy? Full refund</li></ul>
-      <span class="src">Instagram views of @becurious_tv, @becuriousfr and @mindloops.visuals (every reel counted), read on 3 December 2026.</span>
-    </div>
-    <div class="phonebox">
-      <details class="about"><summary><span class="wave">👋</span> Who we are</summary>
-        <p><b>Hi, we're Mindloops Studio.</b> A small studio in France, run by Victor.</p>
-        <p>Since November 2026 we've drawn an animated reel every day for our own channels: <b>BeCurious</b> (animated Shorts with a voice) and <b>Mindloops</b> (silent loops, like this one).</p>
-        <p>Now we draw yours.</p></details>
-      <div class="phone"><video id="wwa" src="media/who_we_are.mp4" poster="media/who_we_are.jpg" autoplay muted loop playsinline aria-label="Who we are: Leo skydives and shows our reels"></video><button type="button" class="snd" id="wwa-snd" aria-label="Turn sound on">🔊 Tap for sound</button></div>
-    </div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="media/logo.png" alt="" width="32" height="32">Mindloops Studio</a>
+  <nav class="main" aria-label="Menu"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a></nav>
+  <a class="lang" href="fr/" hreflang="fr">Français</a>
+  <a class="btn small" href="mailto:contact@mindloopsstudio.com?subject=Free%20sample">Free sample</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kick">Video studio · France</span>
+    <h1>We make and edit short videos for creators and small brands.</h1>
+    <p class="lead">Send us your footage and we cut it into Reels, TikToks and YouTube Shorts, with captions and a clear rhythm. Or send us one sentence and we draw an animated video around it. A small studio: you talk to the people who make your video.</p>
+    <div class="cta"><a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Free%20sample">Ask for a free sample</a><a class="btn ghost" href="#work">See our work</a></div>
+    <ul class="ticks"><li>Answer within one working day</li><li>One round of changes included</li><li>Not happy? Full refund</li></ul>
   </div>
-</section>
-
-</div><!--/stage-->
-
-<section class="cream" id="proof">
-  <div class="wrap">
-    <span class="kick">Real numbers, with their source</span>
-    <h2>Every reel has its real views.</h2>
-  </div>
-  <div class="shots">
-    <div class="shot"><div class="phone"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline></video></div>
-      <div class="n" aria-label="1,756,906"><span class="cnt" aria-hidden="true"><span class="ghost">1,756,906</span><span class="live">1,756,906</span></span></div><div class="u">views</div><div class="t">The lucky cigarette</div><div class="c">@becurious_tv · Instagram</div></div>
-    <div class="shot"><div class="phone"><video src="media/bc_morning.mp4" poster="media/bc_morning.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n" aria-label="80,663"><span class="cnt" aria-hidden="true"><span class="ghost">80,663</span><span class="live">80,663</span></span></div><div class="u">views</div><div class="t">Why mornings start like that</div><div class="c">@becurious_tv · Instagram</div></div>
-    <div class="shot"><div class="phone"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n" aria-label="20,459"><span class="cnt" aria-hidden="true"><span class="ghost">20,459</span><span class="live">20,459</span></span></div><div class="u">views</div><div class="t">Perfectionist or finisher</div><div class="c">Mindloops · YouTube Shorts</div></div>
-    <div class="shot"><div class="phone"><video src="media/s004_monday.mp4" poster="media/s004_monday.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n" aria-label="1,451"><span class="cnt" aria-hidden="true"><span class="ghost">1,451</span><span class="live">1,451</span></span></div><div class="u">views</div><div class="t">Starting Monday</div><div class="c">@mindloops.visuals · Instagram</div></div>
-    <div class="shot"><div class="phone"><video src="media/p002_fine.mp4" poster="media/p002_fine.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n" aria-label="1,373"><span class="cnt" aria-hidden="true"><span class="ghost">1,373</span><span class="live">1,373</span></span></div><div class="u">views</div><div class="t">Everyone saw the smile</div><div class="c">@mindloops.visuals · Instagram</div></div>
-  </div>
-  <div class="wrap"><span class="src">Instagram Insights and YouTube Data API, read on 6 December 2026. We never round up. Big hits are rare: most of our reels get a few thousand views.</span></div>
-</section>
-
-<section class="cream" style="padding-top:0">
-  <div class="wrap">
-    <span class="kick">How it starts</span>
-    <h2>You send a sentence.</h2>
-    <div class="demo">
-      <div class="phone"><div class="screen" id="screen">
-        <video id="va" src="media/hero/doers.mp4" poster="media/hero/doers.jpg" autoplay muted loop playsinline></video>
-        <video id="vb" class="off" muted loop playsinline preload="none"></video>
-        <div class="line-out" id="out" aria-live="polite">Done is better than perfect.</div>
-      </div></div>
-      <div>
-        <label for="line">Type yours</label>
-        <input id="line" maxlength="70" value="Done is better than perfect." autocomplete="off">
-        <div class="matched" id="matched">Scene: the perfectionist and the finisher</div>
-        <div class="chips" aria-label="Try one">
-          <button type="button">Starting Monday never starts</button>
-          <button type="button">One bad day is not a bad life</button>
-          <button type="button">Doers beat overthinkers</button>
-        </div>
-        <p class="sub">We draw the scene around it, in your colours.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <span class="kick">Made this week</span>
-    <h2>We draw a new one every day.</h2>
-  </div>
-  <div class="reel-row">
-    <!--REELS-->
-    <figure><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" autoplay muted loop playsinline></video><figcaption><b>Perfectionist or finisher</b><span><a href="https://www.instagram.com/reel/Dgdqra3hjwu/" rel="noopener">Instagram</a>, 2 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/s004_monday.mp4" poster="media/s004_monday.jpg" autoplay muted loop playsinline></video><figcaption><b>Starting Monday or starting today</b><span><a href="https://www.instagram.com/reel/DgfaEkzBzZ2/" rel="noopener">Instagram</a>, 3 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/p002_fine.mp4" poster="media/p002_fine.jpg" autoplay muted loop playsinline></video><figcaption><b>Everyone saw the smile</b><span><a href="https://www.instagram.com/reel/DgdeaaehiPJ/" rel="noopener">Instagram</a>, 2 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/p003_cradle.mp4" poster="media/p003_cradle.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>One kind word</b><span><a href="https://www.instagram.com/reel/DgdgsxMBal7/" rel="noopener">Instagram</a>, 2 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/p004_shadow.mp4" poster="media/p004_shadow.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>Fear, seen from far away</b><span><a href="https://www.instagram.com/reel/Dgde2mIhl87/" rel="noopener">Instagram</a>, 2 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/s001_comfort.mp4" poster="media/s001_comfort.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>Your comfort zone grows when you leave it</b><span><a href="https://www.instagram.com/reel/DgfcB8ehUvr/" rel="noopener">Instagram</a>, 3 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/s003_knot.mp4" poster="media/s003_knot.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>One knot in a long line</b><span><a href="https://www.instagram.com/reel/Dgdr0tXB-9r/" rel="noopener">Instagram</a>, 3 Dec 2026</span></figcaption></figure>
-    <figure><video src="media/x8_arcs.mp4" poster="media/x8_arcs.jpg" autoplay muted loop playsinline preload="none"></video><figcaption><b>Thinking vs doing</b><span><a href="https://www.instagram.com/reel/DgkEx0wBuE_/" rel="noopener">Instagram</a>, 5 Dec 2026</span></figcaption></figure>
-    <!--/REELS-->
-  </div>
-</section>
-
-<section class="cream" id="how">
-  <div class="wrap">
-    <span class="kick">How it works</span>
-    <h2>You write. We draw.</h2>
-    <div class="steps">
-      <div class="step"><div class="num">1<small>of 3</small></div><b>Pick a pack</b><p>Pay on Stripe's secure page.</p></div>
-      <div class="step"><div class="num">2<small>of 3</small></div><b>Send your lines</b><p>Your sentences and your colours. No lines yet? We suggest some.</p></div>
-      <div class="step"><div class="num">3<small>of 3</small></div><b>Post your reels</b><p>Vertical MP4s, ready for Reels, TikTok and Shorts.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="prices">
-  <div class="wrap">
-    <span class="kick">Prices</span>
-    <h2>Your posts, done. Pick how many.</h2>
-    <!-- 04/12 (Victor, v2) : prix de lancement jusqu'au 18/12 23:59 Paris. Prix barre = prix NORMAL reellement applique
-         des le 19/12 (le script bascule seul prix + liens Stripe) : c'est un prix de lancement, pas un faux prix anterieur. -->
-    <div class="plans" data-end="2026-12-18T23:59:59+01:00">
-      <div class="plan pick"><span class="off">-40%</span><span class="tag">Your ideas, explained every week</span><h3>Explainer Month</h3>
-        <div class="was"><s>799 €<small>/month</small></s></div><div class="amount" data-after="799 €">479 €<small>/month</small></div><p class="per">4 animated Shorts of 30-45 s a month · voice-over EN or FR · subtitles · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
-        <a class="btn" href="https://buy.stripe.com/5kQeVdbkY9GD9dY5Bma3u08" data-after="https://buy.stripe.com/fZu7sL60E6ur1LwbZKa3u09">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
-      <div class="plan"><span class="off">-40%</span><span class="tag">Never run out of posts</span><h3>Loop Month</h3>
-        <div class="was"><s>165 €<small>/month</small></s></div><div class="amount" data-after="165 €">99 €<small>/month</small></div><p class="per">12 loops of 6-9 s a month in your colours · music included · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
-        <a class="btn" href="https://buy.stripe.com/3cI5kD1KocSP0HsfbWa3u03" data-after="https://buy.stripe.com/cNieVd9cQg51cqa0h2a3u0a">Subscribe</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
-      <div class="plan"><span class="off">-40%</span><span class="tag">One idea, explained</span><h3>Explainer Short</h3>
-        <div class="was"><s>249 €</s></div><div class="amount" data-after="249 €">149 €</div><p class="per">One 30-45 s animated Short · voice-over EN or FR · subtitles · 7 days</p>
-        <a class="btn" href="https://buy.stripe.com/cNi4gz1Kof0XgGq2paa3u02" data-after="https://buy.stripe.com/eVq8wPbkY063eyi2paa3u07">Order it</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
-      <div class="plan"><span class="off">-38%</span><span class="tag">3 posts to try us</span><h3>Loop Trio</h3>
-        <div class="was"><s>79 €</s></div><div class="amount" data-after="79 €">49 €</div><p class="per">3 loops of 6-9 s from your sentences · music included · 72 h</p>
-        <a class="btn" href="https://buy.stripe.com/9B68wPfBeg51fCm6Fqa3u00" data-after="https://buy.stripe.com/9B64gzfBe4mj89Ue7Sa3u05">Order the Trio</a><p class="timer">⏳ Ends in <b data-cd>14 days</b></p></div>
-    </div>
-    <p class="safe">🔒 Secure payment by Stripe · Refund guarantee on every pack</p>
-  </div>
-</section>
-
-<section class="cream faq" id="faq">
-  <div class="wrap">
-    <span class="kick">Questions</span>
-    <h2>Before you order.</h2>
-    <details><summary>What if I don't like it?</summary><p>One round of changes is included. Still not happy? Tell us within 7 days of delivery and we refund you in full. Late delivery is refunded too.</p></details>
-    <details><summary>Can I see a sample first?</summary><p>Yes. Email one sentence and your Instagram handle: we make you a free 7-second loop.</p></details>
-    <details><summary>Do I need to film anything?</summary><p>No. Your sentences and your colours are enough.</p></details>
-    <details><summary>Can I use them in ads?</summary><p>Yes, on every account and in ads. We only show them in our portfolio if you say yes.</p></details>
-    <details><summary>Is the voice a real person?</summary><p>No, the Explainer uses a synthetic voice, and we say so. The loops have no voice.</p></details>
-    <details><summary>Will my post get muted for music?</summary><p>No. We use music we make ourselves or royalty-free tracks.</p></details>
-    <details><summary>How do I cancel a subscription?</summary><p>Whenever you want: press <b>Cancel my subscription</b> at the bottom of this page, type your email and your receipt number, send. No email to write, no call. It stops at the end of the month you have paid for, and we confirm by email within 24 h.</p></details>
-      <details><summary>Who are you?</summary><p>A new studio in France, run by Victor. We make BeCurious (animated Shorts with voice) and Mindloops (silent motion loops). No fake reviews here: just our reels and their dated numbers. <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a></p></details>
-    <details><summary>Do you work in French?</summary><p>Oui. English and French.</p></details>
-  </div>
-</section>
-
-<section class="end">
-  <div class="wrap">
-    <span class="kick">Free sample</span>
-    <h2>Got a sentence you keep coming back to?</h2>
-    <p class="sub">That's usually the one. Send it, the first loop is free.</p>
-    <a class="btn" href="mailto:mindloops.studio@gmail.com?subject=Free%20sample%20loop">Get my free loop</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <!-- Resiliation (04/12 v3) : formulaire dans la page (FormSubmit -> mindloops.studio@gmail.com), resilie a la main sous 24 h -->
-    <button class="cancel" id="cancel" type="button" data-open="cancelp">Cancel my subscription</button><br>
-    © 2026 Mindloops Studio · <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a><br>
-    <a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a> · <a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a> · <a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a> (French) · Payments by Stripe · Updated 4 December 2026
-  </div>
-</footer>
-
-<nav class="menu" id="menu" aria-label="Menu">
-  <a href="#proof">Real numbers</a><a href="#work">Examples</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a><a href="#cancel" data-open="cancelp">Cancel a subscription</a>
-</nav>
-<div class="bar"><div class="wrap">
-  <button type="button" id="menubtn" aria-expanded="false" aria-controls="menu">Menu ▴</button>
-  <a class="q" href="#help" data-open="helpp"><i></i>A question?</a>
-  <a class="btn" href="#prices">From 49 €</a>
-</div></div>
-
+  <div class="frame"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" autoplay muted loop playsinline aria-label="The lucky cigarette"></video></div>
+</div></section>
+<section id="services"><div class="wrap"><span class="kick">What we do</span><h2>Three ways we can help.</h2><div class="cards"><article class="card"><span class="num">01</span><h3>Video editing</h3><p class="tag">Your own footage, edited.</p><p>You film, we edit. We cut your recordings into vertical videos ready to post: tight cuts, subtitles, sound clean-up, a hook in the first seconds, a thumbnail if you need one. We can also pull short clips out of a longer video or a podcast.</p><ul><li>Reels, TikTok, YouTube Shorts</li><li>Subtitles in English or French</li><li>Clips from long videos</li></ul></article><article class="card"><span class="num">02</span><h3>Animated videos</h3><p class="tag">Nothing to film.</p><p>One sentence is enough. We write the script with you and draw the scene: motion design, characters, a voice-over if you want one (synthetic, and we say so), subtitles. It suits ideas that are hard to film: feelings, habits, how things work.</p><ul><li>Looping reels without voice</li><li>30-45 s explainer with voice-over</li><li>Your colours, your handle</li></ul></article><article class="card"><span class="num">03</span><h3>Channel handling</h3><p class="tag">We keep it going.</p><p>A steady rhythm is what makes a channel grow. We plan, edit and publish for you every week on YouTube and Instagram, as managers of your accounts: your accounts stay yours, we never ask for your password.</p><ul><li>Weekly plan and publishing</li><li>Reporting on what works</li><li>On quote, after a call</li></ul></article></div></div></section>
+<section id="work"><div class="wrap"><span class="kick">Our work</span><h2>What we have made so far.</h2><p class="sub">These are animated videos from our own channels, BeCurious and Mindloops. We are a young studio (started November 2026): our channels are our portfolio, and we do not show customer work we do not have yet.</p><div class="works"><figure class="work" style="margin:0"><div class="frame"><video src="media/bc_lucky.mp4" poster="media/bc_lucky.jpg" muted loop playsinline preload="none" aria-label="The lucky cigarette"></video></div><b>The lucky cigarette</b><span>1,756,906 views · @becurious_tv, Instagram</span></figure><figure class="work" style="margin:0"><div class="frame"><video src="media/bc_morning.mp4" poster="media/bc_morning.jpg" muted loop playsinline preload="none" aria-label="Why mornings start like that"></video></div><b>Why mornings start like that</b><span>80,663 views · @becurious_tv, Instagram</span></figure><figure class="work" style="margin:0"><div class="frame"><video src="media/s002_circle.mp4" poster="media/s002_circle.jpg" muted loop playsinline preload="none" aria-label="Perfectionist or finisher"></video></div><b>Perfectionist or finisher</b><span>20,459 views · Mindloops, YouTube Shorts</span></figure><figure class="work" style="margin:0"><div class="frame"><video src="media/s004_monday.mp4" poster="media/s004_monday.jpg" muted loop playsinline preload="none" aria-label="Starting Monday"></video></div><b>Starting Monday</b><span>1,451 views · @mindloops.visuals, Instagram</span></figure></div><span class="src">Instagram Insights and YouTube Data API, read on 6 December 2026. We do not round up. Big hits are rare: most of our videos get a few thousand views, and we never promise views or followers.</span></div></section>
+<section id="how"><div class="wrap"><span class="kick">How it works</span><h2>From first message to files.</h2><ol class="steps"><li><b>Tell us what you need</b><p>Write to us with a link to your channel and what you would like. A sentence is enough.</p></li><li><b>Free sample</b><p>We make you a short sample from your own material or sentence, free, before you decide anything.</p></li><li><b>We make it</b><p>You get a first version, usually within 72 hours for short videos. One round of changes is included.</p></li><li><b>You post it</b><p>We send the final files in the right format. The videos are yours, on every account and in ads.</p></li></ol></div></section>
+<section id="prices"><div class="wrap"><span class="kick">Prices</span><h2>Clear prices, in euros.</h2><p class="sub">Starting prices for short videos. Longer or more complex projects: we quote after a quick look.</p><div class="group"><h3>Video editing</h3><div class="row"><b>Edit One</b><span>1 vertical video up to 60 s, cut, subtitled, sound cleaned</span><em>from 39 €</em></div><div class="row"><b>Edit Five</b><span>5 videos, same style, delivered in a week</span><em>from 169 €</em></div><div class="row"><b>Edit Month</b><span>12 videos per month, steady rhythm</span><em>from 349 € / month</em></div></div><div class="group"><h3>Animated videos</h3><div class="row"><b>Loop Trio</b><span>3 looping reels, no voice, 6-9 s each</span><em>79 €</em></div><div class="row"><b>Loop Ten</b><span>10 looping reels in your colours</span><em>199 €</em></div><div class="row"><b>Explainer Short</b><span>1 animated video 30-45 s with voice-over and subtitles</span><em>249 €</em></div><div class="row"><b>Loop Month</b><span>12 looping reels per month</span><em>149 € / month</em></div></div><div class="group"><h3>Channel handling</h3><div class="row"><b>Channel Care</b><span>Plan, edit and publish every week, with a monthly report</span><em>on quote</em></div></div><p class="note">Prices may change before your order is confirmed. We confirm every price by email before any payment, and we refund you if we cannot deliver.</p></div></section>
+<section class="about"><div class="wrap"><span class="kick">Who we are</span><h2>A small studio, run by Victor.</h2><p>Mindloops Studio is a young video studio in France. Since November 2026 we have published an animated video almost every day on our own channels, BeCurious (animated Shorts with a voice) and Mindloops (silent motion loops). That daily practice is where our speed and our eye come from.</p><p>Now we do the same for you: your footage edited properly, or your idea drawn from scratch. English and French.</p></div></section>
+<section id="faq"><div class="wrap"><span class="kick">Questions</span><h2>Before you write to us.</h2><div class="faqs"><details><summary>Do you edit videos I filmed myself?</summary><p>Yes. Send us your footage and tell us the style you like. We cut it for Reels, TikTok or YouTube Shorts, add subtitles, clean the sound and give you the final files. We can also cut short clips out of a longer video or a podcast.</p></details><details><summary>Do you make animated videos if I have nothing to film?</summary><p>Yes. Send a sentence or an idea. We write the script with you, draw the scene and add subtitles, and a voice-over if you want one. The voice is synthetic and we say so.</p></details><details><summary>Can I see a sample first?</summary><p>Yes, a free short sample from your own material or sentence, before you decide anything.</p></details><details><summary>How long does it take?</summary><p>Short videos usually take 72 hours to a week, depending on the pack. We confirm the date when we confirm the price.</p></details><details><summary>What if I don't like the result?</summary><p>One round of changes is included. If you are still not happy, tell us within 7 days of delivery and we refund you in full. Late delivery is refunded too.</p></details><details><summary>Do I keep the rights?</summary><p>Yes. You can post the videos on all your accounts and use them in ads. We only show them in our own portfolio if you say yes.</p></details><details><summary>Will my video be muted for music rights?</summary><p>No. We use music we make ourselves or royalty-free tracks, and we tell you which.</p></details><details><summary>Do you edit long YouTube videos?</summary><p>Our focus is short vertical video. For long videos, write to us and we will tell you honestly whether we are the right fit.</p></details><details><summary>Which languages?</summary><p>English and French, for subtitles, scripts and voice-overs.</p></details><details><summary>How do we pay?</summary><p>We agree on the price by email first. The payment method is given with the confirmation. We never ask for the password of your accounts.</p></details></div></div></section>
+<section class="end"><div class="wrap"><span class="kick">Free sample</span><h2>Tell us about your channel.</h2><p class="sub">Send a link to your channel and one line about what you would like. We answer within one working day.</p><p style="margin-top:28px"><a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Free%20sample">Write to us</a></p></div></section>
+</main>
+<footer><div class="wrap">© 2026 Mindloops Studio · Studio in France · Updated 6 December 2026<br><a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a> · <a href="https://www.instagram.com/mindloops.visuals/">@mindloops.visuals</a> · <a href="https://www.instagram.com/becurious_tv/">@becurious_tv</a> · <a href="https://www.instagram.com/becuriousfr/">@becuriousfr</a></div></footer>
 <script>
-  // Menu de la barre fixe
-  const mb = document.getElementById('menubtn'), menu = document.getElementById('menu');
-  mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Menu ▾' : 'Menu ▴'; });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mb.click()));
-  // La scene suit la phrase : mots-cles -> extrait de 3 s d'un de nos reels (site_reels.py / media/hero/).
-  const SCENES = [
-    {id:'today', name:'one year, starting Monday or starting today', low:true,
-     kw:['monday','tomorrow','later','someday','today','start','begin','habit','discipline','procrastinat','routine','daily','every day','consisten','year','resolution','week','gym']},
-    {id:'zoomout', name:'one knot in a long line',
-     kw:['bad day','hard','life','pain','stress','anxi','sad','worst','everything','tough','storm','grief','broken','heal','pass','zoom','moment','dark','lost','cry']},
-    {id:'doers', name:'the perfectionist and the finisher',
-     kw:['perfect','done','finish','overthink','doer','do it','action','act','try','practice','fail','ugly','ship','post','arc','bow','arrow','think','first','mistake','bad ones']}
-  ];
-  const input = document.getElementById('line'), out = document.getElementById('out'), screen = document.getElementById('screen'),
-        matched = document.getElementById('matched');
-  let vids = [document.getElementById('va'), document.getElementById('vb')], cur = 'doers';
-  function pick(text) {
-    const t = text.toLowerCase(); let best = null, score = 0;
-    for (const sc of SCENES) { const n = sc.kw.filter(k => t.includes(k)).length; if (n > score) { score = n; best = sc; } }
-    return best;
-  }
-  function show(sc) {
-    matched.textContent = 'Scene: ' + sc.name; screen.classList.toggle('low', !!sc.low);
-    if (sc.id === cur) return; cur = sc.id;
-    const [front, back] = vids;
-    back.src = 'media/hero/' + sc.id + '.mp4'; back.poster = 'media/hero/' + sc.id + '.jpg'; back.currentTime = 0;
-    back.play().catch(() => {}); back.classList.remove('off'); front.classList.add('off'); vids = [back, front];
-  }
-  function update() {
-    out.textContent = input.value.trim() || 'Your sentence here.';
-    const sc = pick(input.value); if (sc) show(sc);
-  }
-  input.addEventListener('input', update);
-  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { input.value = b.textContent; update(); }));
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(v => v.removeAttribute('autoplay'));
-  // v8 (04/12) : les chiffres montent jusqu'a leur vraie valeur, sans flash ni saut de largeur ; le gros chiffre apres
-  // le chargement des polices (sinon il change de police en plein comptage), ceux des reels quand on les voit.
-  const fmt = n => Math.round(n).toLocaleString('en-US');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function countUp(box, ms, done) {
-    const live = box.querySelector('.live'), target = +box.querySelector('.ghost').textContent.replace(/\D/g, '');
-    if (still) { box.classList.add('go'); if (done) done(); return; }
-    live.textContent = '0'; box.classList.add('go');
-    const t0 = performance.now();
-    (function step(t) { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 4);
-      live.textContent = fmt(target * e); if (k < 1) requestAnimationFrame(step); else if (done) done(); })(t0);
-  }
-  const bigBox = document.querySelector('.big .cnt');
-  const startBig = () => requestAnimationFrame(() => countUp(bigBox, 2200, () => bigBox.parentNode.classList.add('done')));
-  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))])
-    .then(() => setTimeout(startBig, 150));
-  const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target);
-    countUp(en.target, 1500); }), {threshold: .6});
-  document.querySelectorAll('.shot .cnt').forEach(n => io.observe(n));
-  // les videos hors de l'ecran se mettent en pause (une trentaine tournaient en meme temps : page saccadee sur mobile)
-  const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.target;
-    if (en.isIntersecting) { if (!still && v.hasAttribute('autoplay')) v.play().catch(() => {}); } else if (!v.closest('.sheet')) v.pause(); }), {rootMargin: '200px'});
-  document.querySelectorAll('video[autoplay]').forEach(v => vio.observe(v));
-  // titres et blocs qui apparaissent doucement en arrivant a l'ecran
-  if (!still) {
-    const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }), {threshold: .15});
-    document.querySelectorAll('section:not(.hero) h2, .shots, .demo, .reel-row, .steps, .plans, .faq details, .end .btn').forEach(el => { el.classList.add('reveal'); rio.observe(el); });
-  }
-// 04/12 v2 : minuteur de l'offre de lancement dans chaque carte ; a l'echeance, prix normaux + liens normaux (data-after)
-(() => {
-  const plans = document.querySelector('.plans[data-end]'); if (!plans) return;
-  const end = new Date(plans.dataset.end).getTime(), outs = plans.querySelectorAll('[data-cd]'), p2 = n => String(n).padStart(2, '0');
-  const flip = () => {
-    plans.querySelectorAll('.off, .was, .timer').forEach(e => e.remove());
-    document.querySelectorAll('.hero-tag, .hero-was').forEach(e => e.remove());
-    plans.querySelectorAll('[data-after]').forEach(e => {
-      if (e.tagName === 'A') e.href = e.dataset.after;
-      else e.innerHTML = e.dataset.after + (e.querySelector('small') ? '<small>/month</small>' : '');
-    });
-    const b = document.querySelector('.price b'); if (b) b.textContent = '79 €';
-    const bar = document.querySelector('.bar .btn'); if (bar) bar.textContent = 'From 79 €';
-  };
-  const tick = () => {
-    let s = Math.floor((end - Date.now()) / 1000);
-    if (s <= 0) { flip(); return; }
-    const d = Math.floor(s / 86400); s %= 86400;
-    const t = `${d}d ${p2(Math.floor(s / 3600))}h ${p2(Math.floor(s % 3600 / 60))}m ${p2(s % 60)}s`;
-    outs.forEach(o => o.textContent = t);
-    setTimeout(tick, 1000);
-  };
-  tick();
-})();
-</script>
-
-<!-- 04/12 v3 : panneaux resiliation + aide (envoi par FormSubmit, sans quitter la page) -->
-<div class="panel" id="cancelp" role="dialog" aria-label="Cancel my subscription">
-  <button class="x" type="button" aria-label="Close">×</button>
-  <h3>Cancel my subscription</h3>
-  <p>Only two things to fill in. The rest is written for you.</p>
-  <form data-kind="cancel">
-    <label for="c-mail">Email you paid with</label><input id="c-mail" name="email" type="email" required autocomplete="email">
-    <label for="c-rec">Receipt number <span style="color:var(--mute);font-weight:500">(in the Stripe receipt email, e.g. 1234-5678)</span></label><input id="c-rec" name="receipt" required>
-    <div class="fixed">“Please cancel my Mindloops Studio subscription at the end of the period I have already paid for. No further payment should be taken.”</div>
-    <button class="btn" type="submit">Cancel my subscription</button>
-    <p class="msg" aria-live="polite"></p>
-  </form>
-</div>
-<div class="panel" id="helpp" role="dialog" aria-label="Help">
-  <button class="x" type="button" aria-label="Close">×</button>
-  <h3>Help</h3>
-  <div class="links"><a href="#prices">See prices and offers</a><a href="#faq">Read the questions</a><a href="#cancel" data-open="cancelp">Cancel a subscription</a></div>
-  <form data-kind="help">
-    <label for="h-mail">Your email</label><input id="h-mail" name="email" type="email" required autocomplete="email">
-    <label for="h-msg">Your question</label><textarea id="h-msg" name="message" required></textarea>
-    <button class="btn" type="submit">Send</button>
-    <p class="msg" aria-live="polite"></p>
-  </form>
-  <p style="margin-top:10px">We answer within 24 h, in English or French.</p>
-</div>
-<button class="bubble" type="button" data-open="helpp" aria-label="Help and support">?</button>
-<script>
-(() => {
-  const ENDPOINT = 'https://formsubmit.co/ajax/mindloops.studio@gmail.com';
-  const panels = document.querySelectorAll('.panel');
-  const open = id => { panels.forEach(p => p.classList.toggle('open', p.id === id)); const f = document.querySelector('#' + id + ' input'); if (f) setTimeout(() => f.focus(), 50); };
-  document.addEventListener('click', e => {
-    const t = e.target.closest('[data-open]');
-    if (t) { e.preventDefault(); const m = document.getElementById('menu'); if (m) m.classList.remove('open'); open(t.dataset.open); return; }
-    if (e.target.closest('.panel .x') || (e.target.closest('.panel a[href^="#"]') && !e.target.closest('[data-open]'))) panels.forEach(p => p.classList.remove('open'));
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') panels.forEach(p => p.classList.remove('open')); });
-  document.querySelectorAll('.panel form').forEach(f => f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(f));
-    const cancel = f.dataset.kind === 'cancel';
-    const body = cancel
-      ? { _subject: 'CANCEL subscription - ' + d.receipt, email: d.email, receipt: d.receipt, message: 'Please cancel my Mindloops Studio subscription at the end of the period I have already paid for. No further payment should be taken.', _template: 'table', _captcha: 'false' }
-      : { _subject: 'Question from the website', email: d.email, message: d.message, _template: 'table', _captcha: 'false' };
-    btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
-    try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
-      const j = await r.json();
-      if (String(j.success) !== 'true') throw new Error(j.message || 'error');
-      f.querySelectorAll('input,textarea').forEach(i => i.value = '');
-      msg.className = 'msg ok';
-      msg.textContent = cancel ? 'Done. Your request is in. We confirm by email within 24 h; nothing more is charged after the period you paid for.' : 'Sent. We answer within 24 h.';
-    } catch (err) {
-      msg.className = 'msg err';
-      msg.innerHTML = 'It did not go through. Please write to <a href="mailto:mindloops.studio@gmail.com">mindloops.studio@gmail.com</a>.';
-    }
-    btn.disabled = false;
-  }));
-})();
-</script>
-<script>
-(function(){var v=document.getElementById('wwa'),b=document.getElementById('wwa-snd');if(!v||!b)return;
-var on=false,last=0;
-function silence(){on=false;v.muted=true;v.loop=true;v.setAttribute('loop','');b.textContent='🔊 Tap for sound';b.classList.remove('on');b.setAttribute('aria-label','Turn sound on')}
-function again(){silence();v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-b.addEventListener('click',function(){if(!on){on=true;v.loop=false;v.removeAttribute('loop');v.muted=false;v.currentTime=0;last=0;v.play();b.textContent='🔇 Mute';b.classList.add('on');b.setAttribute('aria-label','Turn sound off')}
-else{silence()}});
-v.addEventListener('ended',function(){if(on)again()});
-v.addEventListener('timeupdate',function(){var t=v.currentTime,d=v.duration;
-if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
-</script>
-<!-- 04/12 fiche pack avant paiement : ce qu'on achete, comment, si on n'aime pas, pourquoi nous -->
-<div class="sheet-bg" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
-  <div class="sheet">
-    <button class="x" type="button" aria-label="Close">×</button>
-    <div class="prev"><div class="phone"><video id="sh-v" muted loop playsinline></video></div><p class="cap" id="sh-cap"></p></div>
-    <div>
-      <span class="tag" id="sh-tag"></span><h3 id="sh-t"></h3>
-      <div class="pr" id="sh-pr"></div>
-      <h4>What you get</h4><ul id="sh-get"></ul>
-      <h4>How it goes</h4><ol id="sh-how"></ol>
-      <h4>If you don't like it</h4><ul class="calm" id="sh-calm"></ul>
-      <h4>Why us</h4><ul id="sh-why"></ul>
-      <a class="btn go" id="sh-go" href="#">🔒 Continue to secure payment</a>
-      <a class="alt" href="mailto:mindloops.studio@gmail.com?subject=Free%20sample%20loop">Not sure yet? Get a free 7-second sample first →</a>
-      <p class="fine">Payment on Stripe's secure page · For businesses and creators (professional use) · <a href="legal.html#terms">Terms</a></p>
-    </div>
-  </div>
-</div>
-<script>
-(() => {
-  const CALM = ['One round of changes on every delivery: tell us what to fix within 7 days and we redraw it.',
-    'Still not happy after the changes? Tell us within 7 days of delivery and we refund you in full.',
-    'Late delivery is refunded too.'];
-  const WHY_LOOP = ['We draw a new reel every day for our own channels, so you already know what you will get: scroll the examples on this page.',
-    'Our reels have <b>1,819,340 views</b> on Instagram (read on 3 December 2026, every reel counted).',
-    'Nothing to film, nothing to edit: you send sentences, we send finished posts.'];
-  const WHY_EXP = ['The same team makes BeCurious: our animated Short “The lucky cigarette” has <b>1,756,906 views</b> on Instagram.',
-    'We write the script with you before drawing anything, so there are no surprises.',
-    'Nothing to film or record: we draw everything.'];
-  const SUB = 'Billed every month by Stripe. Cancel anytime with the “Cancel my subscription” button at the bottom of this page: it stops at the end of the month already paid, nothing more is charged. Your launch price is kept as long as you stay.';
-  const P = {
-    'Explainer Month': { v:'bc_lucky', cap:'Example: The lucky cigarette · 1,756,906 views', get:[
-        '<b>4 animated Shorts a month</b>, 30 to 45 s each, vertical 1080×1920 MP4',
-        'Voice-over in English or French (a synthetic voice, and we say so) + subtitles',
-        'Script written with you for each Short, in your colours',
-        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included', SUB],
-      how:['Subscribe on Stripe.','We email you to agree on your first topics. No ideas yet? We suggest some.','You get each Short as soon as it is ready, by email or download link.'], why:WHY_EXP },
-    'Loop Month': { v:'s002_circle', cap:'Example: Perfectionist or finisher', get:[
-        '<b>12 looping reels a month</b>, 6 to 9 s each, vertical 1080×1920 MP4',
-        'One of your sentences per reel, drawn in your colours',
-        'Music included: made by us or royalty-free, so your post never gets muted',
-        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included', SUB],
-      how:['Subscribe on Stripe.','We email you to get your sentences and colours. No sentences yet? We suggest some.','You get your reels during the month, by email or download link.'], why:WHY_LOOP },
-    'Explainer Short': { v:'bc_lucky', cap:'Example: The lucky cigarette · 1,756,906 views', get:[
-        '<b>1 animated Short</b> of 30 to 45 s, vertical 1080×1920 MP4',
-        'Voice-over in English or French (a synthetic voice, and we say so) + subtitles',
-        'Script written with you before we draw, in your colours',
-        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included',
-        'One payment, no subscription'],
-      how:['Pay once on Stripe.','We email you to agree on the idea and the script.','You get your Short within 7 days of receiving your brief.'], why:WHY_EXP },
-    'Loop Trio': { v:'s002_circle', cap:'Example: Perfectionist or finisher', get:[
-        '<b>3 looping reels</b>, 6 to 9 s each, vertical 1080×1920 MP4',
-        'One of your sentences per reel, drawn in your colours',
-        'Music included: made by us or royalty-free, so your post never gets muted',
-        'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included',
-        'One payment, no subscription'],
-      how:['Pay once on Stripe.','We email you to get your 3 sentences and colours. No sentences yet? We suggest some.','You get your 3 reels within 72 h of receiving them.'], why:WHY_LOOP }
-  };
-  const bg = document.getElementById('sheet'), vid = document.getElementById('sh-v'), $ = id => document.getElementById(id);
-  const li = a => a.map(x => '<li>' + x + '</li>').join('');
-  const close = () => { bg.classList.remove('open'); vid.pause(); document.body.style.overflow = ''; };
-  document.querySelectorAll('.plans .plan').forEach(card => {
-    const name = card.querySelector('h3').textContent.trim(), d = P[name], a = card.querySelector('.btn');
-    if (!d || !a) return;
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      const was = card.querySelector('.was'), amt = card.querySelector('.amount');
-      const showWas = was && getComputedStyle(was).display !== 'none' && was.textContent.trim();
-      $('sh-tag').textContent = card.querySelector('.tag').textContent; $('sh-t').textContent = name;
-      $('sh-pr').innerHTML = (showWas ? '<s>' + was.textContent.trim() + '</s>' : '') + amt.innerHTML;
-      $('sh-get').innerHTML = li(d.get); $('sh-how').innerHTML = li(d.how); $('sh-calm').innerHTML = li(CALM); $('sh-why').innerHTML = li(d.why);
-      $('sh-go').href = a.href; $('sh-go').textContent = '🔒 ' + a.textContent.trim();
-      $('sh-cap').textContent = d.cap; vid.poster = 'media/' + d.v + '.jpg'; vid.src = 'media/' + d.v + '.mp4'; vid.play().catch(() => {});
-      bg.classList.add('open'); document.body.style.overflow = 'hidden'; bg.querySelector('.x').focus();
-    });
-  });
-  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.sheet .x')) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bg.classList.contains('open')) close(); });
-})();
+const v=document.querySelectorAll('video');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.35});v.forEach(x=>io.observe(x))}
 </script>
 </body>
 </html>
