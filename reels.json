@@ -1,11 +1,5 @@
 [
  {
-  "id": "x8_arcs",
-  "title": "Thinking vs doing",
-  "ig": "https://www.instagram.com/reel/DgkEx0wBuE_/",
-  "date": "2026-12-05"
- },
- {
   "id": "s002_circle",
   "title": "Perfectionist or finisher",
   "ig": "https://www.instagram.com/reel/Dgdqra3hjwu/",
@@ -46,5 +40,11 @@
   "title": "One knot in a long line",
   "ig": "https://www.instagram.com/reel/Dgdr0tXB-9r/",
   "date": "3 Dec 2026"
+ },
+ {
+  "id": "x8_arcs",
+  "title": "Thinking vs doing",
+  "ig": "https://www.instagram.com/reel/DgkEx0wBuE_/",
+  "date": "2026-12-05"
  }
 ]
