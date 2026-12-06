@@ -12,16 +12,16 @@
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   /* v5 (03/12 nuit, notes 90-92 de Victor) : presentation copiee de la reference ia.kinone.fr (work/ref-page/planche.jpg) :
      un gros chiffre-preuve, UN bouton, preuves dans des telephones, sections courtes sombre/creme, barre fixe en bas.
      Peu de texte (note 92). Pas de compte a rebours ni de faux prix barre (DIRIGEANT.md §6 : pas de fausse urgence). */
   :root{
     /* v6 (Victor 03/12 23:30, variante A) : couleurs du logo infini Mindloops (cyan + rose neon sur noir) */
-    --dark:#15171D; --dark2:#1D2028; --cream:#F4F0E8; --cream2:#E4DCCF;
-    --ink:#1A1C22; --soft:#5E5A55; --mute:#A39E96;
-    --hot:#3DB5B0; --hot2:#D8698E; --pink-ink:#B04A6E; --grad:linear-gradient(90deg,#3DB5B0,#D8698E); --line:#2C2F38;
+    --dark:#06070B; --dark2:#0F1118; --cream:#EEF3F7; --cream2:#E1E8EF;
+    --ink:#0B0D13; --soft:#5A6170; --mute:#9AA3B2;
+    --hot:#19E3EE; --hot2:#FF4FD8; --pink-ink:#C0249E; --grad:linear-gradient(90deg,#19E3EE,#FF4FD8); --line:#1D2230;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -63,8 +63,8 @@
   .price{flex-wrap:wrap}
 
   /* TELEPHONES */
-  .phone{position:relative;width:100%;aspect-ratio:9/19;border-radius:40px;background:#121317;padding:11px;box-shadow:0 0 0 2px #2c2a31,0 40px 80px -30px rgba(0,0,0,.8)}
-  .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:12px;background:#121317;z-index:2}
+  .phone{position:relative;width:100%;aspect-ratio:9/19;border-radius:40px;background:#050506;padding:11px;box-shadow:0 0 0 2px #2c2a31,0 40px 80px -30px rgba(0,0,0,.8)}
+  .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:12px;background:#050506;z-index:2}
   .phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;background:#111}
   .shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 22px 10px;max-width:1080px;margin:0 auto;scrollbar-width:none}
   .shots::-webkit-scrollbar{display:none}
@@ -96,7 +96,7 @@
   .reel-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 22px 10px;max-width:1080px;margin:0 auto;scrollbar-width:none}
   .reel-row::-webkit-scrollbar{display:none}
   .reel-row figure{margin:0;flex:0 0 190px;scroll-snap-align:start}
-  .reel-row video{width:190px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;display:block;border:6px solid #121317;box-shadow:0 0 0 2px #2c2a31}
+  .reel-row video{width:190px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;display:block;border:6px solid #050506;box-shadow:0 0 0 2px #2c2a31}
   .reel-row figcaption{margin-top:12px;font-size:13px;color:var(--mute);line-height:1.4}
   .reel-row figcaption b{display:block;color:#fff;font-size:14px}
   .reel-row figcaption span{display:block}
@@ -126,7 +126,7 @@
   /* Offre de lancement (04/12 v2) : pastille -x %, prix barre, minuteur en bas de carte */
   .plan{position:relative}
   .plan .off{position:absolute;top:-14px;right:16px;transform:rotate(6deg);padding:6px 12px;border-radius:10px;background:var(--grad);
-    color:#15171D;font:800 17px/1 "Inter",sans-serif;box-shadow:0 0 22px rgba(255,79,216,.45)}
+    color:#06070B;font:800 17px/1 "Space Grotesk",sans-serif;box-shadow:0 0 22px rgba(255,79,216,.45)}
   .plan .was{margin-top:12px;color:var(--mute);font-size:20px;font-weight:600}
   .plan .was s{text-decoration-color:var(--hot2);text-decoration-thickness:3px}
   .plan .amount{margin-top:0;white-space:nowrap;font-size:46px}
@@ -137,7 +137,7 @@
   .phonebox{position:relative}
   .about{position:absolute;z-index:6;top:26px;left:-34px;max-width:290px;background:rgba(15,17,24,.92);backdrop-filter:blur(8px);
     border:2px solid transparent;background-clip:padding-box;border-radius:16px;box-shadow:0 0 0 2px rgba(25,227,238,.55),0 14px 40px rgba(0,0,0,.6);font-size:14px;line-height:1.5}
-  .about summary{list-style:none;cursor:pointer;padding:9px 14px;font-weight:800;font-family:"Inter",sans-serif;white-space:nowrap}
+  .about summary{list-style:none;cursor:pointer;padding:9px 14px;font-weight:800;font-family:"Space Grotesk",sans-serif;white-space:nowrap}
   .about summary::-webkit-details-marker{display:none}
   .about summary::after{content:" +";color:var(--hot2)}
   .about[open] summary::after{content:" −"}
@@ -152,22 +152,22 @@
   .panel h3{font-size:20px;margin-bottom:6px}
   .panel p{color:var(--mute);font-size:14px;margin-bottom:12px}
   .panel label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
-  .panel input,.panel textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border-radius:10px;border:1px solid #2A3242;background:#15171D;color:#fff}
+  .panel input,.panel textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border-radius:10px;border:1px solid #2A3242;background:#06070B;color:#fff}
   .panel textarea{min-height:80px;resize:vertical}
-  .panel .fixed{font-size:13px;color:#C9D1DD;background:#15171D;border:1px dashed #2A3242;border-radius:10px;padding:10px 12px;margin-top:10px}
+  .panel .fixed{font-size:13px;color:#C9D1DD;background:#06070B;border:1px dashed #2A3242;border-radius:10px;padding:10px 12px;margin-top:10px}
   .panel .btn{width:100%;justify-content:center;margin-top:14px}
   .panel .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
   .panel .ok{color:#3ddc84;font-weight:700}
   .panel .err{color:var(--hot2);font-weight:700}
   .panel .links a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}
   .bubble{position:fixed;z-index:39;right:18px;bottom:84px;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);
-    color:#15171D;font:800 24px/1 "Inter",sans-serif;box-shadow:0 0 24px rgba(255,79,216,.45)}
+    color:#06070B;font:800 24px/1 "Space Grotesk",sans-serif;box-shadow:0 0 24px rgba(255,79,216,.45)}
   footer .cancel{cursor:pointer;font:inherit;font-weight:700;background:none}
   .plan .cx{color:var(--hot)}
   .plan .timer{margin-top:12px;text-align:center;font-size:13px;white-space:nowrap;color:var(--mute)}
-  .plan .timer b{color:#fff;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums}
+  .plan .timer b{color:#fff;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
   .hero-was{color:var(--mute);font-size:.55em;text-decoration-color:var(--hot2);text-decoration-thickness:3px;margin-right:6px}
-  .hero-tag{display:inline-block;margin-left:10px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--grad);color:#15171D;vertical-align:middle}
+  .hero-tag{display:inline-block;margin-left:10px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--grad);color:#06070B;vertical-align:middle}
 
   /* QUESTIONS (accordeons) */
   .faq .wrap{max-width:780px}
@@ -186,7 +186,7 @@
   footer a{color:#fff}
 
   /* BARRE FIXE EN BAS (comme la reference : Menu / Une question ? / bouton prix) */
-  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(21,23,29,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(6,7,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .bar .wrap{display:flex;align-items:center;gap:12px;height:66px}
   .bar button,.bar a.q{font:inherit;font-size:15px;font-weight:700;background:none;border:0;color:#fff;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:8px;padding:8px 4px}
   .bar a.q{margin-right:auto}
@@ -199,12 +199,12 @@
   /* v6 : titres en Space Grotesk, degrade du logo sur le chiffre et le bouton */
   h1,h2,h3,.big,.price b,.shot .n,.logo,.btn,.kick,.who{font-family:"Space Grotesk",system-ui,sans-serif}
   .btn{background:var(--grad);color:var(--dark)}
-  .btn:hover{background:linear-gradient(90deg,#4FC4BF,#E07C9C)}
+  .btn:hover{background:linear-gradient(90deg,#3FF0F7,#FF6FE0)}
   .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .cream .kick{color:var(--pink-ink)}
   .plan:not(.pick) .btn{background:transparent;color:#fff;border-color:#2A3242}
   .plan:not(.pick) .btn:hover{background:transparent;border-color:var(--hot)}
-  .cream .shot .n{color:#2A8E8A}
+  .cream .shot .n{color:#0A9AA3}
   /* v7 (Victor 03/12 nuit) : fond qui bouge a l'entree = nos reels en colonnes diagonales, floutes et discrets ;
      marque et haut plus visibles ; le chiffre monte jusqu'au total de nos vues. */
   .stage{position:relative;overflow:hidden;isolation:isolate}
@@ -216,7 +216,7 @@
   @keyframes bgup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
   @keyframes bgdown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
   .stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(ellipse 70% 60% at 30% 45%,rgba(21,23,29,.86),rgba(21,23,29,.35) 75%),linear-gradient(180deg,rgba(21,23,29,.35),rgba(21,23,29,0) 30%,rgba(21,23,29,.2) 75%,var(--dark))}
+    background:radial-gradient(ellipse 70% 60% at 30% 45%,rgba(6,7,11,.86),rgba(6,7,11,.35) 75%),linear-gradient(180deg,rgba(6,7,11,.35),rgba(6,7,11,0) 30%,rgba(6,7,11,.2) 75%,var(--dark))}
   @media(max-width:860px){.bgcol{flex-basis:120px}.bgcol video,.bgcol img{width:120px;border-radius:14px}.bgreels{opacity:.55}.hero .who{font-size:12px;letter-spacing:.1em;display:block}}
   @media (prefers-reduced-motion:reduce){.bgcol{animation:none}}
   .top{padding:26px 0 0}
@@ -229,7 +229,7 @@
   .hero .who{font-size:15px;text-shadow:0 0 18px rgba(25,227,238,.5)}
   .big{font-variant-numeric:tabular-nums;filter:drop-shadow(0 0 26px rgba(25,227,238,.25))}
   .snd{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);border:0;cursor:pointer;padding:9px 16px;border-radius:999px;
-    background:rgba(10,12,18,.78);color:#fff;font:700 14px/1 "Inter",sans-serif;box-shadow:0 0 0 1.5px var(--hot2,#ff4fd8);backdrop-filter:blur(6px);white-space:nowrap}
+    background:rgba(10,12,18,.78);color:#fff;font:700 14px/1 "Space Grotesk",sans-serif;box-shadow:0 0 0 1.5px var(--hot2,#ff4fd8);backdrop-filter:blur(6px);white-space:nowrap}
   .snd.on{opacity:.55;bottom:auto;top:52px;padding:6px 11px;font-size:12px}
   /* 04/12 fiche pack avant paiement (Victor : dire ce qu'on achete, rassurer, pourquoi nous) */
   .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(3,4,8,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
@@ -244,14 +244,14 @@
   .sheet .pr{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
   .sheet .pr s{font-size:17px;color:var(--mute);font-weight:600;margin-right:8px}
   .sheet .pr small{font-size:15px;color:var(--mute);font-weight:600}
-  .sheet h4{font-family:"Inter",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot2);margin:20px 0 8px}
+  .sheet h4{font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot2);margin:20px 0 8px}
   .sheet ul{list-style:none;padding:0;margin:0}
   .sheet li{position:relative;padding:4px 0 4px 26px;color:#D5DCE6;font-size:15px;line-height:1.45}
   .sheet li::before{content:"✓";position:absolute;left:2px;top:4px;color:var(--hot);font-weight:800}
   .sheet ol{padding:0;margin:0;list-style:none;counter-reset:s}
   .sheet ol li{counter-increment:s}
-  .sheet ol li::before{content:counter(s);top:5px;width:18px;height:18px;border-radius:50%;background:var(--grad);color:#15171D;font-size:11px;display:flex;align-items:center;justify-content:center}
-  .sheet .calm{background:#1B2524;border:1px solid #2E4A48;border-radius:14px;padding:12px 14px;margin-top:6px}
+  .sheet ol li::before{content:counter(s);top:5px;width:18px;height:18px;border-radius:50%;background:var(--grad);color:#06070B;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .sheet .calm{background:#0B1A1C;border:1px solid #154247;border-radius:14px;padding:12px 14px;margin-top:6px}
   .sheet .calm li::before{content:"♥";color:var(--hot2)}
   .sheet .go{display:flex;width:100%;justify-content:center;margin-top:22px;position:sticky;bottom:-30px;box-shadow:0 -14px 24px 6px var(--dark2),0 34px 0 4px var(--dark2)}
   .sheet .alt{display:block;text-align:center;margin-top:12px;color:var(--mute);font-size:14px}
@@ -281,38 +281,17 @@
   .chans{display:grid;width:max-content;max-width:100%;gap:10px;margin-top:14px}
   .chan{display:flex;align-items:center;gap:12px;padding:7px 16px 7px 7px;border-radius:999px;text-decoration:none;color:#fff;
     background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,box-shadow .2s}
-  .chan img{width:44px;height:44px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#3DB5B0,#D8698E);object-fit:cover}
+  .chan img{width:44px;height:44px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#19E3EE,#FF4FD8);object-fit:cover}
   .chan span{display:flex;flex-direction:column;line-height:1.15}
-  .chan b{font:700 16px "Inter",sans-serif}
+  .chan b{font:700 16px "Space Grotesk",sans-serif}
   .chan i{font-style:normal;font-size:13px;color:var(--mute)}
   .chan em{font-style:normal;margin-left:auto;padding-left:14px;color:var(--hot);font-weight:800;transition:transform .2s}
   .chan:hover{transform:translateY(-2px);border-color:rgba(25,227,238,.5);box-shadow:0 8px 26px -10px rgba(25,227,238,.5)}
   .chan:hover em{transform:translate(2px,-2px)}
-
-  /* v9 (Victor 06/12 soir) : retour au format v6 (fond de reels qui defilent + chiffre qui monte), couleurs calmees :
-     fini l'effet neon/annees 80 (pas de lueurs, pas de degrade sur le chiffre, pas de police « tech »). Teinte du logo gardee,
-     mais adoucie (sarcelle + vieux rose), fond ardoise chaude, sections creme chaudes. */
-  h1,h2,h3,.big,.price b,.shot .n,.logo,.btn,.kick,.who,.chan b,.snd,.bubble,.plan .off,.sheet h4,.plan .timer b{font-family:"Inter",system-ui,sans-serif}
-  h1,h2,h3{letter-spacing:-.03em}
-  .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#F4F0E8;filter:none!important}
-  .big.done{filter:none}
-  .hero .who{text-shadow:none;color:#8FD3CF}
-  .line-out{text-shadow:0 1px 8px rgba(0,0,0,.55)}
-  .btn{background:var(--hot);color:#10181A}
-  .btn:hover{background:#4FC4BF}
-  .logo{box-shadow:0 8px 28px -12px rgba(0,0,0,.5)}
-  .bgreels{filter:blur(2.5px) saturate(.85) brightness(1.05);opacity:.6}
-  .bubble,.plan .off{box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
-  .plan .off,.bubble,.hero-tag{background:var(--hot2);color:#fff}
-  .plan:hover{box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
-  .plans .plan.pick{box-shadow:0 0 0 1px var(--hot),0 24px 50px -28px rgba(0,0,0,.6)}
-  .about{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 40px rgba(0,0,0,.5)}
-  .panel{box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.6)}
-  .snd{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-  .chan img{background:linear-gradient(135deg,#3DB5B0,#D8698E)}
-  .chan:hover{border-color:rgba(61,181,176,.5);box-shadow:0 8px 22px -12px rgba(0,0,0,.5)}
-  .cream .shot .n{color:var(--ink)}
-  .cream .kick{color:var(--pink-ink)}
+  /* 06/12 soir (Victor) : offre montage de videos reelles, meme style que les cartes de prix, contact par mail (pas de Stripe) */
+  .plans.edit{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:1000px){.plans.edit{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.plans.edit{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -455,12 +434,34 @@
   </div>
 </section>
 
+
+<section id="editing" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">Video editing</span>
+    <h2>Already filming? We edit it.</h2>
+    <p class="sub">You send your raw clips, we send back vertical videos ready to post: tight cuts, subtitles, clean sound, a hook in the first seconds. Clips from a long video or a podcast too.</p>
+    <div class="plans edit">
+      <div class="plan"><span class="tag">Try us on one video</span><h3>Edit One</h3>
+        <div class="amount"><small>from </small>39 €</div><p class="per">1 vertical video up to 60 s · cut, subtitled, sound cleaned · Reels, TikTok, Shorts</p>
+        <a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Edit%20One">Send my clips</a></div>
+      <div class="plan pick"><span class="tag">One style, one week</span><h3>Edit Five</h3>
+        <div class="amount"><small>from </small>169 €</div><p class="per">5 videos in the same style · subtitles EN or FR · delivered in a week</p>
+        <a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Edit%20Five">Send my clips</a></div>
+      <div class="plan"><span class="tag">A steady rhythm</span><h3>Edit Month</h3>
+        <div class="amount"><small>from </small>349 €<small>/month</small></div><p class="per">12 edited videos a month · same style every time · clips from your long videos</p>
+        <a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Edit%20Month">Send my clips</a></div>
+    </div>
+    <p class="safe">Starting prices. Longer or more complex videos: we quote after a quick look, before you pay anything.</p>
+  </div>
+</section>
+
 <section class="cream faq" id="faq">
   <div class="wrap">
     <span class="kick">Questions</span>
     <h2>Before you order.</h2>
     <details><summary>What if I don't like it?</summary><p>One round of changes is included. Still not happy? Tell us within 7 days of delivery and we refund you in full. Late delivery is refunded too.</p></details>
     <details><summary>Can I see a sample first?</summary><p>Yes. Email one sentence and your Instagram handle: we make you a free 7-second loop.</p></details>
+    <details><summary>Do you edit videos I filmed myself?</summary><p>Yes. Send us your clips and the style you like: we cut them for Reels, TikTok or YouTube Shorts, add subtitles, clean the sound and send the final files. See <a href="#editing">Video editing</a>.</p></details>
     <details><summary>Do I need to film anything?</summary><p>No. Your sentences and your colours are enough.</p></details>
     <details><summary>Can I use them in ads?</summary><p>Yes, on every account and in ads. We only show them in our portfolio if you say yes.</p></details>
     <details><summary>Is the voice a real person?</summary><p>No, the Explainer uses a synthetic voice, and we say so. The loops have no voice.</p></details>
@@ -490,7 +491,7 @@
 </footer>
 
 <nav class="menu" id="menu" aria-label="Menu">
-  <a href="#proof">Real numbers</a><a href="#work">Examples</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a><a href="#cancel" data-open="cancelp">Cancel a subscription</a>
+  <a href="#proof">Real numbers</a><a href="#work">Examples</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#editing">Video editing</a><a href="#faq">Questions</a><a href="#cancel" data-open="cancelp">Cancel a subscription</a>
 </nav>
 <div class="bar"><div class="wrap">
   <button type="button" id="menubtn" aria-expanded="false" aria-controls="menu">Menu ▴</button>
