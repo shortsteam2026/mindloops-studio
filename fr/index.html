@@ -875,5 +875,52 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
   if('ResizeObserver'in window){const ro=new ResizeObserver(es=>es.forEach(x=>build(x.target)));els.forEach(e=>ro.observe(e))}else all();
 })();
 </script>
+<style id="premium">
+/* PREMIUM v1 (07/12 soir, demande « que se vea mas premium ») : meme marque (cyan/rose du logo, Space Grotesk/Inter),
+   un seul monde sombre, moins de signes « solde », typo plus calme, grain fin. Couche ajoutee a la fin : rien n'est retire. */
+:root{--night:#06070B;--deep:#0A0C13;--mist:#E9EDF3;--mute:#8C95A6;--hair:rgba(255,255,255,.07)}
+body{color:var(--mist)}
+/* grain de film tres fin sur tout le fond */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* un seul monde sombre : les sections claires deviennent un noir plus profond avec une lueur de marque */
+.cream{background:var(--deep);color:var(--mist);border-top:1px solid var(--hair);position:relative;isolation:isolate}
+.cream::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 35% at 85% 0%,rgba(25,227,238,.07),transparent 70%)}
+.cream+.cream{border-top:0}.cream+.cream::before{content:none}
+.cream .sub,.cream .src,.cream .shot .u,.cream .shot .c,.cream .step p,.step .num small{color:var(--mute)}
+.cream .shot .n{color:var(--hot)}
+.cream .kick{color:var(--hot)}
+.cream input,.cream textarea{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.12)}
+.cream button:not(.btn),.cream .chip{background:rgba(255,255,255,.04);color:var(--mist);border-color:rgba(255,255,255,.12)}
+.faq details{border-color:var(--hair)!important}
+.faq summary{color:#fff}
+.faq details p{color:var(--mute)}
+/* titres : plus serres, coupes equilibrees ; etiquettes en minuscules (plus de capitales espacees) */
+h1,h2,h3{letter-spacing:-.04em}
+h2{text-wrap:balance;max-width:18ch}
+.sub,.plan .per,.step p{text-wrap:pretty}
+.kick,.hero .who{text-transform:none;letter-spacing:0;font:500 15px/1.4 "Inter",sans-serif;color:var(--hot);margin-bottom:14px}
+.plan .tag{text-transform:none!important;letter-spacing:0!important;font:500 13px/1.35 "Inter",sans-serif!important;color:var(--mute)!important}
+.step .num small{text-transform:none;letter-spacing:0;font-weight:500}
+section{padding:120px 0}
+.hero{padding:64px 0 112px}
+@media(max-width:700px){section{padding:84px 0}}
+/* en-tete plus calme : les 4 comptes sont deja dans les pastilles */
+.top .handles{display:none}
+/* boutons : capsules nettes, sans fleche collee */
+.btn{border-radius:999px;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn::after{content:none!important}
+/* prix : moins « solde » ; reduction discrete, prix barre gris, compte a rebours une seule fois */
+.plan .off{transform:none;top:-12px;right:20px;padding:4px 10px;border-radius:999px;background:rgba(25,227,238,.1);color:var(--hot);
+  border:1px solid rgba(25,227,238,.3);font:600 12px/1.3 "Inter",sans-serif;box-shadow:none;background-color:#0B1A20}
+.shot .t{text-transform:none!important;letter-spacing:-.01em!important;font-size:14px!important}
+.plan .was{font-size:16px;font-weight:500}
+.plan .was s{text-decoration-color:rgba(255,255,255,.45);text-decoration-thickness:1.5px}
+.hero-was{text-decoration-color:rgba(255,255,255,.45)!important;text-decoration-thickness:2px!important;color:var(--mute)}
+.plan:not(.pick) .timer{visibility:hidden}
+.plan .timer{font-size:12px}
+.plan.lg{border-radius:26px}
+</style>
 </body>
 </html>
