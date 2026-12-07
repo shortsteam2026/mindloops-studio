@@ -571,7 +571,7 @@
 
 <footer>
   <div class="wrap">
-    <!-- Resiliation (04/12 v3) : formulaire dans la page (FormSubmit -> mindloops.studio@gmail.com), resilie a la main sous 24 h -->
+    <!-- Resiliation (04/12 v3) : formulaire dans la page (depuis 07/12 : Worker Cloudflare -> Gmail du studio), resilie a la main sous 24 h -->
     <button class="cancel" id="cancel" type="button" data-open="cancelp">Cancelar mi suscripción</button><br>
     © 2026 Mindloops Studio · <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a><br>
     <a href="https://www.instagram.com/mindloops_en/">@mindloops_en</a> · <a href="https://www.instagram.com/mindloops_fr/">@mindloops_fr</a> (en francés) · <a href="https://www.instagram.com/mindloops_es/">@mindloops_es</a> (en español) · <a href="https://www.instagram.com/mindloops_de/">@mindloops_de</a> (en alemán) · Pagos con Stripe · Actualizado el 7 de diciembre de 2026
@@ -705,7 +705,8 @@
 <button class="bubble" type="button" data-open="helpp" aria-label="Ayuda">?</button>
 <script>
 (() => {
-  const ENDPOINT = 'https://formsubmit.co/ajax/mindloops.studio@gmail.com';
+  // 07/12 : FormSubmit en panne (521) -> Worker Cloudflare du domaine (scripts/site/contact_worker.js) -> Gmail du studio
+  const ENDPOINT = 'https://api.mindloopsstudio.com/contact';
   const panels = document.querySelectorAll('.panel');
   const open = id => { panels.forEach(p => p.classList.toggle('open', p.id === id)); const f = document.querySelector('#' + id + ' input'); if (f) setTimeout(() => f.focus(), 50); };
   document.addEventListener('click', e => {
@@ -718,12 +719,10 @@
     e.preventDefault();
     const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(f));
     const cancel = f.dataset.kind === 'cancel';
-    const body = cancel
-      ? { _subject: 'CANCEL subscription - ' + d.receipt, email: d.email, receipt: d.receipt, message: 'Please cancel my Mindloops Studio subscription at the end of the period I have already paid for. No further payment should be taken.', _template: 'table', _captcha: 'false' }
-      : { _subject: 'Question from the website', email: d.email, message: d.message, _template: 'table', _captcha: 'false' };
+    const body = { kind: cancel ? 'cancel' : 'help', email: d.email, receipt: d.receipt || '', message: d.message || '', page: location.pathname };
     btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json();
       if (String(j.success) !== 'true') throw new Error(j.message || 'error');
       f.querySelectorAll('input,textarea').forEach(i => i.value = '');
