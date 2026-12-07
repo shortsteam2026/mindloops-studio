@@ -307,6 +307,77 @@
   .langs a:hover{opacity:1}
   .langs a[aria-current]{opacity:1;background:var(--grad);color:#06070B}
   @media(max-width:560px){.langs{margin-left:auto}.langs a{padding:7px 7px}}
+
+  /* ESSAI LIQUID GLASS v2 (Victor 07/12 : « hazlo mas pulido ») : verre facon Apple.
+     - matiere : flou + saturation + leger eclaircissement, degrade tres doux (plus clair en haut a gauche) ;
+     - bord : liseré lumineux en degrade (fort en haut-gauche, puis presque rien, reprise en bas-droite), dessine en ::after ;
+     - reflet : tache speculaire qui suit le doigt / la souris (--mx/--my, JS en bas), ::before ;
+     - refraction : Chrome/Edge seulement, carte de deplacement par element (bords qui courbent ce qui passe dessous) ;
+     - barre du bas = capsule flottante ; tout a un repli plein (sans backdrop-filter / transparence reduite). */
+  :root{--lg-blur:18px;--lg-rim:rgba(255,255,255,.7)}
+  body{background:radial-gradient(60vw 50vw at 12% 8%,rgba(25,227,238,.20),transparent 60%),radial-gradient(55vw 50vw at 92% 30%,rgba(255,79,216,.18),transparent 60%),radial-gradient(60vw 50vw at 30% 75%,rgba(25,227,238,.12),transparent 60%),var(--dark);background-attachment:fixed}
+  .lg{isolation:isolate;
+    background:linear-gradient(160deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.06) 34%,rgba(255,255,255,.025) 62%,rgba(255,255,255,.07) 100%);
+    border:1px solid transparent;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -14px 24px -16px rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.05),
+      0 1px 1px rgba(0,0,0,.2),0 10px 24px -12px rgba(0,0,0,.55),0 30px 60px -30px rgba(0,0,0,.7);
+    -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(185%) brightness(1.06);backdrop-filter:blur(var(--lg-blur)) saturate(185%) brightness(1.06);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+  .lg::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+    background:linear-gradient(145deg,var(--lg-rim) 0%,rgba(255,255,255,.22) 16%,rgba(255,255,255,.04) 42%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.18) 84%,rgba(255,255,255,.5) 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:.55;transition:opacity .4s;
+    background:radial-gradient(240px circle at var(--mx,22%) var(--my,-30%),rgba(255,255,255,.20),rgba(255,255,255,.05) 40%,transparent 70%),
+      linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%)}
+  .lg:hover::before,.lg.lit::before{opacity:1}
+  .lg.cyan{--lg-rim:rgba(140,248,255,.95)}
+  .lg.cyan::before{background:radial-gradient(240px circle at var(--mx,22%) var(--my,-30%),rgba(140,248,255,.22),rgba(25,227,238,.06) 40%,transparent 70%),linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%)}
+  /* chaque piece */
+  .logo.lg,.chan.lg,.langs.lg,.plan.lg{position:relative}
+  .sheet.lg::after{inset:0}
+  .logo.lg{white-space:nowrap;color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 10px 40px -10px rgba(25,227,238,.45),0 10px 50px -14px rgba(255,79,216,.4)}
+  .chan.lg{border:1px solid transparent}
+  .chan.lg:hover{transform:translateY(-2px)}
+  .langs.lg{border-radius:12px}
+  .plan.lg{border-radius:22px;--lg-blur:22px}
+  .plan.lg:hover{transform:translateY(-5px)}
+  .plan.pick.lg{box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 0 0 1px rgba(25,227,238,.35),0 26px 60px -18px rgba(25,227,238,.4),0 30px 60px -30px rgba(0,0,0,.7)}
+  .plan.lg,.plan.lg *{text-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .about.lg{background-clip:border-box;background-color:rgba(12,14,22,.58);border:1px solid transparent}
+  .snd.lg{background-color:rgba(10,12,18,.62);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 8px 24px -8px rgba(0,0,0,.6)}
+  .sheet.lg{background-color:rgba(14,16,24,.55);--lg-blur:30px}
+  .sheet-bg{background:rgba(3,4,8,.5)}
+  .cream .plan{color:#fff}
+  /* halos colores derriere les tarifs : le verre a quelque chose a courber */
+  .plans{position:relative;isolation:isolate}
+  .plans::before{content:"";position:absolute;z-index:-1;inset:8% 4%;pointer-events:none;filter:blur(40px);opacity:.85;
+    background:radial-gradient(30% 45% at 18% 40%,rgba(25,227,238,.55),transparent 70%),radial-gradient(28% 40% at 55% 70%,rgba(255,79,216,.45),transparent 70%),
+      radial-gradient(26% 40% at 88% 30%,rgba(25,227,238,.35),transparent 70%)}
+  /* capsule flottante en bas */
+  .bar.lg{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:0 auto;max-width:760px;border-radius:22px;
+    background-color:rgba(10,12,20,.38);border-top:1px solid transparent}
+  .bar.lg .wrap{height:58px;padding:0 8px 0 18px}
+  .bar.lg .btn{border-radius:15px}
+  .menu.lg{left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);margin:0 auto;max-width:760px;border-radius:20px;background-color:rgba(10,12,20,.55);border-top:1px solid transparent}
+  .bubble{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 72px)}
+  /* reflet anime une fois a l'arrivee (balayage de lumiere) */
+  @keyframes lg-sweep{from{--mx:-30%;--my:-40%}to{--mx:130%;--my:140%}}
+  @property --mx{syntax:"<percentage>";inherits:true;initial-value:22%}
+  @property --my{syntax:"<percentage>";inherits:true;initial-value:-30%}
+  .lg.sweep::before{opacity:1;animation:lg-sweep 1.4s cubic-bezier(.4,0,.2,1) both}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.lg{background:var(--dark2)}}
+  @media (prefers-reduced-transparency:reduce){.lg{background:var(--dark2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+  @media (prefers-reduced-motion:reduce){.lg.sweep::before{animation:none}.lg{transition:none}}
+  /* 07/12 (mise en ligne) : telephone etroit -> logo plus compact (les langues tiennent), barre du bas sur une ligne */
+  @media (max-width:420px){
+    .logo,.logo.lg{font-size:17px;padding:7px 12px 7px 7px;gap:8px}
+    .logo img{width:30px;height:30px}
+    .langs a{padding:7px 5px}
+    .bar.lg{left:8px;right:8px}
+    .bar.lg .wrap{padding:0 6px 0 12px;gap:8px}
+    .bar button,.bar a.q{font-size:14px;white-space:nowrap;padding:8px 2px}
+    .bar .btn{white-space:nowrap;padding:10px 12px;font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -755,6 +826,53 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
   });
   bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.sheet .x')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && bg.classList.contains('open')) close(); });
+})();
+</script>
+<script>
+/* LIQUID GLASS v2 : classes, reflet qui suit le pointeur, refraction des bords (Chromium), balayage a l'arrivee */
+(function(){
+  const sel='.logo,.chan,.langs,.plan,.about,.snd,.sheet,.bar,.menu';
+  const els=[...document.querySelectorAll(sel)];
+  els.forEach(e=>{e.classList.add('lg');if(e.matches('.about,.plan.pick'))e.classList.add('cyan')});
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // reflet speculaire : position du pointeur dans chaque verre
+  let raf=0,px=0,py=0;
+  const move=()=>{raf=0;for(const e of els){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
+    e.style.setProperty('--mx',((px-r.left)/r.width*100).toFixed(1)+'%');e.style.setProperty('--my',((py-r.top)/r.height*100).toFixed(1)+'%')}};
+  addEventListener('pointermove',ev=>{px=ev.clientX;py=ev.clientY;if(!raf)raf=requestAnimationFrame(move)},{passive:true});
+  addEventListener('pointerdown',ev=>{const e=ev.target.closest('.lg');if(e){e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),600)}},{passive:true});
+  // balayage de lumiere quand un verre entre a l'ecran (une fois)
+  if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){
+      x.target.classList.add('sweep');x.target.addEventListener('animationend',()=>x.target.classList.remove('sweep'),{once:true});io.unobserve(x.target)}}),{threshold:.6});
+    els.forEach(e=>io.observe(e))}
+  // refraction : seul Chromium applique un filtre SVG dans backdrop-filter ; ailleurs on garde le flou
+  const chromium=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)));
+  if(!chromium||reduce)return;
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';document.body.appendChild(svg);
+  function map(w,h,r,band){ // carte de deplacement : les bords « tirent » l'image vers l'interieur comme une lentille
+    const k=.5,W=Math.max(8,Math.round(w*k)),H=Math.max(8,Math.round(h*k)),R=r*k,B=band*k,c=document.createElement('canvas');
+    c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H),d=im.data;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const sx=Math.sign(x+.5-W/2)||1,sy=Math.sign(y+.5-H/2)||1,qx=Math.abs(x+.5-W/2)-(W/2-R),qy=Math.abs(y+.5-H/2)-(H/2-R);
+      let gx,gy,sd;
+      if(qx>0&&qy>0){const l=Math.hypot(qx,qy)||1;gx=qx/l;gy=qy/l;sd=l-R}else if(qx>qy){gx=1;gy=0;sd=qx-R}else{gx=0;gy=1;sd=qy-R}
+      const t=Math.max(0,1-(-sd)/B),m=t*t*t; // 0 au centre, 1 au bord
+      const i=(y*W+x)*4;d[i]=128+(-gx*sx*m)*127;d[i+1]=128+(-gy*sy*m)*127;d[i+2]=128;d[i+3]=255}
+    g.putImageData(im,0,0);return c.toDataURL()}
+  let n=0;
+  function build(e){const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
+    const rad=Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius)||12,r.height/2,r.width/2);
+    const id=e.dataset.lgf||(e.dataset.lgf='lgf'+(++n));let f=svg.querySelector('#'+id);
+    if(!f){f=document.createElementNS(NS,'filter');f.id=id;f.setAttribute('color-interpolation-filters','sRGB');svg.appendChild(f)}
+    f.setAttribute('x','0');f.setAttribute('y','0');f.setAttribute('width',r.width);f.setAttribute('height',r.height);f.setAttribute('filterUnits','userSpaceOnUse');
+    f.innerHTML=`<feImage href="${map(r.width,r.height,rad,Math.min(22,r.height*.35))}" x="0" y="0" width="${r.width}" height="${r.height}" preserveAspectRatio="none" result="m"/>`+
+      `<feDisplacementMap in="SourceGraphic" in2="m" scale="${Math.min(36,r.height*.5)}" xChannelSelector="R" yChannelSelector="G"/>`;
+    const b=getComputedStyle(e).getPropertyValue('--lg-blur').trim()||'18px';
+    e.style.backdropFilter=e.style.webkitBackdropFilter=`url(#${id}) blur(${b}) saturate(185%) brightness(1.06)`}
+  const all=()=>els.forEach(build);let tm;
+  addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(all,150)});
+  if('ResizeObserver'in window){const ro=new ResizeObserver(es=>es.forEach(x=>build(x.target)));els.forEach(e=>ro.observe(e))}else all();
 })();
 </script>
 </body>
