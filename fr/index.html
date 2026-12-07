@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
 <title>Mindloops Studio | Reels animés et montage vidéo, à partir d’une phrase</title>
-<meta name="description" content="Le studio derrière BeCurious et Mindloops. Plus de 1,8 million de vues sur Instagram. Envoyez une phrase, recevez un reel animé qui tourne en boucle. Montage de vos vidéos dès 39 €. Pas satisfait ? Remboursé.">
+<meta name="description" content="Le studio derrière Mindloops. Plus de 1,8 million de vues sur Instagram. Envoyez une phrase, recevez un reel animé qui tourne en boucle. Montage de vos vidéos dès 39 €. Pas satisfait ? Remboursé.">
 <meta property="og:title" content="Mindloops Studio">
 <meta property="og:description" content="Plus de 1,8 million de vues sur nos Shorts animés. Envoyez une phrase, recevez un reel qui tourne en boucle.">
 <meta property="og:image" content="../media/s002_circle.jpg">
@@ -284,7 +284,7 @@
   @media(min-width:1001px){.plan .tag{min-height:2.9em}}   /* prix alignes d'une carte a l'autre */
   .plans .plan.pick{box-shadow:0 0 0 1px var(--hot),0 24px 60px -24px rgba(25,227,238,.45)}
   /* Victor 04/12 : chaque chaine sur sa ligne, avec sa photo de profil, clic -> Instagram */
-  .chans{display:grid;width:max-content;max-width:100%;gap:10px;margin-top:14px}
+  .chans{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));width:max-content;max-width:100%;gap:10px;margin-top:14px}
   .chan{display:flex;align-items:center;gap:12px;padding:7px 16px 7px 7px;border-radius:999px;text-decoration:none;color:#fff;
     background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,box-shadow .2s}
   .chan img{width:44px;height:44px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#19E3EE,#FF4FD8);object-fit:cover}
@@ -294,6 +294,8 @@
   .chan em{font-style:normal;margin-left:auto;padding-left:14px;color:var(--hot);font-weight:800;transition:transform .2s}
   .chan:hover{transform:translateY(-2px);border-color:rgba(25,227,238,.5);box-shadow:0 8px 26px -10px rgba(25,227,238,.5)}
   .chan:hover em{transform:translate(2px,-2px)}
+  /* 07/12 : 4 comptes -> 2 colonnes ; au telephone, pastilles compactes (sans handle ni fleche) */
+  @media (max-width:600px){.chans{width:100%;grid-template-columns:1fr 1fr}.chan{padding:5px 10px 5px 5px;gap:8px}.chan img{width:34px;height:34px}.chan b{font-size:14px}.chan i,.chan em{display:none}}
   /* 06/12 soir (Victor) : offre montage de videos reelles, meme style que les cartes de prix, contact par mail (pas de Stripe) */
   .plans.edit{grid-template-columns:repeat(3,1fr)}
   @media(max-width:1000px){.plans.edit{grid-template-columns:1fr 1fr}}
@@ -317,15 +319,17 @@
   <div class="bgcol"><video src="../media/s006_climb.mp4" poster="../media/s006_climb.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="../media/s002_circle.jpg" alt=""><img src="../media/s007_steps.jpg" alt=""><img src="../media/s006_climb.jpg" alt="" loading="lazy"><img src="../media/s002_circle.jpg" alt="" loading="lazy"><img src="../media/s007_steps.jpg" alt="" loading="lazy"></div>
   <div class="bgcol"><video src="../media/bc_lucky.mp4" poster="../media/bc_lucky.jpg" autoplay muted loop playsinline preload="metadata"></video><img src="../media/s004_monday.jpg" alt=""><img src="../media/p003_cradle.jpg" alt=""><img src="../media/bc_lucky.jpg" alt="" loading="lazy"><img src="../media/s004_monday.jpg" alt="" loading="lazy"><img src="../media/p003_cradle.jpg" alt="" loading="lazy"></div>
 </div>
-<div class="top"><div class="wrap"><a class="logo" href="#"><img src="../media/logo.png" alt="">Mindloops Studio</a><nav class="handles"><a href="https://www.instagram.com/mindloops_en/">@mindloops_en</a><a href="https://www.instagram.com/mindloops_fr/">@mindloops_fr</a><a href="https://www.instagram.com/mindloops_de/">@mindloops_de</a></nav><nav class="langs" aria-label="Langue"><a href="/" hreflang="en" lang="en" >EN</a><a href="/fr/" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="/es/" hreflang="es" lang="es">ES</a><a href="/de/" hreflang="de" lang="de">DE</a></nav></div></div>
+<div class="top"><div class="wrap"><a class="logo" href="#"><img src="../media/logo.png" alt="">Mindloops Studio</a><nav class="handles"><a href="https://www.instagram.com/mindloops_en/">@mindloops_en</a><a href="https://www.instagram.com/mindloops_fr/">@mindloops_fr</a><a href="https://www.instagram.com/mindloops_es/">@mindloops_es</a><a href="https://www.instagram.com/mindloops_de/">@mindloops_de</a></nav><nav class="langs" aria-label="Langue"><a href="/" hreflang="en" lang="en" >EN</a><a href="/fr/" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="/es/" hreflang="es" lang="es">ES</a><a href="/de/" hreflang="de" lang="de">DE</a></nav></div></div>
 
 <section class="hero">
   <div class="wrap">
     <div>
       <span class="who">Le studio derrière</span>
       <div class="chans">
-        <a class="chan" href="https://www.instagram.com/mindloops_en/" target="_blank" rel="noopener"><img src="../media/pp_becurious.jpg" alt="" width="44" height="44"><span><b>BeCurious</b><i>@mindloops_en</i></span><em aria-hidden="true">↗</em></a>
-        <a class="chan" href="https://www.instagram.com/mindloops_de/" target="_blank" rel="noopener"><img src="../media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops</b><i>@mindloops_de</i></span><em aria-hidden="true">↗</em></a>
+        <a class="chan" href="https://www.instagram.com/mindloops_en/" target="_blank" rel="noopener"><img src="../media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops EN</b><i>@mindloops_en · anglais</i></span><em aria-hidden="true">↗</em></a>
+        <a class="chan" href="https://www.instagram.com/mindloops_fr/" target="_blank" rel="noopener"><img src="../media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops FR</b><i>@mindloops_fr · français</i></span><em aria-hidden="true">↗</em></a>
+        <a class="chan" href="https://www.instagram.com/mindloops_es/" target="_blank" rel="noopener"><img src="../media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops ES</b><i>@mindloops_es · espagnol</i></span><em aria-hidden="true">↗</em></a>
+        <a class="chan" href="https://www.instagram.com/mindloops_de/" target="_blank" rel="noopener"><img src="../media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops DE</b><i>@mindloops_de · allemand</i></span><em aria-hidden="true">↗</em></a>
       </div>
       <p class="pre">Plus de</p>
       <p class="big" data-count="1819340" aria-label="1 819 340"><span class="cnt" aria-hidden="true"><span class="ghost">1 819 340</span><span class="live">1 819 340</span></span></p>
@@ -333,12 +337,12 @@
       <div class="price"><b><s class="hero-was">79 €</s> 49 €</b><span>les 3 reels en boucle, créés à partir de vos phrases <a class="hero-tag" href="#prices">-38 % · jusqu’au 18 déc.</a></span></div>
       <a class="btn" href="#prices">Je veux mes reels</a>
       <ul class="ticks"><li>Livrés en 72 h</li><li>Rien à filmer</li><li>Pas satisfait ? Remboursé</li></ul>
-      <span class="src">Vues Instagram de @mindloops_en, @mindloops_fr et @mindloops_de (anciennement @becurious_tv, @becuriousfr, @mindloops.visuals ; tous les reels comptés), relevées le 3 décembre 2026.</span>
+      <span class="src">Vues Instagram de @mindloops_en, @mindloops_fr et @mindloops_de (tous les reels comptés), relevées le 3 décembre 2026.</span>
     </div>
     <div class="phonebox">
       <details class="about"><summary><span class="wave">👋</span> Qui sommes-nous</summary>
         <p><b>Bonjour, nous sommes Mindloops Studio.</b> Un petit studio en France, mené par Victor.</p>
-        <p>Depuis novembre 2026, nous dessinons un reel animé chaque jour pour nos propres chaînes : <b>BeCurious</b> (des Shorts animés avec une voix) et <b>Mindloops</b> (des boucles muettes, comme celle-ci).</p>
+        <p>Depuis novembre 2026, nous dessinons un reel animé chaque jour pour nos propres chaînes : <b>Mindloops</b> en anglais, français, espagnol et allemand (des Shorts animés avec une voix, et des boucles muettes comme celle-ci).</p>
         <p>Maintenant, nous dessinons les vôtres.</p></details>
       <div class="phone"><video id="wwa" src="../media/who_we_are.mp4" poster="../media/who_we_are.jpg" autoplay muted loop playsinline aria-label="Qui sommes-nous : Léo saute en parachute et montre nos reels"></video><button type="button" class="snd" id="wwa-snd" aria-label="Activer le son">🔊 Touchez pour le son</button></div>
     </div>
@@ -354,9 +358,9 @@
   </div>
   <div class="shots">
     <div class="shot"><div class="phone"><video src="../media/bc_lucky.mp4" poster="../media/bc_lucky.jpg" autoplay muted loop playsinline></video></div>
-      <div class="n" aria-label="1 776 391"><span class="cnt" aria-hidden="true"><span class="ghost">1 776 391</span><span class="live">1 776 391</span></span></div><div class="u">vues</div><div class="t">La cigarette porte-bonheur</div><div class="c">@becurious_tv · Instagram</div></div>
+      <div class="n" aria-label="1 776 391"><span class="cnt" aria-hidden="true"><span class="ghost">1 776 391</span><span class="live">1 776 391</span></span></div><div class="u">vues</div><div class="t">La cigarette porte-bonheur</div><div class="c">@mindloops_en · Instagram</div></div>
     <div class="shot"><div class="phone"><video src="../media/bc_morning.mp4" poster="../media/bc_morning.jpg" autoplay muted loop playsinline preload="none"></video></div>
-      <div class="n" aria-label="81 673"><span class="cnt" aria-hidden="true"><span class="ghost">81 673</span><span class="live">81 673</span></span></div><div class="u">vues</div><div class="t">Pourquoi les matins commencent ainsi</div><div class="c">@becurious_tv · Instagram</div></div>
+      <div class="n" aria-label="81 673"><span class="cnt" aria-hidden="true"><span class="ghost">81 673</span><span class="live">81 673</span></span></div><div class="u">vues</div><div class="t">Pourquoi les matins commencent ainsi</div><div class="c">@mindloops_en · Instagram</div></div>
     <div class="shot"><div class="phone"><video src="../media/s002_circle.mp4" poster="../media/s002_circle.jpg" autoplay muted loop playsinline preload="none"></video></div>
       <div class="n" aria-label="27 139"><span class="cnt" aria-hidden="true"><span class="ghost">27 139</span><span class="live">27 139</span></span></div><div class="u">vues</div><div class="t">Perfectionniste ou finisseur</div><div class="c">Mindloops · YouTube Shorts</div></div>
     <div class="shot"><div class="phone"><video src="../media/s004_monday.mp4" poster="../media/s004_monday.jpg" autoplay muted loop playsinline preload="none"></video></div>
@@ -480,7 +484,7 @@
     <details><summary>La voix est-elle celle d’une vraie personne ?</summary><p>Non, l’Explainer utilise une voix de synthèse, et nous le disons. Les boucles n’ont pas de voix.</p></details>
     <details><summary>Mon post sera-t-il coupé à cause de la musique ?</summary><p>Non. Nous utilisons de la musique faite par nous ou libre de droits.</p></details>
     <details><summary>Comment résilier un abonnement ?</summary><p>Quand vous voulez : touchez <b>Résilier mon abonnement</b> en bas de cette page, tapez votre mail et votre numéro de reçu, envoyez. Pas de mail à écrire, pas d’appel. L’abonnement s’arrête à la fin du mois déjà payé, et nous confirmons par mail sous 24 h.</p></details>
-      <details><summary>Qui êtes-vous ?</summary><p>Un jeune studio en France, mené par Victor. Nous faisons BeCurious (des Shorts animés avec une voix) et Mindloops (des boucles animées muettes). Pas de faux avis ici : seulement nos reels et leurs chiffres datés. <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a></p></details>
+      <details><summary>Qui êtes-vous ?</summary><p>Un jeune studio en France, mené par Victor. Nous faisons Mindloops, en quatre langues : des Shorts animés avec une voix et des boucles animées muettes. Pas de faux avis ici : seulement nos reels et leurs chiffres datés. <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a></p></details>
     <details><summary>Travaillez-vous en français ?</summary><p>Oui. Cette page et nos mails existent en français, anglais, espagnol et allemand. Voix off et sous-titres : français ou anglais.</p></details>
   </div>
 </section>
@@ -499,7 +503,7 @@
     <!-- Resiliation (04/12 v3) : formulaire dans la page (FormSubmit -> mindloops.studio@gmail.com), resilie a la main sous 24 h -->
     <button class="cancel" id="cancel" type="button" data-open="cancelp">Résilier mon abonnement</button><br>
     © 2026 Mindloops Studio · <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a><br>
-    <a href="https://www.instagram.com/mindloops_en/">@mindloops_en</a> · <a href="https://www.instagram.com/mindloops_fr/">@mindloops_fr</a> (en français) · <a href="https://www.instagram.com/mindloops_de/">@mindloops_de</a> (en allemand) · Paiements par Stripe · Mis à jour le 7 décembre 2026
+    <a href="https://www.instagram.com/mindloops_en/">@mindloops_en</a> · <a href="https://www.instagram.com/mindloops_fr/">@mindloops_fr</a> (en français) · <a href="https://www.instagram.com/mindloops_es/">@mindloops_es</a> (en espagnol) · <a href="https://www.instagram.com/mindloops_de/">@mindloops_de</a> (en allemand) · Paiements par Stripe · Mis à jour le 7 décembre 2026
   </div>
 </footer>
 
@@ -699,7 +703,7 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
   const WHY_LOOP = ['Nous dessinons un nouveau reel chaque jour pour nos propres chaînes : vous savez déjà ce que vous aurez, faites défiler les exemples de cette page.',
     'Nos reels totalisent <b>1 819 340 vues</b> sur Instagram (relevées le 3 décembre 2026, tous les reels comptés).',
     'Rien à filmer, rien à monter : vous envoyez des phrases, nous envoyons des posts finis.'];
-  const WHY_EXP = ['La même équipe fait BeCurious : notre Short animé « La cigarette porte-bonheur » totalise <b>1 776 391 vues</b> sur Instagram.',
+  const WHY_EXP = ['Notre Short animé « La cigarette porte-bonheur » totalise <b>1 776 391 vues</b> sur Instagram.',
     'Nous écrivons le script avec vous avant de dessiner quoi que ce soit : pas de surprise.',
     'Rien à filmer ni à enregistrer : nous dessinons tout.'];
   const SUB = 'Facturé chaque mois par Stripe. Résiliable à tout moment avec le bouton « Résilier mon abonnement » en bas de cette page : l’abonnement s’arrête à la fin du mois déjà payé, plus rien n’est prélevé. Votre prix de lancement est gardé tant que vous restez.';
