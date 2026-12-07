@@ -1,50 +1,44 @@
 [
  {
+  "id": "w_atoms",
+  "title": "What if the empty space in your atoms vanished?",
+  "ig": "https://www.instagram.com/reel/Dgp8XQrB5vH/",
+  "date": "2026-12-07"
+ },
+ {
   "id": "s002_circle",
-  "title": "Perfectionist or finisher",
-  "ig": "https://www.instagram.com/reel/Dgdqra3hjwu/",
-  "date": "2 Dec 2026"
+  "title": "Who draws the perfect circle?",
+  "ig": "https://www.youtube.com/shorts/BMzX8xYc0R0",
+  "date": "2026-12-04"
+ },
+ {
+  "id": "bc_lucky",
+  "title": "The lucky cigarette isn't about luck",
+  "ig": "https://www.instagram.com/reel/DgDS_WQlQLb/",
+  "date": "2026-11-22"
  },
  {
   "id": "x8_arcs",
-  "title": "Thinking vs doing",
-  "ig": "https://www.instagram.com/reel/DgkEx0wBuE_/",
+  "title": "Thinking draws circles. Doing draws distance.",
+  "ig": "https://www.youtube.com/shorts/ooeu7vTZuLo",
   "date": "2026-12-05"
  },
  {
+  "id": "bc_morning",
+  "title": "Why mornings start like that",
+  "ig": "https://www.instagram.com/reel/DgGVETkiL4x/",
+  "date": "2026-11-23"
+ },
+ {
   "id": "s004_monday",
-  "title": "Starting Monday or starting today",
-  "ig": "https://www.instagram.com/reel/DgfaEkzBzZ2/",
-  "date": "3 Dec 2026"
+  "title": "There were 52 Mondays",
+  "ig": "https://www.youtube.com/shorts/D5imRUXkO4U",
+  "date": "2026-12-06"
  },
  {
   "id": "x9_listen",
   "title": "Being there isn't listening",
-  "ig": "https://www.instagram.com/reel/DgnWVb6hFKg/",
+  "ig": "https://www.youtube.com/shorts/n_Z2i3QgrRY",
   "date": "2026-12-06"
- },
- {
-  "id": "p003_cradle",
-  "title": "One kind word",
-  "ig": "https://www.instagram.com/reel/DgdgsxMBal7/",
-  "date": "2 Dec 2026"
- },
- {
-  "id": "p004_shadow",
-  "title": "Fear, seen from far away",
-  "ig": "https://www.instagram.com/reel/Dgde2mIhl87/",
-  "date": "2 Dec 2026"
- },
- {
-  "id": "s001_comfort",
-  "title": "Your comfort zone grows when you leave it",
-  "ig": "https://www.instagram.com/reel/DgfcB8ehUvr/",
-  "date": "3 Dec 2026"
- },
- {
-  "id": "p002_fine",
-  "title": "Everyone saw the smile",
-  "ig": "https://www.instagram.com/reel/DgdeaaehiPJ/",
-  "date": "2 Dec 2026"
  }
 ]
