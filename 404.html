@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | Mindloops Studio</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Page 404 de la vitrine (Victor 08/12/2026, checklist web note 115). GitHub Pages la sert pour toute adresse inconnue.
+     Langue : /fr/ /es/ /de/ dans l'adresse, sinon langue du navigateur, sinon anglais. Liens absolus (servie a n'importe quel chemin). -->
+<style>
+  :root{--bg:#06070B;--mist:#E9EDF3;--mute:#8C95A6;--hot:#19E3EE;--hot2:#FF4FD8;--grad:linear-gradient(90deg,#19E3EE,#FF4FD8)}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:var(--bg);color:var(--mist);font:400 17px/1.55 Inter,system-ui,sans-serif}
+  body{display:grid;place-items:center;padding:30px;
+    background:radial-gradient(60% 40% at 30% 20%,rgba(25,227,238,.14),transparent 70%),
+               radial-gradient(50% 40% at 75% 85%,rgba(255,79,216,.12),transparent 70%),var(--bg)}
+  main{max-width:520px;text-align:center}
+  .logo{display:inline-flex;align-items:center;gap:10px;color:var(--mist);text-decoration:none;font:700 18px "Space Grotesk",sans-serif}
+  .logo img{width:34px;height:34px}
+  .code{font:700 clamp(96px,28vw,170px)/1 "Space Grotesk",sans-serif;margin:56px 0 14px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{font:700 26px/1.25 "Space Grotesk",sans-serif;margin-bottom:14px}
+  p{color:var(--mute);margin-bottom:30px}
+  .btn{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--grad);color:#06070B;
+    font:700 16px "Space Grotesk",sans-serif;text-decoration:none}
+  .btn:focus-visible,.logo:focus-visible,nav a:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+  nav{margin-top:30px;display:flex;gap:18px;justify-content:center}
+  nav a{color:var(--mute);text-decoration:none;font-size:14px}
+  nav a:hover{color:var(--mist)}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/"><img src="/media/logo.png" alt="" width="34" height="34">Mindloops Studio</a>
+  <div class="code" aria-hidden="true">404</div>
+  <h1 id="t">This page doesn't exist.</h1>
+  <p id="s">The link may be old or mistyped. Our reels, prices and order form are on the home page.</p>
+  <a class="btn" id="b" href="/">Back to the studio</a>
+  <nav aria-label="Language"><a href="/" hreflang="en">English</a><a href="/fr/" hreflang="fr">Français</a><a href="/es/" hreflang="es">Español</a><a href="/de/" hreflang="de">Deutsch</a></nav>
+</main>
+<script>
+  (function(){
+    var T={
+      fr:["Cette page n'existe pas.","Le lien est peut-être ancien ou mal tapé. Nos reels, nos prix et la commande sont sur la page d'accueil.","Retour au studio"],
+      es:["Esta página no existe.","Puede que el enlace sea antiguo o tenga un error. Nuestros reels, precios y pedidos están en la página de inicio.","Volver al estudio"],
+      de:["Diese Seite gibt es nicht.","Der Link ist vielleicht alt oder falsch geschrieben. Unsere Reels, Preise und das Bestellformular findest du auf der Startseite.","Zurück zum Studio"]
+    };
+    var m=location.pathname.match(/^\/(fr|es|de)(\/|$)/), l=m?m[1]:(navigator.language||"en").slice(0,2).toLowerCase();
+    if(!T[l])return;
+    document.documentElement.lang=l; document.title=T[l][0]+" | Mindloops Studio";
+    document.getElementById("t").textContent=T[l][0]; document.getElementById("s").textContent=T[l][1];
+    var b=document.getElementById("b"); b.textContent=T[l][2]; b.href="/"+l+"/";
+  })();
+</script>
+</body>
+</html>
