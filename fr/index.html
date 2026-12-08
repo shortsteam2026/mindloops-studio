@@ -1123,7 +1123,11 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
     const open = (c, keep) => { const y0 = keep ? c.getBoundingClientRect().top : 0;
       cards.forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-expanded', x === c); });
       if (!keep) return; const t0 = performance.now();
-      const hold = t => { const dy = c.getBoundingClientRect().top - y0; if (Math.abs(dy) > .5) window.scrollBy(0, dy); if (t - t0 < 650) requestAnimationFrame(hold); };
+      // v5 (08/12, video Victor) : html a scroll-behavior:smooth -> chaque scrollBy etait anime et les corrections s'empilaient
+      // (la page remontait toute seule). On coupe le defilement doux pendant le maintien et on corrige d'un coup.
+      const de = document.documentElement; de.style.scrollBehavior = 'auto';
+      const hold = t => { const dy = c.getBoundingClientRect().top - y0; if (Math.abs(dy) > .5) window.scrollTo({top: window.scrollY + dy, behavior: 'instant'});
+        if (t - t0 < 650) requestAnimationFrame(hold); else de.style.scrollBehavior = ''; };
       requestAnimationFrame(hold); };
     open(pl.querySelector('.plan.pick') || cards[0]);
     cards.forEach(c => { c.tabIndex = 0; c.setAttribute('role', 'button');
