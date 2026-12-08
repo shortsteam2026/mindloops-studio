@@ -382,6 +382,7 @@
   .panel.open{display:block}
   .panel h3{font-size:20px;margin-bottom:6px}
   .panel p{color:var(--mute);font-size:14px;margin-bottom:12px}
+  .panel .lost{font-size:12px;color:var(--mute);margin:6px 0 0}.top .login.in{border-color:var(--cyan,#19E3EE)}
   .panel label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
   .panel input,.panel textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border-radius:12px;border:1px solid #2A3242;background:var(--bg);color:#fff}
   .panel textarea{min-height:80px;resize:vertical}
@@ -755,7 +756,7 @@
           <div class="amount">599 €</div><p class="per">3 Shorts infographiques de 30-45 s · voix off EN, FR, ES ou DE · sous-titres · vos chiffres, vérifiés avec vous</p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Demander ce pack</a></div>
         <div class="plan pick"><span class="rec">Conseillé</span><span class="tag">Vos chiffres, chaque semaine</span><h3>Mensuel</h3>
-          <div class="amount">590 €<small>/mois</small></div><p class="per">1 infographic Short of 30-45 s a week · voice-over EN, FR, ES or DE · subtitles · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
+          <div class="amount">590 €<small>/mois</small></div><p class="per">1 Short infographique de 30-45 s par semaine · voix off EN, FR, ES ou DE · sous-titres · prix gardé tant que vous restez · <a class="cx" href="#cancel" data-open="cancelp">résiliable à tout moment</a></p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Demander ce pack</a></div>
       </div>
       <p class="more"><span class="tag">Vos chiffres, en une vidéo</span>Un seul ? <b class="nm">Infographic Short</b> · <span class="amount">249 €</span> <a href="#help" data-open="helpp" data-offer="">Le demander</a></p>
@@ -811,7 +812,7 @@
     <details><summary>Puis-je les utiliser en publicité ?</summary><p>Oui, sur tous vos comptes et en publicité. Nous ne les montrons dans notre portfolio que si vous êtes d’accord.</p></details>
     <details><summary>La voix est-elle celle d’une vraie personne ?</summary><p>Non, l’Explainer et l’Infographie utilisent une voix de synthèse, et nous le disons. Les boucles n’ont pas de voix.</p></details>
     <details><summary>Mon post sera-t-il coupé à cause de la musique ?</summary><p>Non. Nous utilisons de la musique faite par nous ou libre de droits.</p></details>
-    <details><summary>Comment résilier un abonnement ?</summary><p>Quand vous voulez : touchez <b>Résilier mon abonnement</b> en bas de cette page, tapez le mail utilisé pour payer (et votre numéro de reçu si vous l’avez), envoyez. Pas de mail à écrire, pas d’appel. L’abonnement s’arrête à la fin du mois déjà payé, et nous confirmons par mail sous 24 h.</p></details>
+    <details><summary>Comment résilier un abonnement ?</summary><p>Quand vous voulez : touchez <b>Résilier mon abonnement</b> en bas de cette page, saisissez l’e-mail utilisé pour payer et votre code d’abonnement (ML-…, dans le mail de bienvenue), envoyez. Aucun appel. L’abonnement s’arrête à la fin du mois payé, et nous le confirmons par e-mail à l’adresse utilisée pour payer. Code perdu ? Écrivez-nous depuis l’e-mail utilisé pour payer : nous vérifions que c’est vous, puis nous résilions.</p></details>
       <details><summary>Qui êtes-vous ?</summary><p>Un jeune studio en France, mené par Victor. Nous faisons Mindloops, en quatre langues : des Shorts animés avec une voix et des boucles animées muettes. Pas de faux avis ici : seulement nos reels et leurs chiffres datés. <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a></p></details>
     <details><summary>Travaillez-vous en français ?</summary><p>Oui. Cette page et nos mails existent en français, anglais, espagnol et allemand. Voix off et sous-titres aussi : français, anglais, espagnol ou allemand.</p></details>
   </div>
@@ -962,10 +963,11 @@
 <div class="panel" id="cancelp" role="dialog" aria-label="Résilier mon abonnement">
   <button class="x" type="button" aria-label="Fermer">×</button>
   <h3>Résilier mon abonnement</h3>
-  <p>Seulement deux choses à remplir. Le reste est écrit pour vous.</p>
+  <p>Deux choses à remplir. Le code vous protège : personne d’autre ne peut résilier votre abonnement.</p>
   <form data-kind="cancel">
     <label for="c-mail">Mail utilisé pour payer</label><input id="c-mail" name="email" type="email" required autocomplete="email">
-    <label for="c-rec">Numéro de reçu <span style="color:var(--mute);font-weight:500">(facultatif, dans le mail de reçu Stripe si vous l’avez reçu)</span></label><input id="c-rec" name="receipt">
+    <label for="c-rec">Code d’abonnement <span style="color:var(--mute);font-weight:500">(ML-…, dans le mail de bienvenue reçu à l’abonnement)</span></label><input id="c-rec" name="codigo" required autocomplete="off" placeholder="ML-XXXX-XXXX" pattern="\s*[Mm][Ll]-?[A-Za-z0-9]{4}-?[A-Za-z0-9]{4}\s*">
+    <p class="lost">Code perdu ? Écrivez à <a href="mailto:contact@mindloopsstudio.com?subject=R%C3%A9silier%20mon%20abonnement">contact@mindloopsstudio.com</a> depuis l’e-mail utilisé pour payer : nous vérifions que c’est vous, puis nous résilions.</p>
     <div class="fixed">« Merci de résilier mon abonnement Mindloops Studio à la fin de la période déjà payée. Aucun autre paiement ne doit être prélevé. »</div>
     <button class="btn" type="submit">Résilier mon abonnement</button>
     <p class="msg" aria-live="polite"></p>
@@ -987,7 +989,16 @@
 <script>
 (() => {
   // 07/12 : FormSubmit en panne (521) -> Worker Cloudflare du domaine (scripts/site/contact_worker.js) -> Gmail du studio
-  const ENDPOINT = 'https://api.mindloopsstudio.com/contact';
+  const ENDPOINT = 'https://api.mindloopsstudio.com/contact', PORTAL = 'https://portal.mindloopsstudio.com';
+  // 08/12 (Victor) : un client connecte au portail reste connecte sur tout le site
+  let SES = null;
+  fetch(PORTAL + '/api/sitio', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.conectado) return;
+    SES = j;
+    const a = document.querySelector('.top .login');
+    if (a) { a.lastChild.textContent = j.nombre ? j.nombre.split(' ')[0] : 'Mon espace'; a.title = 'Mon espace · ' + j.email; a.classList.add('in'); }
+    document.querySelectorAll('.panel input[type=email]').forEach(i => { i.value = j.email; i.readOnly = true; });
+  }).catch(() => {});
   const panels = document.querySelectorAll('.panel');
   const open = id => { panels.forEach(p => p.classList.toggle('open', p.id === id)); const f = document.querySelector('#' + id + ' input'); if (f) setTimeout(() => f.focus(), 50); };
   document.addEventListener('click', e => {
@@ -1000,15 +1011,23 @@
     e.preventDefault();
     const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(f));
     const cancel = f.dataset.kind === 'cancel';
-    const body = { kind: cancel ? 'cancel' : 'help', email: d.email, receipt: d.receipt || '', message: d.message || '', page: location.pathname };
+    const body = { kind: cancel ? 'cancel' : 'help', email: d.email, codigo: (d.codigo || '').trim().toUpperCase(), message: d.message || '', page: location.pathname };
     btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      const j = await r.json();
-      if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+      let ok = false;
+      if (SES) {   // client connecte : message authentifie par sa session du portail
+        const r = await fetch(PORTAL + '/api/sitio/mensaje', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tipo: cancel ? 'baja' : 'ayuda', mensaje: body.message, codigo: body.codigo, pagina: body.page }) }).catch(() => null);
+        ok = !!(r && r.ok);
+      }
+      if (!ok) {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+      }
       f.querySelectorAll('input,textarea').forEach(i => i.value = '');
       msg.className = 'msg ok';
-      msg.textContent = cancel ? 'C’est fait. Votre demande est bien reçue. Nous confirmons par mail sous 24 h ; plus rien n’est prélevé après la période payée.' : 'Envoyé. Nous répondons sous 24 h.';
+      msg.textContent = cancel ? 'Demande reçue. Si le code correspond, votre abonnement s’arrête à la fin de la période déjà payée, et nous le confirmons par e-mail à l’adresse utilisée pour payer.' : 'Envoyé. Nous répondons sous 24 h.';
     } catch (err) {
       msg.className = 'msg err';
       msg.innerHTML = 'L’envoi n’a pas marché. Écrivez-nous à <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a>.';

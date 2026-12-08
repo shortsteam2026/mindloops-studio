@@ -382,6 +382,7 @@
   .panel.open{display:block}
   .panel h3{font-size:20px;margin-bottom:6px}
   .panel p{color:var(--mute);font-size:14px;margin-bottom:12px}
+  .panel .lost{font-size:12px;color:var(--mute);margin:6px 0 0}.top .login.in{border-color:var(--cyan,#19E3EE)}
   .panel label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
   .panel input,.panel textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border-radius:12px;border:1px solid #2A3242;background:var(--bg);color:#fff}
   .panel textarea{min-height:80px;resize:vertical}
@@ -811,7 +812,7 @@
     <details><summary>Can I use them in ads?</summary><p>Yes, on every account and in ads. We only show them in our portfolio if you say yes.</p></details>
     <details><summary>Is the voice a real person?</summary><p>No, the Explainer and the Infographic use a synthetic voice, and we say so. The loops have no voice.</p></details>
     <details><summary>Will my post get muted for music?</summary><p>No. We use music we make ourselves or royalty-free tracks.</p></details>
-    <details><summary>How do I cancel a subscription?</summary><p>Whenever you want: press <b>Cancel my subscription</b> at the bottom of this page, type the email you paid with (and your receipt number if you have it), send. No email to write, no call. It stops at the end of the month you have paid for, and we confirm by email within 24 h.</p></details>
+    <details><summary>How do I cancel a subscription?</summary><p>Whenever you want: press <b>Cancel my subscription</b> at the bottom of this page, type the email you paid with and your subscription code (ML-…, in the welcome email we sent when you subscribed), send. No call. It stops at the end of the month you have paid for, and we confirm by email to the address you paid with. Lost your code? Write to us from the email you paid with: we check it is you, then we cancel.</p></details>
       <details><summary>Who are you?</summary><p>A new studio in France, run by Victor. We make Mindloops, in four languages: animated Shorts with voice and silent motion loops. No fake reviews here: just our reels and their dated numbers. <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a></p></details>
     <details><summary>Do you work in other languages?</summary><p>Yes. This page and our emails are in English, French, Spanish and German. Voice-overs and subtitles too: English, French, Spanish or German.</p></details>
   </div>
@@ -962,10 +963,11 @@
 <div class="panel" id="cancelp" role="dialog" aria-label="Cancel my subscription">
   <button class="x" type="button" aria-label="Close">×</button>
   <h3>Cancel my subscription</h3>
-  <p>Only two things to fill in. The rest is written for you.</p>
+  <p>Two things to fill in. The code protects you: nobody else can cancel your subscription.</p>
   <form data-kind="cancel">
     <label for="c-mail">Email you paid with</label><input id="c-mail" name="email" type="email" required autocomplete="email">
-    <label for="c-rec">Receipt number <span style="color:var(--mute);font-weight:500">(optional, from the Stripe receipt email if you got one)</span></label><input id="c-rec" name="receipt">
+    <label for="c-rec">Subscription code <span style="color:var(--mute);font-weight:500">(ML-…, in the welcome email we sent when you subscribed)</span></label><input id="c-rec" name="codigo" required autocomplete="off" placeholder="ML-XXXX-XXXX" pattern="\s*[Mm][Ll]-?[A-Za-z0-9]{4}-?[A-Za-z0-9]{4}\s*">
+    <p class="lost">Lost your code? Write to <a href="mailto:contact@mindloopsstudio.com?subject=Cancel%20my%20subscription">contact@mindloopsstudio.com</a> from the email you paid with: we check it is you, then we cancel.</p>
     <div class="fixed">“Please cancel my Mindloops Studio subscription at the end of the period I have already paid for. No further payment should be taken.”</div>
     <button class="btn" type="submit">Cancel my subscription</button>
     <p class="msg" aria-live="polite"></p>
@@ -987,7 +989,16 @@
 <script>
 (() => {
   // 07/12 : FormSubmit en panne (521) -> Worker Cloudflare du domaine (scripts/site/contact_worker.js) -> Gmail du studio
-  const ENDPOINT = 'https://api.mindloopsstudio.com/contact';
+  const ENDPOINT = 'https://api.mindloopsstudio.com/contact', PORTAL = 'https://portal.mindloopsstudio.com';
+  // 08/12 (Victor) : un client connecte au portail reste connecte sur tout le site
+  let SES = null;
+  fetch(PORTAL + '/api/sitio', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.conectado) return;
+    SES = j;
+    const a = document.querySelector('.top .login');
+    if (a) { a.lastChild.textContent = j.nombre ? j.nombre.split(' ')[0] : 'My space'; a.title = 'My space · ' + j.email; a.classList.add('in'); }
+    document.querySelectorAll('.panel input[type=email]').forEach(i => { i.value = j.email; i.readOnly = true; });
+  }).catch(() => {});
   const panels = document.querySelectorAll('.panel');
   const open = id => { panels.forEach(p => p.classList.toggle('open', p.id === id)); const f = document.querySelector('#' + id + ' input'); if (f) setTimeout(() => f.focus(), 50); };
   document.addEventListener('click', e => {
@@ -1000,15 +1011,23 @@
     e.preventDefault();
     const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(f));
     const cancel = f.dataset.kind === 'cancel';
-    const body = { kind: cancel ? 'cancel' : 'help', email: d.email, receipt: d.receipt || '', message: d.message || '', page: location.pathname };
+    const body = { kind: cancel ? 'cancel' : 'help', email: d.email, codigo: (d.codigo || '').trim().toUpperCase(), message: d.message || '', page: location.pathname };
     btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      const j = await r.json();
-      if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+      let ok = false;
+      if (SES) {   // client connecte : message authentifie par sa session du portail
+        const r = await fetch(PORTAL + '/api/sitio/mensaje', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tipo: cancel ? 'baja' : 'ayuda', mensaje: body.message, codigo: body.codigo, pagina: body.page }) }).catch(() => null);
+        ok = !!(r && r.ok);
+      }
+      if (!ok) {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+      }
       f.querySelectorAll('input,textarea').forEach(i => i.value = '');
       msg.className = 'msg ok';
-      msg.textContent = cancel ? 'Done. Your request is in. We confirm by email within 24 h; nothing more is charged after the period you paid for.' : 'Sent. We answer within 24 h.';
+      msg.textContent = cancel ? 'Request received. If the code matches, your subscription stops at the end of the period already paid, and we confirm by email to the address you paid with.' : 'Sent. We answer within 24 h.';
     } catch (err) {
       msg.className = 'msg err';
       msg.innerHTML = 'It did not go through. Please write to <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a>.';
