@@ -512,10 +512,12 @@
   .offers .plans .plan.on .det{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease .12s}
   .offers .plans .plan .amount{transition:font-size .4s cubic-bezier(.2,.8,.2,1)}
   .offers .plans .plan .det .btn{display:flex}
-  /* reflets metal par pack : Gold = or, Platinum = platine, Ultimate = holographique */
+  /* reflets metal par pack : Gold = or, Platinum = platine, Diamond = diamant (glace + eclats prismatiques), Victor 08/12 */
   .m-gold{--metal:linear-gradient(120deg,#8a6420 0%,#f7e4a3 22%,#c99a3a 40%,#fff6d0 52%,#b07f22 70%,#f3d98a 88%,#8a6420 100%);--mglow:rgba(232,190,90,.38)}
   .m-plat{--metal:linear-gradient(120deg,#69717d 0%,#eef2f7 22%,#a9b3bf 40%,#ffffff 52%,#87919e 70%,#dfe6ee 88%,#69717d 100%);--mglow:rgba(200,214,232,.32)}
-  .m-ult{--metal:linear-gradient(120deg,#19e3ee 0%,#8fa8ff 20%,#ff4fd8 40%,#ffd38a 55%,#9dffcf 72%,#19e3ee 88%,#ff4fd8 100%);--mglow:rgba(255,79,216,.42)}
+  .m-dia{--metal:linear-gradient(120deg,#9fdcff 0%,#ffffff 14%,#bfe9ff 26%,#e8f8ff 38%,#ffd9f7 46%,#ffffff 52%,#c9f2ff 60%,#d9ffe9 68%,#ffffff 76%,#a8d8ff 88%,#9fdcff 100%);--mglow:rgba(160,220,255,.5)}
+  .offers .plans .plan.m-dia h3{animation-duration:3.5s;filter:drop-shadow(0 0 6px rgba(190,235,255,.55))}
+  .offers .plans .plan.m-dia.on::after{background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.12) 45%,rgba(255,255,255,.32) 50%,rgba(255,255,255,.12) 55%,transparent 64%) no-repeat;background-size:260% 100%;animation-duration:3s}
   .offers .plans .plan[class*="m-"] h3{background:var(--metal);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:metal 6s linear infinite}
   .offers .plans .plan[class*="m-"]::before{background:var(--metal);background-size:200% 100%;box-shadow:inset 0 0 0 7px #10131e,0 0 0 1.5px rgba(255,255,255,.18)}
   .offers .plans .plan[class*="m-"].on{background:linear-gradient(180deg,#121624,#0B0D15) padding-box,var(--metal) border-box;background-size:100% 100%,250% 100%;box-shadow:0 18px 50px -24px var(--mglow);animation:metalb 6s linear infinite}
@@ -523,8 +525,8 @@
   .offers .plans .plan[class*="m-"]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
     background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.09) 47%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.09) 53%,transparent 62%) no-repeat;background-size:260% 100%;background-position:120% 0}
   .offers .plans .plan[class*="m-"].on::after{opacity:1;animation:sheen 4.5s cubic-bezier(.4,0,.2,1) infinite}
-  .offers .plans .plan.m-gold.on .btn,.offers .plans .plan.m-plat.on .btn{background:var(--metal)!important;background-size:200% 100%!important;color:#14110a!important}
-  .offers .plans .plan.m-gold .amount,.offers .plans .plan.m-plat .amount{-webkit-text-fill-color:initial}
+  .offers .plans .plan.m-gold.on .btn,.offers .plans .plan.m-plat.on .btn,.offers .plans .plan.m-dia.on .btn{background:var(--metal)!important;background-size:200% 100%!important;color:#14110a!important}
+  .offers .plans .plan.m-gold .amount,.offers .plans .plan.m-plat .amount,.offers .plans .plan.m-dia .amount{-webkit-text-fill-color:initial}
   @keyframes metal{to{background-position:-250% 0}}
   @keyframes metalb{to{background-position:0 0,-250% 0}}
   @keyframes sheen{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
@@ -746,17 +748,17 @@
     <div class="tabp" role="tabpanel" id="p-info" aria-labelledby="t-info" hidden>
       <p class="lead">Facts and numbers turned into animated scenes, with a voice and subtitles.</p>
       <div class="plans">
-        <div class="plan"><span class="tag">Two months of posts</span><h3>Pack of 10</h3>
-          <div class="amount">990 €</div><p class="per">10 infographic Shorts of 30-45 s · voice-over EN, FR, ES or DE · subtitles · your figures, checked with you</p>
+        <div class="plan"><span class="tag">Six weeks of posts</span><h3>Pack of 6</h3>
+          <div class="amount">1,090 €</div><p class="per">6 infographic Shorts of 30-45 s · voice-over EN, FR, ES or DE · subtitles · your figures, checked with you</p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
         <div class="plan"><span class="tag">Try the style</span><h3>Pack of 3</h3>
           <div class="amount">599 €</div><p class="per">3 infographic Shorts of 30-45 s · voice-over EN, FR, ES or DE · subtitles · your figures, checked with you</p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
         <div class="plan pick"><span class="rec">Recommended</span><span class="tag">Your numbers, every week</span><h3>Monthly</h3>
-          <div class="amount">590 €<small>/month</small></div><p class="per">2 infographic Shorts of 30-45 s a week · voice-over EN, FR, ES or DE · subtitles · price kept while subscribed · cancel anytime</p>
+          <div class="amount">590 €<small>/month</small></div><p class="per">1 infographic Short of 30-45 s a week · voice-over EN, FR, ES or DE · subtitles · price kept while subscribed · cancel anytime</p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
       </div>
-      <p class="more"><span class="tag">Your numbers, in one video</span>Just one? <b class="nm">Infographic Short</b> · <span class="amount" data-after="249 €">149 €</span> <small class="launch">· launch price until 18 Dec, then 249 €</small> <a href="#help" data-open="helpp" data-offer="">Ask for it</a></p>
+      <p class="more"><span class="tag">Your numbers, in one video</span>Just one? <b class="nm">Infographic Short</b> · <span class="amount">249 €</span> <a href="#help" data-open="helpp" data-offer="">Ask for it</a></p>
       <p class="other">Another idea? <a href="#help" data-open="helpp" data-offer="">Contact us</a></p>
     </div>
     <div class="tabp" role="tabpanel" id="p-edit" aria-labelledby="t-edit" hidden>
@@ -780,17 +782,17 @@
       <h3 class="ask">Want us to run your social media?</h3>
       <p class="lead">Ideas, animated reels, editing of your videos and posting: you focus on your work, we handle your account.</p>
       <div class="plans">
-        <div class="plan pick m-ult"><span class="rec">Recommended</span><span class="tag">We run everything</span><h3>Ultimate</h3>
-          <div class="amount"><small>from </small>1,490 €<small>/month</small></div><p class="per">Daily ideas · animated reels in all our styles · editing of all your videos · posting on all your accounts · your content managed for you</p>
+        <div class="plan pick m-dia"><span class="rec">Recommended</span><span class="tag">We run everything</span><h3>Diamond</h3>
+          <div class="amount"><small>from </small>1,490 €<small>/month</small></div><p class="per">Daily ideas · videos in all our styles, as many as your accounts need · editing of all your videos · posting on all your accounts · your content managed for you</p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this plan</a></div>
         <div class="plan m-plat"><span class="tag">We post for you</span><h3>Platinum</h3>
-          <div class="amount">990 €<small>/month</small></div><p class="per">Everything in Gold · we post on Instagram, TikTok and YouTube · captions and hashtags · monthly content calendar</p>
+          <div class="amount">990 €<small>/month</small></div><p class="per">Everything in Gold · we post on Instagram, Facebook, TikTok and YouTube · captions and hashtags · monthly content calendar</p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this plan</a></div>
         <div class="plan m-gold"><span class="tag">Creation + editing</span><h3>Gold</h3>
-          <div class="amount">690 €<small>/month</small></div><p class="per">2 animated reels + 2 edits of your videos a week · ideas and scripts with you · you post them</p>
+          <div class="amount">690 €<small>/month</small></div><p class="per">8 to 16 videos a month, in the mix you choose: animated Shorts, loops, infographics or edits of your videos · ideas and scripts with you · you post them</p>
           <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this plan</a></div>
       </div>
-      <p class="safe">Monthly, cancel anytime. We adjust the volumes to your accounts after a first exchange, before you pay anything.</p>
+      <p class="safe">Monthly, cancel anytime. We agree the mix with you after a first exchange, before you pay anything: an animated Short or an infographic takes longer than an edit.</p>
       <p class="other">Another idea? <a href="#help" data-open="helpp" data-offer="">Contact us</a></p>
     </div>
     </div>
@@ -1058,7 +1060,7 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
   const SUB = 'Billed every month by Stripe. Cancel anytime with the “Cancel my subscription” button at the bottom of this page: it stops at the end of the month already paid, nothing more is charged. Your launch price is kept as long as you stay.';
   const P = {
     'Explainer Month': { v:'bc_lucky', cap:'Example: The lucky cigarette · 1,800,792 views', get:[
-        '<b>4 animated Shorts a week</b>, 30 to 45 s each, vertical 1080×1920 MP4',
+        '<b>2 animated Shorts a week</b> (8 a month), 30 to 45 s each, vertical 1080×1920 MP4',
         'Voice-over in English, French, Spanish or German (a synthetic voice, and we say so) + subtitles',
         'Script written with you for each Short, in your colours',
         'Ready for Reels, TikTok and Shorts; yours to use anywhere, ads included', SUB],
