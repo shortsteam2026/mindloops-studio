@@ -562,6 +562,25 @@
     border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 10px 24px -12px rgba(0,0,0,.55);
     -webkit-backdrop-filter:blur(18px) saturate(185%);backdrop-filter:blur(18px) saturate(185%)}
   .plans+.more.lg{border:1px solid transparent}
+  /* BARRE DU BAS PREMIUM (Victor 09/12 : « pas esthetique », plus de prix d'appel) : capsule plus fine, verre fonce qui ne prend plus
+     les couleurs de la page, menu en icone, point vert qui respire, bouton « voir les prix » sans montant */
+  .bar{max-width:540px;border-radius:999px}
+  .bar.lg{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.05)),rgba(8,10,17,.74);
+    -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+  .bar .wrap{height:58px;gap:0;padding:0 7px 0 22px}
+  .bar button{font-size:14.5px;font-weight:600;letter-spacing:.01em;gap:10px;padding:8px 18px 8px 0}
+  .bar .hb{position:relative;width:16px;height:10px}
+  .bar .hb::before,.bar .hb::after{content:"";position:absolute;left:0;right:0;height:1.6px;border-radius:2px;background:currentColor;transition:transform .3s,top .3s}
+  .bar .hb::before{top:1px}.bar .hb::after{top:7.4px;right:4px}
+  .bar button.on .hb::before{top:4.2px;transform:rotate(45deg)}.bar button.on .hb::after{top:4.2px;right:0;transform:rotate(-45deg)}
+  .bar a.q{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.72);padding:8px 0 8px 18px;border-left:1px solid rgba(255,255,255,.12)}
+  .bar a.q:hover{color:#fff}
+  .bar a.q i{width:7px;height:7px;box-shadow:0 0 0 0 rgba(61,220,132,.55);animation:barpulse 2.6s ease-out infinite}
+  @keyframes barpulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+  .bar .btn{min-height:44px;padding:0 22px;font-size:14.5px;font-weight:700;border-radius:999px;letter-spacing:.01em}
+  @media(max-width:480px){.bar{left:8px;right:8px}.bar .wrap{height:54px;padding:0 5px 0 14px}.bar button{padding-right:10px;font-size:13.5px;gap:8px}.bar .hb{width:14px}
+    .bar a.q{padding-left:10px;font-size:13px;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}.bar .btn{min-height:42px;padding:0 13px;font-size:13.5px}}
+  @media (prefers-reduced-motion:reduce){.bar a.q i{animation:none}.bar .hb::before,.bar .hb::after{transition:none}}
 </style>
 </head>
 <body>
@@ -859,15 +878,15 @@
   <div class="mlang"><nav class="langs" aria-label="Langue"><a href="/" hreflang="en" lang="en" >EN</a><a href="/fr/" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="/es/" hreflang="es" lang="es">ES</a><a href="/de/" hreflang="de" lang="de">DE</a></nav></div>
 </nav>
 <div class="bar"><div class="wrap">
-  <button type="button" id="menubtn" aria-expanded="false" aria-controls="menu">Menu ▴</button>
+  <button type="button" id="menubtn" aria-expanded="false" aria-controls="menu"><span class="hb" aria-hidden="true"></span>Menu</button>
   <a class="q" href="#help" data-open="helpp"><i></i>Une question ?</a>
-  <a class="btn" href="#prices">Dès 39 €</a>
+  <a class="btn" href="#prices">Voir les tarifs</a>
 </div></div>
 
 <script>
   // Menu de la barre fixe
   const mb = document.getElementById('menubtn'), menu = document.getElementById('menu');
-  mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Menu ▾' : 'Menu ▴'; });
+  mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.classList.toggle('on', o); });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mb.click()));
   // 07/12 nuit (notes 105-106) : selecteur de style (Explainer / Loop / Infographic) + onglets des offres
   function tablist(list, onShow) {
