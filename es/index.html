@@ -837,7 +837,7 @@
     <span class="kick">Preguntas</span>
     <h2>Antes de pedir.</h2>
     <details><summary>¿Y si no me gusta?</summary><p>Incluye una ronda de cambios. ¿Sigue sin convencerte? Dínoslo en los 7 días siguientes a la entrega y te devolvemos todo. Un retraso en la entrega también se reembolsa.</p></details>
-    <details><summary>¿Puedo ver una muestra antes?</summary><p>Sí. Envía por correo una frase y tu cuenta de Instagram: te hacemos gratis un bucle de 7 segundos.</p></details>
+    <details id="sample"><summary>¿Puedo ver una muestra antes?</summary><p>Sí. Envía por correo una frase y tu cuenta de Instagram: te hacemos gratis un bucle de 7 segundos.</p><p><a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Bucle%20gratis">✉️ Pedir mi bucle gratis de 7 segundos</a></p></details>
     <details><summary>¿Editáis vídeos que he grabado yo?</summary><p>Sí. Envíanos tus clips y el estilo que te gusta: los editamos para Reels, TikTok o YouTube Shorts, añadimos subtítulos, limpiamos el sonido y te enviamos los archivos finales. Ver <a href="#editing">Edición de vídeo</a>.</p></details>
     <details><summary>¿Tengo que grabar algo?</summary><p>No, para los vídeos animados no. Tus frases y tus colores bastan.</p></details>
     <details><summary>¿Puedo usarlos en anuncios?</summary><p>Sí, en todas tus cuentas y en anuncios. Solo los mostramos en nuestro portfolio si nos dices que sí.</p></details>
@@ -1199,6 +1199,9 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
     cards.forEach(c => { const b = [...c.querySelectorAll(':scope > .rec, :scope > .off')]; if (!b.length) return;
       const w = document.createElement('span'); w.className = 'badges'; b.forEach(x => w.appendChild(x)); c.querySelector('h3').after(w); });
   });
+  // #sample (lien envoye en DM, 09/12) : ouvre la question echantillon
+  const smp = document.getElementById('sample');
+  if (smp && location.hash === '#sample') { smp.open = true; setTimeout(() => smp.scrollIntoView({block: 'center'}), 300); }
   const tb = document.querySelector('.tabs');
   if (tb) { const f = () => tb.classList.toggle('fin', tb.scrollLeft + tb.clientWidth >= tb.scrollWidth - 4); tb.addEventListener('scroll', f, {passive: true}); f();
     tb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); }); }

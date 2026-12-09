@@ -837,7 +837,7 @@
     <span class="kick">Questions</span>
     <h2>Before you order.</h2>
     <details><summary>What if I don't like it?</summary><p>One round of changes is included. Still not happy? Tell us within 7 days of delivery and we refund you in full. Late delivery is refunded too.</p></details>
-    <details><summary>Can I see a sample first?</summary><p>Yes. Email one sentence and your Instagram handle: we make you a free 7-second loop.</p></details>
+    <details id="sample"><summary>Can I see a sample first?</summary><p>Yes. Email one sentence and your Instagram handle: we make you a free 7-second loop.</p><p><a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Free%20sample%20loop">✉️ Ask for my free 7-second loop</a></p></details>
     <details><summary>Do you edit videos I filmed myself?</summary><p>Yes. Send us your clips and the style you like: we cut them for Reels, TikTok or YouTube Shorts, add subtitles, clean the sound and send the final files. See <a href="#editing">Video editing</a>.</p></details>
     <details><summary>Do I need to film anything?</summary><p>No. Your sentences and your colours are enough.</p></details>
     <details><summary>Can I use them in ads?</summary><p>Yes, on every account and in ads. We only show them in our portfolio if you say yes.</p></details>
@@ -1199,6 +1199,9 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
     cards.forEach(c => { const b = [...c.querySelectorAll(':scope > .rec, :scope > .off')]; if (!b.length) return;
       const w = document.createElement('span'); w.className = 'badges'; b.forEach(x => w.appendChild(x)); c.querySelector('h3').after(w); });
   });
+  // #sample (lien envoye en DM, 09/12) : ouvre la question echantillon
+  const smp = document.getElementById('sample');
+  if (smp && location.hash === '#sample') { smp.open = true; setTimeout(() => smp.scrollIntoView({block: 'center'}), 300); }
   const tb = document.querySelector('.tabs');
   if (tb) { const f = () => tb.classList.toggle('fin', tb.scrollLeft + tb.clientWidth >= tb.scrollWidth - 4); tb.addEventListener('scroll', f, {passive: true}); f();
     tb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); }); }

@@ -837,7 +837,7 @@
     <span class="kick">Questions</span>
     <h2>Avant de commander.</h2>
     <details><summary>Et si ça ne me plaît pas ?</summary><p>Une série de retouches est incluse. Toujours pas satisfait ? Dites-le-nous dans les 7 jours après la livraison et nous vous remboursons entièrement. Un retard de livraison est remboursé aussi.</p></details>
-    <details><summary>Puis-je voir un exemple d’abord ?</summary><p>Oui. Envoyez une phrase et votre compte Instagram par mail : nous vous faisons une boucle de 7 secondes gratuite.</p></details>
+    <details id="sample"><summary>Puis-je voir un exemple d’abord ?</summary><p>Oui. Envoyez une phrase et votre compte Instagram par mail : nous vous faisons une boucle de 7 secondes gratuite.</p><p><a class="btn" href="mailto:contact@mindloopsstudio.com?subject=Boucle%20gratuite">✉️ Demander ma boucle gratuite de 7 secondes</a></p></details>
     <details><summary>Montez-vous des vidéos que j’ai filmées moi-même ?</summary><p>Oui. Envoyez vos rushs et le style qui vous plaît : nous les montons pour Reels, TikTok ou YouTube Shorts, ajoutons les sous-titres, nettoyons le son et vous envoyons les fichiers finaux. Voir <a href="#editing">Montage vidéo</a>.</p></details>
     <details><summary>Dois-je filmer quelque chose ?</summary><p>Non, pas pour les vidéos animées. Vos phrases et vos couleurs suffisent.</p></details>
     <details><summary>Puis-je les utiliser en publicité ?</summary><p>Oui, sur tous vos comptes et en publicité. Nous ne les montrons dans notre portfolio que si vous êtes d’accord.</p></details>
@@ -1199,6 +1199,9 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
     cards.forEach(c => { const b = [...c.querySelectorAll(':scope > .rec, :scope > .off')]; if (!b.length) return;
       const w = document.createElement('span'); w.className = 'badges'; b.forEach(x => w.appendChild(x)); c.querySelector('h3').after(w); });
   });
+  // #sample (lien envoye en DM, 09/12) : ouvre la question echantillon
+  const smp = document.getElementById('sample');
+  if (smp && location.hash === '#sample') { smp.open = true; setTimeout(() => smp.scrollIntoView({block: 'center'}), 300); }
   const tb = document.querySelector('.tabs');
   if (tb) { const f = () => tb.classList.toggle('fin', tb.scrollLeft + tb.clientWidth >= tb.scrollWidth - 4); tb.addEventListener('scroll', f, {passive: true}); f();
     tb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); }); }
