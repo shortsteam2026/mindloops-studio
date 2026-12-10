@@ -390,6 +390,11 @@
   .panel .btn{width:100%;margin-top:14px}
   .panel .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
   .panel .ok{color:#3ddc84;font-weight:700}
+  .panel .pk-of{color:var(--hot2);font-weight:700;font-size:15px;margin-bottom:8px}
+  .panel .pk-st{margin:4px 0 10px;padding:0;list-style:none;counter-reset:pk}
+  .panel .pk-st li{position:relative;padding:0 0 7px 28px;font-size:13.5px;color:var(--soft);counter-increment:pk}
+  .panel .pk-st li::before{content:counter(pk);position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--grad);color:var(--ink);font:700 11px/19px "Space Grotesk",sans-serif;text-align:center}
+  .panel .pk-why{font-size:12.5px;margin:12px 0 0}
   .panel .err{color:var(--hot2);font-weight:700}
   .panel .links a{display:block;padding:9px 0;border-bottom:1px solid var(--hair);text-decoration:none;font-weight:700}
 
@@ -724,7 +729,7 @@
     <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="stg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19E3EE"/><stop offset="1" stop-color="#FF4FD8"/></linearGradient></defs></svg>
     <ol class="steps">
       <li class="step"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span class="no">01</span><b>Pick a style</b><p>Explainer, Loop, Infographic, or editing of your own videos.</p></li>
-      <li class="step"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="M3 10h18M7 14.5h4"/></svg></span><span class="no">02</span><b>Choose a pack</b><p>Pay on Stripe's secure page, or ask us first: we answer within 24 h.</p></li>
+      <li class="step"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="M3 10h18M7 14.5h4"/></svg></span><span class="no">02</span><b>Choose a pack</b><p>Packs: a short call first, you pay after. Single videos: order directly on Stripe.</p></li>
       <li class="step"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7.5 9.5h9M7.5 12.8h5.5"/></svg></span><span class="no">03</span><b>Tell us your idea</b><p>Your topic, sentences or clips, and your colours. No ideas yet? We suggest some.</p></li>
       <li class="step"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.2 13.8"/><path d="M21 3l-6.6 18-4.2-7.2L3 9.6z"/></svg></span><span class="no">04</span><b>Post your reels</b><p>Vertical MP4s, ready for Reels, TikTok and Shorts. One round of changes included.</p></li>
     </ol>
@@ -751,10 +756,10 @@
       <div class="plans">
         <div class="plan"><span class="tag">Two months of posts</span><h3>Pack of 10</h3>
           <div class="amount">990 €</div><p class="per">10 animated Shorts of 30-45 s · voice-over EN, FR, ES or DE · subtitles · script written with you</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan"><span class="tag">Try the style</span><h3>Pack of 5</h3>
           <div class="amount">599 €</div><p class="per">5 animated Shorts of 30-45 s · voice-over EN, FR, ES or DE · subtitles · script written with you</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan pick" data-sheet="Explainer Month"><span class="rec">Recommended</span><span class="tag">Your ideas, explained every week</span><h3>Monthly</h3>
           <div class="amount">590 €<small>/month</small></div><p class="per">2 animated Shorts of 30-45 s a week · voice-over EN, FR, ES or DE · subtitles · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
           <a class="btn" href="https://buy.stripe.com/9B66oH3Swf0Xbm65Bma3u0b">Subscribe</a></div>
@@ -767,10 +772,10 @@
       <div class="plans">
         <div class="plan"><span class="tag">Two weeks of posts</span><h3>Pack of 10</h3>
           <div class="amount">149 €</div><p class="per">10 loops of 6-9 s from your sentences · music included · in your colours</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan"><span class="tag">A week of posts</span><h3>Pack of 5</h3>
           <div class="amount">89 €</div><p class="per">5 loops of 6-9 s from your sentences · music included · in your colours</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan pick" data-sheet="Loop Month"><span class="rec">Recommended</span><span class="tag">Never run out of posts</span><h3>Monthly</h3>
           <div class="amount">149 €<small>/month</small></div><p class="per">12 loops of 6-9 s a month in your colours · music included · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
           <a class="btn" href="https://buy.stripe.com/14A5kD74Ig510Hse7Sa3u0c">Subscribe</a></div>
@@ -783,15 +788,15 @@
       <div class="plans">
         <div class="plan"><span class="tag">Six weeks of posts</span><h3>Pack of 6</h3>
           <div class="amount">990 €</div><p class="per">6 infographic Shorts of 30-45 s · voice-over EN, FR, ES or DE · subtitles · your figures, checked with you</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan"><span class="tag">Try the style</span><h3>Pack of 3</h3>
           <div class="amount">599 €</div><p class="per">3 infographic Shorts of 30-45 s · voice-over EN, FR, ES or DE · subtitles · your figures, checked with you</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan pick"><span class="rec">Recommended</span><span class="tag">Your numbers, every week</span><h3>Monthly</h3>
           <div class="amount">490 €<small>/month</small></div><p class="per">1 infographic Short of 30-45 s a week · voice-over EN, FR, ES or DE · subtitles · price kept while subscribed · <a class="cx" href="#cancel" data-open="cancelp">cancel anytime</a></p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
       </div>
-      <p class="more"><span class="tag">Your numbers, in one video</span>Just one? <b class="nm">Infographic Short</b> · <span class="amount">249 €</span> <a href="#help" data-open="helpp" data-offer="">Ask for it</a></p>
+      <p class="more"><span class="tag">Your numbers, in one video</span>Just one? <b class="nm">Infographic Short</b> · <span class="amount">249 €</span> <a href="#help" data-open="packp" data-offer="">Ask for it</a></p>
       <p class="other">Another idea? <a href="#help" data-open="helpp" data-offer="">Contact us</a></p>
     </div>
     <div class="tabp" role="tabpanel" id="p-edit" aria-labelledby="t-edit" hidden>
@@ -799,13 +804,13 @@
       <div class="plans">
         <div class="plan"><span class="tag">Two weeks of posts</span><h3>Pack of 10</h3>
           <div class="amount"><small>from </small>259 €</div><p class="per">10 videos in the same style · subtitles EN, FR, ES or DE · delivered in two weeks</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan"><span class="tag">One style, one week</span><h3>Pack of 5</h3>
           <div class="amount"><small>from </small>159 €</div><p class="per">5 videos in the same style · subtitles EN, FR, ES or DE · delivered in a week</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
         <div class="plan pick"><span class="rec">Recommended</span><span class="tag">A steady rhythm</span><h3>Monthly</h3>
           <div class="amount"><small>from </small>319 €<small>/month</small></div><p class="per">4 edited videos a week · same style every time · clips from your long videos</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this pack</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this pack</a></div>
       </div>
       <p class="safe">Starting prices. Longer or more complex videos: we quote after a quick look, before you pay anything.</p>
       <p class="other">Another idea? <a href="#help" data-open="helpp" data-offer="">Contact us</a></p>
@@ -816,13 +821,13 @@
       <div class="plans">
         <div class="plan pick m-dia"><span class="rec">Recommended</span><span class="tag">Your socials, fully handled</span><h3>Diamond</h3>
           <div class="amount"><small>from </small>1,490 €<small>/month</small></div><p class="per">Everything in Platinum · <b>New ideas every day</b>, chosen for your audience · all our styles, in the mix you want: for example 8 animated Shorts + 16 edits of your videos a month · your videos go first in our queue · a monthly report: what worked, and what we do next</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this plan</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this plan</a></div>
         <div class="plan m-plat"><span class="tag">We post for you</span><h3>Platinum</h3>
           <div class="amount">990 €<small>/month</small></div><p class="per">Everything in Gold · we post on Instagram, Facebook, TikTok and YouTube · captions and hashtags · monthly content calendar</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this plan</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this plan</a></div>
         <div class="plan m-gold"><span class="tag">Creation + editing</span><h3>Gold</h3>
           <div class="amount">690 €<small>/month</small></div><p class="per">Animated Shorts, loops, infographics or edits of your videos, in the mix you want · for example 4 animated Shorts + 8 edits a month · ideas and scripts with you · you post them</p>
-          <a class="btn" href="#help" data-open="helpp" data-offer="">Ask for this plan</a></div>
+          <a class="btn" href="#help" data-open="packp" data-offer="">Ask for this plan</a></div>
       </div>
       <p class="safe">Monthly, cancel anytime. Choose and change your mix every month. Each plan covers a set amount of work, and an animated Short or an infographic takes much longer than an edit or a loop: we may limit requests that go beyond it. We always tell you first, and you choose: next month, or the plan above. We agree your first mix in a short call, before you pay anything.</p>
       <p class="other">Another idea? <a href="#help" data-open="helpp" data-offer="">Contact us</a></p>
@@ -1004,6 +1009,21 @@
     <p class="msg" aria-live="polite"></p>
   </form>
 </div>
+<div class="panel" id="packp" role="dialog" aria-label="Ask for a pack">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h3>Let’s talk about your pack</h3>
+  <p class="pk-of"></p>
+  <ol class="pk-st"><li>Tell us your goal in one sentence.</li><li>We email you right away: how it works and 4 short questions.</li><li>A short video call, as soon as possible.</li><li>You only pay after the call, once you are convinced.</li></ol>
+  <form data-kind="pack">
+    <input type="hidden" name="offer">
+    <label for="k-nom">Your name</label><input id="k-nom" name="nom" required autocomplete="name">
+    <label for="k-mail">Your email</label><input id="k-mail" name="email" type="email" required autocomplete="email">
+    <label for="k-msg">What should these videos do for you?</label><textarea id="k-msg" name="message" required placeholder="One sentence is enough" style="min-height:64px"></textarea>
+    <button class="btn" type="submit">Send</button>
+    <p class="msg" aria-live="polite"></p>
+  </form>
+  <p class="pk-why">Why no direct payment? We prefer to talk first: you see what we can do for you before paying anything.</p>
+</div>
 <div class="panel" id="helpp" role="dialog" aria-label="Help">
   <button class="x" type="button" aria-label="Close">×</button>
   <h3>Help</h3>
@@ -1034,19 +1054,27 @@
   const open = id => { panels.forEach(p => p.classList.toggle('open', p.id === id)); const f = document.querySelector('#' + id + ' input'); if (f) setTimeout(() => f.focus(), 50); };
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open]');
-    if (t) { e.preventDefault(); const m = document.getElementById('menu'); if (m) m.classList.remove('open'); open(t.dataset.open); return; }
+    if (t) { e.preventDefault(); const m = document.getElementById('menu'); if (m) m.classList.remove('open');
+      if (t.dataset.open === 'packp') {   // 10/12 : quel pack ? onglet du style + nom de la carte
+        const card = t.closest('.plan, .more'), tp = t.closest('.tabp'), tab = tp && document.getElementById(tp.getAttribute('aria-labelledby'));
+        const nm = card && (card.querySelector('h3, .nm') || {}).textContent;
+        const of = [tab && tab.textContent.trim(), nm && nm.trim()].filter(Boolean).join(' · ');
+        document.querySelector('#packp [name=offer]').value = of; document.querySelector('#packp .pk-of').textContent = of;
+      }
+      open(t.dataset.open); return; }
     if (e.target.closest('.panel .x') || (e.target.closest('.panel a[href^="#"]') && !e.target.closest('[data-open]'))) panels.forEach(p => p.classList.remove('open'));
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') panels.forEach(p => p.classList.remove('open')); });
   document.querySelectorAll('.panel form').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(f));
-    const cancel = f.dataset.kind === 'cancel';
-    const body = { kind: cancel ? 'cancel' : 'help', email: d.email, codigo: (d.codigo || '').trim().toUpperCase(), message: d.message || '', page: location.pathname };
+    const cancel = f.dataset.kind === 'cancel', pack = f.dataset.kind === 'pack';
+    const body = { kind: cancel ? 'cancel' : pack ? 'pack' : 'help', email: d.email, codigo: (d.codigo || '').trim().toUpperCase(), message: d.message || '', page: location.pathname,
+      nom: d.nom || '', offer: d.offer || '' };
     btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
     try {
       let ok = false;
-      if (SES) {   // client connecte : message authentifie par sa session du portail
+      if (SES && !pack) {   // client connecte : message authentifie par sa session du portail
         const r = await fetch(PORTAL + '/api/sitio/mensaje', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ tipo: cancel ? 'baja' : 'ayuda', mensaje: body.message, codigo: body.codigo, pagina: body.page }) }).catch(() => null);
         ok = !!(r && r.ok);
@@ -1056,9 +1084,9 @@
         const j = await r.json();
         if (String(j.success) !== 'true') throw new Error(j.message || 'error');
       }
-      f.querySelectorAll('input,textarea').forEach(i => i.value = '');
+      f.querySelectorAll('input:not([type=hidden]),textarea').forEach(i => { if (!i.readOnly) i.value = ''; });
       msg.className = 'msg ok';
-      msg.textContent = cancel ? 'Request received. If the code matches, your subscription stops at the end of the period already paid, and we confirm by email to the address you paid with.' : 'Sent. We answer within 24 h.';
+      msg.textContent = pack ? 'Thank you! Check your inbox: we are sending you how it works and the 4 questions.' : cancel ? 'Request received. If the code matches, your subscription stops at the end of the period already paid, and we confirm by email to the address you paid with.' : 'Sent. We answer within 24 h.';
     } catch (err) {
       msg.className = 'msg err';
       msg.innerHTML = 'It did not go through. Please write to <a href="mailto:contact@mindloopsstudio.com">contact@mindloopsstudio.com</a>.';

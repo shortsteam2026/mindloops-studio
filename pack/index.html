@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- PAGE PRIVEE « 4 questions » d'une demande de pack (Victor 10/12/2026) : on n'y arrive que par le lien du mail
+     d'accueil (?t=<jeton>&l=<langue>), jamais liee depuis le site, noindex. Les reponses partent au Worker contact
+     (kind « brief ») ; studio_pack.py verifie le jeton et en fait le PDF « punto de reunion » pour Victor. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Mindloops Studio · Prepare our call</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#06070B;--bg2:#0D0F17;--soft:#C9D1DD;--mute:#8C95A6;--hot:#19E3EE;--hot2:#FF4FD8;--grad:linear-gradient(90deg,#19E3EE,#FF4FD8)}
+  *{box-sizing:border-box;margin:0}
+  body{background:radial-gradient(60% 40% at 80% 0%,rgba(255,79,216,.14),transparent 70%),radial-gradient(60% 40% at 0% 20%,rgba(25,227,238,.12),transparent 70%),var(--bg);
+    color:#fff;font:16px/1.55 Inter,Helvetica,Arial,sans-serif;min-height:100vh;padding:28px 18px 60px}
+  main{max-width:600px;margin:0 auto}
+  .brand{font:700 20px "Space Grotesk",sans-serif;letter-spacing:.02em;text-decoration:none;color:#fff}
+  .brand span{color:var(--hot)}
+  .bar{height:3px;width:56px;margin:10px 0 34px;background:var(--grad);border-radius:3px}
+  h1{font:700 clamp(28px,6vw,40px)/1.12 "Space Grotesk",sans-serif;margin-bottom:12px}
+  .lead{color:var(--soft);margin-bottom:28px}
+  form{background:var(--bg2);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px 20px}
+  .q{margin-bottom:22px}
+  label{display:flex;gap:12px;font-weight:700;margin-bottom:8px;align-items:flex-start}
+  label i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--grad);color:var(--bg);font:700 13px/26px "Space Grotesk",sans-serif;text-align:center;font-style:normal}
+  label small{display:block;font-weight:400;color:var(--mute);font-size:13.5px;margin-top:2px}
+  textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:14px;border:1px solid #2A3242;background:var(--bg);color:#fff;min-height:84px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--hot)}
+  button{width:100%;border:0;cursor:pointer;padding:15px;border-radius:999px;background:var(--grad);color:var(--bg);font:700 16px "Space Grotesk",sans-serif}
+  button:disabled{opacity:.6;cursor:wait}
+  .msg{margin-top:14px;font-size:15px;min-height:1em}
+  .ok{color:#3ddc84;font-weight:700}.err{color:#ff8a8a}
+  .done{text-align:center;padding:40px 10px}
+  .done h2{font:700 26px "Space Grotesk",sans-serif;margin-bottom:10px}
+  .done p{color:var(--soft)}
+  .foot{color:var(--mute);font-size:13px;margin-top:22px;text-align:center}
+  .foot a{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">Mindloops <span>Studio</span></a>
+  <div class="bar"></div>
+  <div id="app">
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <form id="f" novalidate>
+      <div class="q"><label for="q1"><i>1</i><span data-t="q1"></span></label><textarea id="q1" name="q1" maxlength="1100"></textarea></div>
+      <div class="q"><label for="q2"><i>2</i><span data-t="q2"></span></label><textarea id="q2" name="q2" maxlength="1100"></textarea></div>
+      <div class="q"><label for="q3"><i>3</i><span data-t="q3"></span></label><textarea id="q3" name="q3" maxlength="1100"></textarea></div>
+      <div class="q"><label for="q4"><i>4</i><span data-t="q4"></span></label><textarea id="q4" name="q4" maxlength="1100"></textarea></div>
+      <input type="text" name="_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button type="submit" data-t="send"></button>
+      <p class="msg" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="foot" data-t="foot"></p>
+</main>
+<script>
+(function () {
+  const T = {
+    en: { h1: 'Prepare our call', lead: '4 quick questions, 5 minutes. A line each is enough: we use your answers to come to the call with concrete ideas for your videos.',
+      q1: 'Your business in one sentence: what do you do, and for whom?', q2: 'What do you want these videos to achieve?<small>More clients, being known, explaining your product…</small>',
+      q3: 'Where will you post them?<small>Your account, if you already have one (Instagram, TikTok, YouTube…)</small>', q4: 'A video you like as an example, or something you don’t want at all?<small>Optional</small>',
+      send: 'Send my answers', sending: 'Sending…', empty: 'Answer at least one question.', err: 'It did not go through. Reply to our email instead, it works just as well.',
+      bad: 'This link is incomplete. Please use the button in our email.', okh: 'Thank you!', okp: 'We have your answers. We use them to prepare our call: see you soon.',
+      foot: 'Private page: only you have this link.' },
+    fr: { h1: 'Préparons notre appel', lead: '4 questions rapides, 5 minutes. Une ligne par réponse suffit : vos réponses nous servent à arriver à l’appel avec des idées concrètes pour vos vidéos.',
+      q1: 'Votre activité en une phrase : que faites-vous, et pour qui ?', q2: 'Qu’attendez-vous de ces vidéos ?<small>Plus de clients, vous faire connaître, expliquer votre produit…</small>',
+      q3: 'Où allez-vous les publier ?<small>Votre compte, si vous en avez déjà un (Instagram, TikTok, YouTube…)</small>', q4: 'Une vidéo qui vous plaît comme exemple, ou quelque chose que vous ne voulez surtout pas ?<small>Facultatif</small>',
+      send: 'Envoyer mes réponses', sending: 'Envoi…', empty: 'Répondez au moins à une question.', err: 'L’envoi n’a pas marché. Répondez plutôt à notre mail, ça marche aussi bien.',
+      bad: 'Ce lien est incomplet. Utilisez le bouton de notre mail.', okh: 'Merci !', okp: 'Nous avons vos réponses. Elles nous servent à préparer notre appel : à bientôt.',
+      foot: 'Page privée : vous seul avez ce lien.' },
+    es: { h1: 'Preparemos nuestra llamada', lead: '4 preguntas rápidas, 5 minutos. Con una línea por respuesta basta: con ellas llegamos a la llamada con ideas concretas para tus vídeos.',
+      q1: 'Tu negocio en una frase: ¿qué haces y para quién?', q2: '¿Qué quieres que consigan estos vídeos?<small>Más clientes, darte a conocer, explicar tu producto…</small>',
+      q3: '¿Dónde los publicarás?<small>Tu cuenta, si ya tienes una (Instagram, TikTok, YouTube…)</small>', q4: '¿Un vídeo que te guste como ejemplo, o algo que no quieras de ninguna manera?<small>Opcional</small>',
+      send: 'Enviar mis respuestas', sending: 'Enviando…', empty: 'Responde al menos a una pregunta.', err: 'No se ha podido enviar. Responde a nuestro correo, funciona igual de bien.',
+      bad: 'Este enlace está incompleto. Usa el botón de nuestro correo.', okh: '¡Gracias!', okp: 'Ya tenemos tus respuestas. Con ellas preparamos nuestra llamada: hasta pronto.',
+      foot: 'Página privada: solo tú tienes este enlace.' },
+    de: { h1: 'Bereiten wir unser Gespräch vor', lead: '4 kurze Fragen, 5 Minuten. Eine Zeile pro Antwort genügt: Damit kommen wir mit konkreten Ideen für deine Videos ins Gespräch.',
+      q1: 'Dein Business in einem Satz: Was machst du, und für wen?', q2: 'Was sollen diese Videos erreichen?<small>Mehr Kunden, bekannter werden, dein Produkt erklären…</small>',
+      q3: 'Wo wirst du sie posten?<small>Dein Account, falls du schon einen hast (Instagram, TikTok, YouTube…)</small>', q4: 'Ein Video, das dir als Beispiel gefällt, oder etwas, das du gar nicht willst?<small>Optional</small>',
+      send: 'Antworten senden', sending: 'Wird gesendet…', empty: 'Beantworte mindestens eine Frage.', err: 'Das hat nicht geklappt. Antworte einfach auf unsere E-Mail, das geht genauso.',
+      bad: 'Dieser Link ist unvollständig. Nutze bitte den Button in unserer E-Mail.', okh: 'Danke!', okp: 'Wir haben deine Antworten. Damit bereiten wir unser Gespräch vor: bis bald.',
+      foot: 'Private Seite: Nur du hast diesen Link.' }
+  };
+  const q = new URLSearchParams(location.search), token = q.get('t') || '';
+  const L = T[q.get('l')] ? q.get('l') : ((navigator.language || 'en').slice(0, 2) in T ? (navigator.language || 'en').slice(0, 2) : 'en'), t = T[L];
+  document.documentElement.lang = L; document.title = 'Mindloops Studio · ' + t.h1;
+  document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = t[e.dataset.t]; });
+  const f = document.getElementById('f'), msg = f.querySelector('.msg'), btn = f.querySelector('button');
+  const ok = /^[A-Za-z0-9_-]{16,64}$/.test(token);
+  if (!ok) { msg.className = 'msg err'; msg.textContent = t.bad; btn.disabled = true; }
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const rep = { q1: d.q1.trim(), q2: d.q2.trim(), q3: d.q3.trim(), q4: d.q4.trim() };
+    if (!Object.values(rep).some(Boolean)) { msg.className = 'msg err'; msg.textContent = t.empty; return; }
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = t.sending;
+    try {
+      const r = await fetch('https://api.mindloopsstudio.com/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'brief', token, message: JSON.stringify(rep), page: '/pack/' + L + '/', _hp: d._hp }) });
+      const j = await r.json();
+      if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+      document.getElementById('app').innerHTML = '<div class="done"><h2></h2><p></p></div>';
+      document.querySelector('.done h2').textContent = t.okh; document.querySelector('.done p').textContent = t.okp;
+    } catch (err) { msg.className = 'msg err'; msg.textContent = t.err; btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
