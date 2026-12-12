@@ -928,7 +928,7 @@
   document.querySelectorAll('.ex button').forEach(b => b.addEventListener('click', () => {
     b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); playIn(sv, b.dataset.v); }));
   const pickOffer = tablist(document.querySelector('.tabs'));
-  const ALIAS = {'#editing': 'edit', '#management': 'manage'};
+  const ALIAS = {'#editing': 'edit', '#management': 'manage', '#explainer': 'exp', '#loops': 'loop', '#infographic': 'info'};   // + liens du portail (12/12)
   function goOffer(id) { pickOffer(id); document.getElementById('prices').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-tab], a[href="#editing"], a[href="#management"]'); if (!a) return;
