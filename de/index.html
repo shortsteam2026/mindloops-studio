@@ -485,7 +485,7 @@
   .offers .plans .plan.on .btn{background:var(--grad)!important;color:var(--ink)!important;box-shadow:none!important;margin-top:18px}
   .offers .plans .plan .timer{text-align:left}
   .offers .plans .plan:not(.pick) .timer{display:none!important}
-  .plans+.more{max-width:640px;margin-top:10px;border-radius:20px}
+  .plans~.more{max-width:640px;margin-top:10px;border-radius:20px}
   .tabp .other,.tabp .safe{max-width:640px}
   @media(max-width:420px){.offers .plans .plan,.offers .plans .plan.pick{padding:16px 16px!important;column-gap:12px}.offers .plans .plan .amount{font-size:23px!important}.offers .plans .plan.on .amount{font-size:29px!important}}
   /* ---- pied de page v3 ---- */
@@ -566,7 +566,7 @@
   .tabs{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 40%,rgba(255,255,255,.03) 70%,rgba(255,255,255,.07))!important;
     border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 10px 24px -12px rgba(0,0,0,.55);
     -webkit-backdrop-filter:blur(18px) saturate(185%);backdrop-filter:blur(18px) saturate(185%)}
-  .plans+.more.lg{border:1px solid transparent}
+  .plans~.more.lg{border:1px solid transparent}
   /* BARRE DU BAS PREMIUM (Victor 09/12 : « pas esthetique », plus de prix d'appel) : capsule plus fine, verre fonce qui ne prend plus
      les couleurs de la page, menu en icone, point vert qui respire, bouton « voir les prix » sans montant */
   .bar{max-width:540px;border-radius:999px}
@@ -765,6 +765,7 @@
           <a class="btn" href="#help" data-open="packp" data-offer="">Dieses Paket anfragen</a></div>
       </div>
       <p class="more" data-sheet="Explainer Short"><span class="tag">Eine Idee, erklärt</span>Nur einer? <b class="nm">Explainer Short</b> · <span class="amount" data-after="249 €">149 €</span> <small class="launch">· Einführungspreis bis 18. Dez., danach 249 €</small> <a class="buy" href="https://buy.stripe.com/cNi4gz1Kof0XgGq2paa3u02" data-after="https://buy.stripe.com/eVq8wPbkY063eyi2paa3u07">Bestellen</a></p>
+      <p class="safe">Ein Video: Nach der Zahlung mailen wir dir den Zugang zu einem privaten Bereich, in dem du uns sagst, was es zeigen soll. Bis zu 3 Korrekturen, innerhalb derselben Idee.</p>
       <p class="other">Eine andere Idee? <a href="#help" data-open="helpp" data-offer="">Schreib uns</a></p>
     </div>
     <div class="tabp" role="tabpanel" id="p-loop" aria-labelledby="t-loop" hidden>
@@ -781,6 +782,8 @@
           <a class="btn" href="#help" data-open="packp" data-offer="">Dieses Paket anfragen</a></div>
       </div>
       <p class="more" data-sheet="Loop Trio"><span class="tag">3 Posts zum Ausprobieren</span>Erst testen? <b class="nm">Loop Trio</b> · <span class="amount">59 €</span> <a class="buy" href="https://buy.stripe.com/4gMeVdcp2aKH61MaVGa3u0d">Trio bestellen</a></p>
+      <p class="more"><span class="tag">Ein Satz, ein Loop</span>Nur einer? <b class="nm">Loop One</b> · <span class="amount">22 €</span> <small class="launch">· 1 Loop à 6-9 s aus deinem Satz</small> <a class="buy" href="https://buy.stripe.com/dRm8wP74I4mjfCme7Sa3u0f">Bestellen</a></p>
+      <p class="safe">Ein Video: Nach der Zahlung mailen wir dir den Zugang zu einem privaten Bereich, in dem du uns sagst, was es zeigen soll. Bis zu 3 Korrekturen, innerhalb derselben Idee.</p>
       <p class="other">Eine andere Idee? <a href="#help" data-open="helpp" data-offer="">Schreib uns</a></p>
     </div>
     <div class="tabp" role="tabpanel" id="p-info" aria-labelledby="t-info" hidden>
@@ -796,7 +799,8 @@
           <div class="amount">490 €<small>/Monat</small></div><p class="per">1 Infografik-Short à 30-45 s pro Woche · Sprecherstimme EN, FR, ES oder DE · Untertitel · Preis bleibt, solange du dabei bist · <a class="cx" href="#cancel" data-open="cancelp">jederzeit kündbar</a></p>
           <a class="btn" href="#help" data-open="packp" data-offer="">Dieses Paket anfragen</a></div>
       </div>
-      <p class="more"><span class="tag">Deine Zahlen, in einem Video</span>Nur einer? <b class="nm">Infographic Short</b> · <span class="amount">249 €</span> <a href="#help" data-open="packp" data-offer="">Anfragen</a></p>
+      <p class="more"><span class="tag">Deine Zahlen, in einem Video</span>Nur einer? <b class="nm">Infographic Short</b> · <span class="amount">249 €</span> <a class="buy" href="https://buy.stripe.com/28E8wP0Gkf0X61M2paa3u0e">Bestellen</a></p>
+      <p class="safe">Ein Video: Nach der Zahlung mailen wir dir den Zugang zu einem privaten Bereich, in dem du uns sagst, was es zeigen soll. Bis zu 3 Korrekturen, innerhalb derselben Idee.</p>
       <p class="other">Eine andere Idee? <a href="#help" data-open="helpp" data-offer="">Schreib uns</a></p>
     </div>
     <div class="tabp" role="tabpanel" id="p-edit" aria-labelledby="t-edit" hidden>
@@ -813,6 +817,8 @@
           <a class="btn" href="#help" data-open="packp" data-offer="">Dieses Paket anfragen</a></div>
       </div>
       <p class="safe">Einstiegspreise. Längere oder komplexere Videos: Angebot nach einem kurzen Blick, bevor du etwas zahlst.</p>
+      <p class="more"><span class="tag">Teste uns mit einem Video</span>Nur eins? <b class="nm">Edit One</b> · <span class="amount">39 €</span> <small class="launch">· 1 Video bis 60 s, aus bis zu 10 Min. Clips (mehr? wir sagen es dir, bevor wir anfangen)</small> <a class="buy" href="https://buy.stripe.com/00w5kD60E4mj3TEd3Oa3u0g">Bestellen</a></p>
+      <p class="safe">Ein Video: Nach der Zahlung mailen wir dir den Zugang zu einem privaten Bereich, in dem du deine Clips schickst und uns sagst, was es zeigen soll. Bis zu 3 Korrekturen, innerhalb derselben Idee.</p>
       <p class="other">Eine andere Idee? <a href="#help" data-open="helpp" data-offer="">Schreib uns</a></p>
     </div>
     <div class="tabp" role="tabpanel" id="p-manage" aria-labelledby="t-manage" hidden>
@@ -1155,7 +1161,8 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
         'Skript mit dir geschrieben, bevor wir zeichnen, in deinen Farben',
         'Bereit für Reels, TikTok und Shorts; überall nutzbar, auch in Anzeigen',
         'Eine Zahlung, kein Abo'],
-      how:['Einmal über Stripe bezahlen.','Wir schreiben dir, um Idee und Skript abzustimmen.','Du bekommst deinen Short innerhalb von 7 Tagen nach deinem Briefing.'], why:WHY_EXP },
+      how:['Einmal über Stripe bezahlen.','Wir mailen dir den Zugang zu deinem privaten Bereich: Sag uns dort, was das Video zeigen soll, dann stimmen wir das Skript ab.','Du bekommst deinen Short innerhalb von 7 Tagen nach deinem Briefing.'],
+      calm:['Bis zu 3 Korrekturen an deinem Video, innerhalb derselben Idee.', CALM[1], CALM[2]], why:WHY_EXP },
     'Loop Trio': { v:'s002_circle', cap:'Beispiel: Perfektionist oder Macher', get:[
         '<b>3 Reels im Loop</b>, je 6 bis 9 s, vertikales MP4 1080×1920',
         'Einer deiner Sätze pro Reel, in deinen Farben gezeichnet',
@@ -1178,7 +1185,7 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
       $('sh-tag').textContent = card.querySelector('.tag').textContent;
       $('sh-t').textContent = nm ? nm.textContent : (tp ? document.getElementById(tp.getAttribute('aria-labelledby')).textContent.trim() + ' · ' : '') + card.querySelector('h3').textContent.trim();
       $('sh-pr').innerHTML = (showWas ? '<s>' + was.textContent.trim() + '</s>' : '') + amt.innerHTML;
-      $('sh-get').innerHTML = li(d.get); $('sh-how').innerHTML = li(d.how); $('sh-calm').innerHTML = li(CALM); $('sh-why').innerHTML = li(d.why);
+      $('sh-get').innerHTML = li(d.get); $('sh-how').innerHTML = li(d.how); $('sh-calm').innerHTML = li(d.calm || CALM); $('sh-why').innerHTML = li(d.why);
       $('sh-go').href = a.href; $('sh-go').textContent = '🔒 ' + a.textContent.trim();
       $('sh-cap').textContent = d.cap; vid.poster = '../media/' + d.v + '.jpg'; vid.src = '../media/' + d.v + '.mp4'; vid.play().catch(() => {});
       bg.classList.add('open'); document.body.style.overflow = 'hidden'; bg.querySelector('.x').focus();
@@ -1191,7 +1198,7 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
 <script>
 /* LIQUID GLASS v2 : classes, reflet qui suit le pointeur, refraction des bords (Chromium), balayage a l'arrivee */
 (function(){
-  const sel='.logo,.langs,.login,.about,.snd,.bar,.menu,.seg,.plans+.more';
+  const sel='.logo,.langs,.login,.about,.snd,.bar,.menu,.seg,.plans~.more';
   const els=[...document.querySelectorAll(sel)];
   els.forEach(e=>{e.classList.add('lg');if(e.matches('.about'))e.classList.add('cyan')});
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
