@@ -20,9 +20,9 @@ Facts below are taken from the homepage (prices and numbers dated 12 December 20
 ## Key facts
 
 - Smallest order: Loop One, 1 looping reel for 22 €
-- Single videos paid directly on the site (Stripe): Loop One 22 €, Edit One 39 € (1 vertical video up to 60 s from up to 10 min of clips), Infographic Short 249 €, Explainer Short; after payment, an email gives access to a private space to say what the video should show; up to 3 corrections within the same idea
+- Single videos paid directly on the site (Stripe): Loop One 22 €, Edit One 39 € (1 vertical video up to 60 s from up to 10 min of clips), Infographic Short 249 €, Explainer Short; after payment, an email gives access to a private space to say what the video should show; up to 2 corrections within the same idea
 - Loop Trio: 3 looping reels for 59 €, delivered in 72 hours
-- One round of changes included (single videos: up to 3 corrections); full refund if not happy within 7 days of delivery; late delivery refunded
+- One round of changes included (single videos: up to 2 corrections); full refund if not happy within 7 days of delivery; late delivery refunded
 - Free 7-second sample loop on request by email
 - Explainer and Infographic videos use a synthetic voice (disclosed); loops have no voice
 - Videos usable on every account and in ads; music made in-house or royalty-free
