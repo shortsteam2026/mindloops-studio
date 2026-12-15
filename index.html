@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Mindloops Studio">
 <meta name="twitter:image" content="https://mindloopsstudio.com/media/og-mindloops.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mindloopsstudio.com/#org","name":"Mindloops Studio","alternateName":["Mind Loops Studio","Mindloops","Mind Loops"],"url":"https://mindloopsstudio.com/","logo":"https://mindloopsstudio.com/media/logo-512.png","image":"https://mindloopsstudio.com/media/og-mindloops.png","sameAs":["https://www.instagram.com/mindloops_en","https://www.instagram.com/mindloops_es"]},{"@type":"WebSite","@id":"https://mindloopsstudio.com/#site","url":"https://mindloopsstudio.com/","name":"Mindloops Studio","alternateName":["Mind Loops Studio","Mindloops"],"publisher":{"@id":"https://mindloopsstudio.com/#org"},"inLanguage":["en","fr","es","de"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mindloopsstudio.com/#org","url":"https://mindloopsstudio.com/","name":"Mindloops Studio","logo":{"@type":"ImageObject","url":"https://mindloopsstudio.com/media/logo-512.png","width":512,"height":512},"image":"https://mindloopsstudio.com/media/og-mindloops.png","email":"contact@mindloopsstudio.com","sameAs":["https://www.instagram.com/mindloops_en/","https://www.instagram.com/mindloops_es/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","url":"https://mindloopsstudio.com/#editing","itemOffered":{"@type":"Service","name":"Edit · Mindloops Studio","provider":{"@id":"https://mindloopsstudio.com/#org"}}},{"@type":"Offer","url":"https://mindloopsstudio.com/#explainer","itemOffered":{"@type":"Service","name":"Explain · Mindloops Studio","provider":{"@id":"https://mindloopsstudio.com/#org"}}},{"@type":"Offer","url":"https://mindloopsstudio.com/#brand","itemOffered":{"@type":"Service","name":"Brand · Mindloops Studio","provider":{"@id":"https://mindloopsstudio.com/#org"}}},{"@type":"Offer","url":"https://mindloopsstudio.com/#styles","itemOffered":{"@type":"Service","name":"Story · Mindloops Studio","provider":{"@id":"https://mindloopsstudio.com/#org"}}}]}},{"@type":"WebSite","@id":"https://mindloopsstudio.com/#website","url":"https://mindloopsstudio.com/","name":"Mindloops Studio","publisher":{"@id":"https://mindloopsstudio.com/#org"},"inLanguage":["en","es"]},{"@type":"WebPage","@id":"https://mindloopsstudio.com/#page","url":"https://mindloopsstudio.com/","inLanguage":"en","name":"Mindloops Studio · Animation and video editing","isPartOf":{"@id":"https://mindloopsstudio.com/#website"},"about":{"@id":"https://mindloopsstudio.com/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://mindloopsstudio.com/media/og-mindloops.png","width":1200,"height":630},"video":{"@id":"https://mindloopsstudio.com/#studio-video"}},{"@type":"VideoObject","@id":"https://mindloopsstudio.com/#studio-video","publisher":{"@id":"https://mindloopsstudio.com/#org"},"inLanguage":"en","name":"Mindloops Studio · Who we are","description":"Introducing Story, Explain, Brand and Edit.","duration":"PT14S","uploadDate":"2026-12-15","thumbnailUrl":"https://mindloopsstudio.com/media/mindloops_brand_en.jpg","contentUrl":"https://mindloopsstudio.com/media/mindloops_brand_en.mp4"}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/media/logo.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -454,13 +454,11 @@
   /* langues dans le panneau Menu */
   .menu .mlang{padding:12px 16px;display:flex;justify-content:center;border-top:1px solid var(--hair)}
   .menu .mlang a{padding:0 14px;border-bottom:0}
-  /* ---- PRIX v3 : configurateur. Une piste d'onglets sur UNE ligne (defile), puis une liste d'options :
-     une seule ouverte (la conseillee au depart), les autres en lignes fines qu'on touche pour les ouvrir ---- */
-  .tabs{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;max-width:100%;width:fit-content!important;border-radius:999px!important;
-    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs button{flex:none;grid-column:auto!important;scroll-snap-align:start;padding:0 18px!important}
-  .tabs.fin{-webkit-mask-image:none;mask-image:none}
+  /* All four services remain visible, including the longer English label. */
+  #prices .tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%!important;max-width:640px;margin-inline:auto;border-radius:28px;overflow:visible}
+  #prices .tabs button:nth-child(n){grid-column:auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:8px 4px}
+  @media(max-width:620px){#prices .tabs{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:25px}}
+  #wwa,#sv{object-fit:contain;background:#030610}
   .offers .plans{display:flex!important;flex-direction:column;gap:10px;max-width:640px;margin-top:30px}
   .offers .plans::before{display:none}
   .offers .plans .plan,.offers .plans .plan.pick{order:0!important;transform:none!important;margin:0!important;display:grid!important;grid-template-columns:22px minmax(0,1fr) auto!important;column-gap:14px;align-items:center;
@@ -596,6 +594,27 @@
   .offers .plans .plan.on:not([class*="m-"]){background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 42%,transparent 70%) padding-box,linear-gradient(180deg,#121624,#0B0D15) padding-box,linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.14)) border-box;box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 18px 50px -28px rgba(0,0,0,.8)}
   .offers .plans .plan.on:not([class*="m-"])::before{background:#fff}
   .ticks li::before{color:#fff}
+  .hero h1{font-size:clamp(26px,3vw,42px);max-width:19ch;margin:0 0 18px;text-wrap:balance}
+  .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:6px 0 28px;max-width:540px;text-align:left}
+  .routes a.lg{--glow:116,232,255;position:relative;display:grid;gap:6px;align-content:center;min-height:94px;padding:17px 42px 17px 19px;color:white;text-decoration:none;border-radius:26px;
+    background:radial-gradient(ellipse at 98% 0%,rgba(var(--glow),.19),transparent 72%),linear-gradient(145deg,#ffffff1e,#ffffff07 54%,#ffffff13),#11142063;
+    transition:transform .23s ease,box-shadow .24s ease}
+  .routes a:nth-child(2){--glow:190,152,255}
+  .routes a:nth-child(3){--glow:255,135,222}
+  .routes a.lg:last-child{--glow:98,255,248;background:radial-gradient(ellipse at 80% 8%,#76fff942,transparent 72%),linear-gradient(120deg,#00526999,#28266280 65%,#a224784d)}
+  .routes a>span{font-size:14px;color:#e5e9f4;line-height:1.2}
+  .routes strong{font-size:clamp(16px,1.35vw,20px);line-height:1.2;letter-spacing:-.03em}
+  .routes strong span{color:rgb(var(--glow))}
+  .routes svg{position:absolute;width:27px;height:27px;top:calc(50% - 13px);right:12px;padding:5px;border-radius:50%;border:1px solid #fff4;background:#fff1;stroke:rgb(var(--glow));transition:transform .25s ease}
+  .routes a:focus-visible{outline:2px solid #75efff;outline-offset:3px}
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .routes a.lg:hover{transform:translateY(-3px);box-shadow:inset 0 1px 2px #fff8,0 8px 26px rgba(var(--glow),.16)}
+    .routes a:hover svg{transform:translate(2px,-2px)}}
+  @media(max-width:820px){.routes{margin-inline:auto;gap:10px}.routes a.lg{padding:14px;border-radius:21px;min-height:88px}.routes a>span{font-size:12px}.routes svg{display:none}}
+  @media(max-width:355px){.routes{grid-template-columns:1fr}.routes a.lg{min-height:66px}.routes svg{display:block}}
+  #sample{z-index:110;max-height:calc(100dvh - 112px);bottom:90px}
+  #sample select{background:#121623;color:white;border:1px solid #49546a;border-radius:12px;width:100%;padding:11px;font:inherit}
+  @media(max-width:820px){.hero-actions{justify-content:center}.hero h1{margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -613,6 +632,13 @@
 <section class="hero">
   <div class="wrap">
     <div>
+      <h1>Bring us an idea or a rough cut. Get a reel ready to post.</h1>
+      <nav class="routes" aria-label="Choose a service">
+        <a class="lg" href="#editing" data-tab="edit"><span>I have footage</span><strong>Edit <span>39 €</span></strong><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <a class="lg" href="#explainer" data-tab="exp"><span>I have an idea</span><strong>Explain <span data-after="249 €">149 €</span></strong><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <a class="lg" href="#brand" data-tab="info"><span>I have a brand</span><strong>Brand <span>249 €</span></strong><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <a class="lg cyan" href="#sample" data-open="sample" data-style="Story"><span>I want to try it</span><strong>Free demo <span>10 s</span></strong><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+      </nav>
       <span class="who">The studio behind</span>
       <div class="chans">
         <a class="chan" href="https://www.instagram.com/mindloops_en/" target="_blank" rel="noopener"><img src="media/pp_mindloops.jpg" alt="" width="44" height="44"><span><b>Mindloops EN</b><i>@mindloops_en · English</i></span><em aria-hidden="true">↗</em></a>
@@ -621,17 +647,15 @@
       <p class="pre">Over</p>
       <p class="big" data-count="2114023" aria-label="2,114,023"><span class="cnt" aria-hidden="true"><span class="ghost">2,114,023</span><span class="live">2,114,023</span></span></p>
       <p class="post">views on Instagram for the animated reels we make.</p>
-      <div class="price"><b>39 €</b><span>to get one of your own videos edited. No meeting.</span></div>
-      <a class="btn" href="#prices">See prices</a>
       <ul class="ticks"><li>Delivered in 72 h</li><li>Pay online, no call</li><li>Not happy? Full refund</li></ul>
       <span class="src">Views counted on our 2 Instagram accounts, 15 Dec 2026.</span>
     </div>
     <div class="phonebox">
       <details class="about"><summary><span class="wave">👋</span> Who we are</summary>
         <p><b>Hi, we're Mindloops Studio.</b> A small studio in France, run by Victor.</p>
-        <p>Since November 2026 we've drawn an animated reel every day for our own channels: <b>Mindloops</b> in English and Spanish (illustrated stories and animated Shorts, with a voice).</p>
+        <p>We make illustrated stories and animated explainers for our own <b>Mindloops</b> channels in English and Spanish.</p>
         <p>Now we draw yours.</p></details>
-      <div class="phone"><video id="wwa" src="media/who_we_are_en.mp4" poster="media/who_we_are_en.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Who we are, as an animated infographic: Mindloops Studio, a small studio in France; our own channels in 4 languages; 2,114,023 views on Instagram; 3 styles drawn from scratch; now we draw yours."></video><button type="button" class="snd" id="wwa-snd" aria-label="Turn sound on">🔊 Tap for sound</button></div>
+      <div class="phone"><video id="wwa" src="media/mindloops_brand_en.mp4" poster="media/mindloops_brand_en.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Mindloops Studio · Who we are"></video><button type="button" class="snd" id="wwa-snd" aria-label="Turn sound on">🔊 Tap for sound</button></div>
     </div>
   </div>
 </section>
@@ -681,14 +705,14 @@
           <p class="what">An illustrated story of 40-50 s with a voice: a gesture everyone makes, and the legend behind it.</p>
           <ul class="ticks"><li>Voice-over EN or ES + subtitles</li><li>Every fact checked, with its source</li><li>For brands with a story to tell</li></ul>
           <div class="ex"><button type="button" data-v="bc_lucky" aria-pressed="false"><img src="media/bc_lucky.jpg" alt="" loading="lazy"><span>The lucky cigarette · 2.0 M views</span></button><button type="button" data-v="l004_wood" aria-pressed="false"><img src="media/l004_wood.jpg" alt="" loading="lazy"><span>Knock on wood</span></button><button type="button" data-v="bc_morning" aria-pressed="false"><img src="media/bc_morning.jpg" alt="" loading="lazy"><span>Why mornings start like that</span></button></div>
-          <a class="btn" href="#help" data-open="helpp" data-offer="Story">Ask for a Story</a>
+          <a class="btn" href="#sample" data-open="sample" data-style="Story">Ask for a Story</a>
         </div>
         <div class="style-pane" role="tabpanel" id="sp-info" aria-labelledby="s-info" hidden>
           <h3>Brand</h3>
           <p class="what">A video in your brand's look: your colours, your facts and numbers turned into scenes, with a voice.</p>
           <ul class="ticks"><li>Voice-over EN or ES + subtitles</li><li>Your figures, checked with you</li><li>For brands, shops and services</li></ul>
-          <div class="ex"><button type="button" data-v="w_atoms_facts" aria-pressed="false"><img src="media/w_atoms_facts.jpg" alt="" loading="lazy"><span>8 billion people = 1 sugar cube</span></button></div>
-          <p class="honest">New style: no Brand reel of ours is online yet. Closest we have published: this Explain video with numbers on screen.</p>
+          <div class="ex"><button type="button" data-v="mindloops_brand_en" aria-pressed="false"><img src="media/mindloops_brand_en.jpg" alt="" loading="lazy"><span>Mindloops Studio · 14 s</span></button></div>
+          <p class="honest">Our own studio introduction in motion, with music and on-screen text.</p>
           <a class="btn" href="#prices" data-tab="info">See Brand prices</a>
         </div>
         <p class="also">Already filming? <a href="#editing">We edit your videos</a> · Want it all done? <a href="#management">We run your account</a></p>
@@ -730,7 +754,7 @@
 <section id="prices">
   <div class="wrap">
     <span class="kick">Prices</span>
-    <h2>Your posts, done. Pick how many.</h2>
+    <h2>Choose a service and quantity.</h2>
     <div class="tabs" role="tablist" aria-label="Offers">
       <button type="button" role="tab" id="t-exp" aria-controls="p-exp" aria-selected="true">Explain</button>
       <button type="button" role="tab" id="t-info" aria-controls="p-info" aria-selected="false" tabindex="-1">Brand</button>
@@ -880,7 +904,7 @@
   const mb = document.getElementById('menubtn'), menu = document.getElementById('menu');
   mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.classList.toggle('on', o); });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mb.click()));
-  // 07/12 nuit (notes 105-106) : selecteur de style (Explainer / Loop / Infographic) + onglets des offres
+  // Styles and offers
   function tablist(list, onShow) {
     const tabs = [...list.querySelectorAll('[role=tab]')];
     const show = (t, focus) => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
@@ -898,13 +922,17 @@
   document.querySelectorAll('.ex button').forEach(b => b.addEventListener('click', () => {
     b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); playIn(sv, b.dataset.v); }));
   const pickOffer = tablist(document.querySelector('.tabs'));
-  const ALIAS = {'#editing': 'edit', '#management': 'manage', '#explainer': 'exp', '#loops': 'loop', '#infographic': 'info'};   // + liens du portail (12/12)
-  function goOffer(id) { pickOffer(id); document.getElementById('prices').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+  const ALIAS = {'#editing': 'edit', '#management': 'manage', '#explainer': 'exp', '#loops': 'exp', '#brand': 'info', '#edit': 'edit', '#explain': 'exp', '#infographic': 'info'};   // + liens du portail (12/12)
+  function goOffer(id, single=false) { pickOffer(id);
+    const target = single && document.querySelector('#p-' + id + ' .more');
+    (target || document.getElementById('prices')).scrollIntoView({block:target ? 'center' : 'start',behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-tab], a[href="#editing"], a[href="#management"]'); if (!a) return;
-    e.preventDefault(); goOffer(a.dataset.tab || ALIAS[a.getAttribute('href')]);
+    e.preventDefault(); goOffer(a.dataset.tab || ALIAS[a.getAttribute('href')], !!a.closest('.routes'));
   });
-  if (ALIAS[location.hash]) goOffer(ALIAS[location.hash]);
+  function routeOffer() { if (ALIAS[location.hash]) goOffer(ALIAS[location.hash]); }
+  window.addEventListener('hashchange', routeOffer);
+  routeOffer();
   // un pack sans lien de paiement ouvre le formulaire de question, deja rempli avec le nom de l'offre
   const tabName = el => { const p = el.closest('.tabp'); return p ? document.getElementById(p.getAttribute('aria-labelledby')).textContent.trim() : ''; };
   document.addEventListener('click', e => {
@@ -954,7 +982,7 @@
   const flip = () => {
     plans.querySelectorAll('.off, .was, .timer, .launch').forEach(e => e.remove());
     document.querySelectorAll('.hero-tag, .hero-was').forEach(e => e.remove());
-    plans.querySelectorAll('[data-after]').forEach(e => {
+    document.querySelectorAll('[data-after]').forEach(e => {
       if (e.tagName === 'A') e.href = e.dataset.after;
       else e.innerHTML = e.dataset.after + (e.querySelector('small') ? '<small>/month</small>' : '');
     });
@@ -1000,6 +1028,20 @@
   </form>
   <p class="pk-why">Why no direct payment? We prefer to talk first: you see what we can do for you before paying anything.</p>
 </div>
+<div class="panel" id="sample" role="dialog" aria-labelledby="sample-title">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h3 id="sample-title">Your idea in 10 seconds</h3>
+  <p>Request a free visual concept. One per person. No payment details needed.</p>
+  <form data-kind="demo">
+    <label for="d-mail">Your email</label><input id="d-mail" name="email" type="email" required autocomplete="email">
+    <label for="d-style">Choose a style</label>
+    <select name="offer" id="d-style"><option>Story</option><option>Explain</option><option>Brand</option><option>Edit</option></select>
+    <label for="d-msg">What do you want people to remember?</label>
+    <textarea id="d-msg" name="message" maxlength="400" required placeholder="Example: Show how our bakery makes sourdough."></textarea>
+    <button class="btn" type="submit">Request my demo</button>
+    <p class="msg" aria-live="polite"></p>
+  </form>
+</div>
 <div class="panel" id="helpp" role="dialog" aria-label="Help">
   <button class="x" type="button" aria-label="Close">×</button>
   <h3>Help</h3>
@@ -1010,7 +1052,7 @@
     <button class="btn" type="submit">Send</button>
     <p class="msg" aria-live="polite"></p>
   </form>
-  <p style="margin-top:10px">We answer within 24 h, in English, French, Spanish or German.</p>
+  <p style="margin-top:10px">We answer in English and Spanish.</p>
 </div>
 <button class="bubble" type="button" data-open="helpp" aria-label="Help and support">?</button>
 <script>
@@ -1028,6 +1070,13 @@
   }).catch(() => {});
   const panels = document.querySelectorAll('.panel');
   const open = id => { panels.forEach(p => p.classList.toggle('open', p.id === id)); const f = document.querySelector('#' + id + ' input'); if (f) setTimeout(() => f.focus(), 50); };
+  const showDemo = () => { if (location.hash === '#sample') open('sample'); };
+  const dismiss = () => {
+    panels.forEach(p => p.classList.remove('open'));
+    if (location.hash === '#sample') history.replaceState(null, '', location.pathname + location.search);
+  };
+  window.addEventListener('hashchange', showDemo);
+  showDemo();
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open]');
     if (t) { e.preventDefault(); const m = document.getElementById('menu'); if (m) m.classList.remove('open');
@@ -1037,20 +1086,25 @@
         const of = [tab && tab.textContent.trim(), nm && nm.trim()].filter(Boolean).join(' · ');
         document.querySelector('#packp [name=offer]').value = of; document.querySelector('#packp .pk-of').textContent = of;
       }
+      if (t.dataset.style) document.getElementById('d-style').value = t.dataset.style;
       open(t.dataset.open); return; }
-    if (e.target.closest('.panel .x') || (e.target.closest('.panel a[href^="#"]') && !e.target.closest('[data-open]'))) panels.forEach(p => p.classList.remove('open'));
+    if (e.target.closest('.panel .x') || (e.target.closest('.panel a[href^="#"]') && !e.target.closest('[data-open]'))) dismiss();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') panels.forEach(p => p.classList.remove('open')); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
   document.querySelectorAll('.panel form').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(f));
     const cancel = f.dataset.kind === 'cancel', pack = f.dataset.kind === 'pack';
     const body = { kind: cancel ? 'cancel' : pack ? 'pack' : 'help', email: d.email, codigo: (d.codigo || '').trim().toUpperCase(), message: d.message || '', page: location.pathname,
       nom: d.nom || '', offer: d.offer || '' };
+    if (f.dataset.kind === 'demo') {
+      if (!body.message.trim()) { f.querySelector('textarea').focus(); return; }
+      body.message = '[Demo 10s · ' + d.offer + '] ' + body.message.trim();
+    }
     btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
     try {
       let ok = false;
-      if (SES && !pack) {   // client connecte : message authentifie par sa session du portail
+      if (SES && !pack && f.dataset.kind !== 'demo') {   // client connecte : message authentifie par sa session du portail
         const r = await fetch(PORTAL + '/api/sitio/mensaje', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ tipo: cancel ? 'baja' : 'ayuda', mensaje: body.message, codigo: body.codigo, pagina: body.page }) }).catch(() => null);
         ok = !!(r && r.ok);
@@ -1095,7 +1149,7 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
       <h4>If you don't like it</h4><ul class="calm" id="sh-calm"></ul>
       <h4>Why us</h4><ul id="sh-why"></ul>
       <a class="btn go" id="sh-go" href="#">🔒 Continue to secure payment</a>
-      <a class="alt" href="#help" data-open="helpp">Not sure yet? Ask for a free 10-second demo of your idea →</a>
+      <a class="alt" href="#sample" data-open="sample" data-style="Explain">Not sure yet? Ask for a free 10-second demo of your idea →</a>
       <p class="fine">Payment on Stripe's secure page · For businesses and creators (professional use) · <a href="legal.html#terms">Terms</a></p>
     </div>
   </div>
@@ -1148,14 +1202,14 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
       bg.classList.add('open'); document.body.style.overflow = 'hidden'; bg.querySelector('.x').focus();
     });
   });
-  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.sheet .x')) close(); });
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.sheet .x, .sheet [data-open]')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && bg.classList.contains('open')) close(); });
 })();
 </script>
 <script>
 /* LIQUID GLASS v2 : classes, reflet qui suit le pointeur, refraction des bords (Chromium), balayage a l'arrivee */
 (function(){
-  const sel='.logo,.langs,.login,.about,.snd,.bar,.menu,.seg,.plans~.more';
+  const sel='.routes a,.logo,.langs,.login,.about,.snd,.bar,.menu,.seg,.plans~.more';
   const els=[...document.querySelectorAll(sel)];
   els.forEach(e=>{e.classList.add('lg');if(e.matches('.about'))e.classList.add('cyan')});
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1191,12 +1245,6 @@ if(on&&((d&&t>=d-0.35)||t<last-1)){again()}last=t});})();
     cards.forEach(c => { const b = [...c.querySelectorAll(':scope > .rec, :scope > .off')]; if (!b.length) return;
       const w = document.createElement('span'); w.className = 'badges'; b.forEach(x => w.appendChild(x)); c.querySelector('h3').after(w); });
   });
-  // #sample (lien envoye en DM, 09/12) : ouvre la question echantillon
-  const smp = document.getElementById('sample');
-  if (smp && location.hash === '#sample') { smp.open = true; setTimeout(() => smp.scrollIntoView({block: 'center'}), 300); }
-  const tb = document.querySelector('.tabs');
-  if (tb) { const f = () => tb.classList.toggle('fin', tb.scrollLeft + tb.clientWidth >= tb.scrollWidth - 4); tb.addEventListener('scroll', f, {passive: true}); f();
-    tb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); }); }
 })();
 </script>
 </body>
